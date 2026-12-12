@@ -1,6 +1,6 @@
 # Antigravity Cloud Automation Prompt (Varianta B)
 
-Tento prompt zkopíruj při zakládání cloudové automatizace v **Antigravity Web / App** (`/automation` nebo záložka **Automations**) připojené k tvému GitHub repozitáři `follow-builders-app`.
+Tento prompt zkopíruj při zakládání cloudové automatizace v **Antigravity Web / App** (`/automation` nebo záložka **Automations**) připojené k tvému GitHub repozitáři `Shimara/aidigest`.
 
 - **Frekvence:** Denně v 7:30 (`Europe/Prague`)
 - **Výstup:** Automaticky vygeneruje `data/digests/YYYY-MM-DD.json`, aktualizuje `data/index.json` a pushne do `main` větve → GitHub Pages se ihned aktualizují pro všechna tvoje zařízení.
