@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Follow Builders — AI Digest</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Brand + Day-by-Day History -->
+    <aside class="sidebar-left" aria-label="Navigace a historie">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.12"/>
+            <path d="M9 9h14v3.2h-10v4.2h8.4v3.2H13v5.4H9V9z" fill="currentColor"/>
+            <circle cx="22.2" cy="22.8" r="2.4" fill="#1D9BF0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Follow Builders</span>
+          <span class="brand-sub">AI Daily Digest</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">
+        <span>Historie dní</span>
+        <span id="days-count-badge" class="pill-muted">0</span>
+      </div>
+
+      <nav id="history-list" class="history-list" aria-label="Seznam dnů"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-theme" class="icon-text-btn" title="Přepnout světlý / tmavý režim">
+          <span class="btn-icon" id="theme-icon">☀</span>
+          <span id="theme-label">Světlý režim</span>
+        </button>
+        <button id="btn-settings" class="icon-text-btn" title="Nastavení cloudového zdroje dat">
+          <span class="btn-icon">⚙</span>
+          <span>Zdroj dat</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Column: X/Twitter-style Timeline -->
+    <main class="timeline-col">
+      <header class="timeline-header">
+        <div class="header-top-row">
+          <div class="header-date-group">
+            <h1 id="current-date-title" class="header-date">Načítání…</h1>
+            <p id="current-date-subtitle" class="header-subtitle"></p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-prev-day" class="circle-btn" title="Předchozí den (←)" aria-label="Předchozí den">‹</button>
+            <button id="btn-next-day" class="circle-btn" title="Následující den (→)" aria-label="Následující den">›</button>
+            <button id="btn-refresh" class="circle-btn" title="Obnovit data z cloudu" aria-label="Obnovit data">↻</button>
+          </div>
+        </div>
+
+        <!-- Mobile History Strip -->
+        <div id="mobile-history" class="mobile-history" aria-label="Výběr dne"></div>
+
+        <!-- Filter Tabs -->
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">
+            <span>Vše</span>
+            <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button class="tab-btn" data-tab="x" role="tab" aria-selected="false">
+            <span>X Builders</span>
+            <span class="tab-count" id="count-x">0</span>
+          </button>
+          <button class="tab-btn" data-tab="podcast" role="tab" aria-selected="false">
+            <span>Podcasty</span>
+            <span class="tab-count" id="count-podcast">0</span>
+          </button>
+          <button class="tab-btn" data-tab="blog" role="tab" aria-selected="false">
+            <span>Blogy</span>
+            <span class="tab-count" id="count-blog">0</span>
+          </button>
+          <button class="tab-btn" data-tab="saved" role="tab" aria-selected="false">
+            <span>Uložené</span>
+            <span class="tab-count" id="count-saved">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Search -->
+      <div class="mobile-search-wrap">
+        <input id="search-mobile" type="search" class="search-input" placeholder="Hledat v tomto dni…" aria-label="Hledat v tomto dni" />
+      </div>
+
+      <!-- Feed Stream -->
+      <section id="feed-stream" class="feed-stream" aria-live="polite"></section>
+    </main>
+
+    <!-- Right Sidebar: Search + Today's Highlights + Info -->
+    <aside class="sidebar-right" aria-label="Přehled dne a vyhledávání">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M10.25 3.75a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-8.5 6.5a8.5 8.5 0 1 1 15.176 5.262l4.781 4.781-1.414 1.414-4.781-4.781A8.5 8.5 0 0 1 1.75 10.25Z"/>
+        </svg>
+        <input id="search-desktop" type="search" class="search-input" placeholder="Hledat autora, téma…" aria-label="Hledat v digestu" />
+      </div>
+
+      <section class="right-card" id="highlights-card">
+        <div class="right-card-header">
+          <h2>Rychlý přehled dne</h2>
+          <div class="lang-toggle mini" id="highlights-lang-toggle" role="group" aria-label="Jazyk přehledu">
+            <button type="button" class="lang-opt active" data-lang="cs">CS</button>
+            <button type="button" class="lang-opt" data-lang="en">EN</button>
+          </div>
+        </div>
+        <ul id="highlights-list" class="highlights-list"></ul>
+      </section>
+
+      <section class="right-card meta-card">
+        <div class="right-card-header">
+          <h2>Stav zdroje</h2>
+          <span class="status-dot" id="sync-status-dot" title="Připojeno"></span>
+        </div>
+        <div class="meta-rows">
+          <div class="meta-row">
+            <span>Aktualizace</span>
+            <strong id="meta-updated">—</strong>
+          </div>
+          <div class="meta-row">
+            <span>Zdroj dat</span>
+            <strong id="meta-source">Lokální / Cloud</strong>
+          </div>
+          <div class="meta-row">
+            <span>Zkratky</span>
+            <span class="kbd-group"><kbd>←</kbd> <kbd>→</kbd> dny · <kbd>/</kbd> hledat</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Cloudový zdroj dat</h2>
+        <button id="btn-close-modal" class="circle-btn" aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Aplikace standardně načítá data ze složky <code>./data</code> (ideální při hostování na GitHub Pages).
+          Pokud aplikaci používáš lokálně a chceš stahovat data z vlastního cloudového repozitáře, vlož sem jeho base URL:
+        </p>
+        <label class="field-label" for="input-data-base">Base URL zdroje dat (bez koncového lomítka)</label>
+        <input id="input-data-base" type="url" class="text-input" placeholder="./data nebo https://raw.githubusercontent.com/user/repo/main/data" />
+        <p class="field-hint">Ponech prázdné pro výchozí <code>./data</code>.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-reset-source" class="btn-secondary">Výchozí (./data)</button>
+        <button id="btn-save-source" class="btn-primary">Uložit a načíst</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
