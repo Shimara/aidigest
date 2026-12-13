@@ -1,0 +1,113 @@
+{
+  "policy": "Verified real-person portraits only. Each entry must be cross-verified across at least two independent official sources (matching name and role) and visually confirmed as a real portrait photo. Any unverified author or broken image automatically falls back to colored initials.",
+  "authors": {
+    "sam altman": {
+      "name": "Sam Altman",
+      "handle": "sama",
+      "role": "OpenAI",
+      "image": "./assets/avatars/sam-altman.jpg",
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Sam_Altman",
+        "https://blog.samaltman.com/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "thibault sottiaux": {
+      "name": "Thibault Sottiaux",
+      "handle": "thsottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "image": "./assets/avatars/thibault-sottiaux.jpg",
+      "verifiedSources": [
+        "https://github.com/thsottiaux",
+        "https://x.com/thsottiaux"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "dan shipper": {
+      "name": "Dan Shipper",
+      "handle": "danshipper",
+      "role": "CEO at Every",
+      "image": "./assets/avatars/dan-shipper.jpg",
+      "verifiedSources": [
+        "https://every.to/@danshipper",
+        "https://x.com/danshipper"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "garry tan": {
+      "name": "Garry Tan",
+      "handle": "garrytan",
+      "role": "President & CEO at Y Combinator",
+      "image": "./assets/avatars/garry-tan.jpg",
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Garry_Tan",
+        "https://github.com/garrytan"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "aaron levie": {
+      "name": "Aaron Levie",
+      "handle": "levie",
+      "role": "CEO at Box",
+      "image": "./assets/avatars/aaron-levie.jpg",
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Aaron_Levie",
+        "https://x.com/levie"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "peter yang": {
+      "name": "Peter Yang",
+      "handle": "petergyang",
+      "role": "Behind the Craft · Practical AI tutorials and interviews",
+      "image": "./assets/avatars/peter-yang.jpg",
+      "verifiedSources": [
+        "https://github.com/petergyang",
+        "https://creatoreconomy.so/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "swyx": {
+      "name": "Swyx",
+      "handle": "swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "image": "./assets/avatars/swyx.jpg",
+      "verifiedSources": [
+        "https://github.com/swyxio",
+        "https://www.swyx.io/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "guillermo rauch": {
+      "name": "Guillermo Rauch",
+      "handle": "rauchg",
+      "role": "CEO at Vercel",
+      "image": "./assets/avatars/guillermo-rauch.jpg",
+      "verifiedSources": [
+        "https://github.com/rauchg",
+        "https://rauchg.com/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "peter van hees": {
+      "name": "Peter van Hees",
+      "role": "Author & Keynote Speaker · Agentic AI",
+      "image": "./assets/avatars/peter-van-hees.jpg",
+      "verifiedSources": [
+        "https://www.petervanhees.com/about/",
+        "https://www.petervanhees.com/rss/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "felix rieseberg": {
+      "name": "Felix Rieseberg",
+      "role": "Claude Engineering at Anthropic · Electron Co-Maintainer",
+      "image": "./assets/avatars/felix-rieseberg.jpg",
+      "verifiedSources": [
+        "https://felixrieseberg.com/",
+        "https://github.com/felixrieseberg"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  }
+}

@@ -61,7 +61,11 @@ const state = {
   syncError: '',
   syncTimer: null,
   lastFocusSyncMs: 0,
-  canPushRepo: false
+  canPushRepo: false,
+  avatars: {
+    byName: new Map(),
+    byHandle: new Map()
+  }
 };
 
 // -- DOM Helpers -------------------------------------------------------------
@@ -449,10 +453,44 @@ async function fetchJson(path) {
   return res.json();
 }
 
+async function loadAvatars() {
+  try {
+    const data = await fetchJson(`${getBaseUrl()}/avatars.json`);
+    const byName = new Map();
+    const byHandle = new Map();
+    const authors = data?.authors || {};
+    for (const [key, entry] of Object.entries(authors)) {
+      if (!entry || !entry.image) continue;
+      byName.set(key.trim().toLowerCase(), entry);
+      if (entry.name) byName.set(entry.name.trim().toLowerCase(), entry);
+      if (entry.handle) byHandle.set(entry.handle.trim().toLowerCase().replace(/^@/, ''), entry);
+    }
+    state.avatars = { byName, byHandle };
+  } catch {
+    // Missing or unreadable avatars.json silently falls back to initials
+  }
+}
+
+function getVerifiedAvatar(item) {
+  if (!item || item.type === 'podcast') return null;
+  const nameKey = (item.author || '').trim().toLowerCase();
+  if (nameKey && state.avatars.byName.has(nameKey)) {
+    return state.avatars.byName.get(nameKey);
+  }
+  const handleKey = (item.handle || '').trim().toLowerCase().replace(/^@/, '');
+  if (handleKey && state.avatars.byHandle.has(handleKey)) {
+    return state.avatars.byHandle.get(handleKey);
+  }
+  return null;
+}
+
 async function loadIndex(preferredDate = null) {
   const dot = $('#sync-status-dot');
   try {
-    const index = await fetchJson(`${getBaseUrl()}/index.json`);
+    const [index] = await Promise.all([
+      fetchJson(`${getBaseUrl()}/index.json`),
+      loadAvatars()
+    ]);
     state.index = index;
     dot?.classList.remove('error');
 
@@ -634,12 +672,14 @@ function renderPostCard(item, { showDateChip = false } = {}) {
   const isSaved = isBookmarked(item.id);
   const typeClass = item.type === 'podcast' ? 'is-podcast' : item.type === 'blog' ? 'is-blog' : '';
 
-  const avatarHtml =
-    item.type === 'podcast'
-      ? `<div class="avatar podcast-avatar" aria-hidden="true">🎙</div>`
-      : item.type === 'blog'
-      ? `<div class="avatar blog-avatar" aria-hidden="true">✦</div>`
-      : `<div class="avatar" style="background:${getAvatarColor(item.author)}" aria-hidden="true">${escapeHtml(getInitials(item.author))}</div>`;
+  const verifiedAvatar = getVerifiedAvatar(item);
+  const avatarHtml = verifiedAvatar
+    ? `<div class="avatar avatar-photo${item.type === 'blog' ? ' blog-avatar' : ''}" style="background:${getAvatarColor(item.author)}" aria-hidden="true"><img src="${escapeHtml(verifiedAvatar.image)}" alt="${escapeHtml(item.author)}" loading="lazy" decoding="async" onerror="this.remove()" /><span class="avatar-fallback">${escapeHtml(getInitials(item.author))}</span></div>`
+    : item.type === 'podcast'
+    ? `<div class="avatar podcast-avatar" aria-hidden="true">🎙</div>`
+    : item.type === 'blog'
+    ? `<div class="avatar blog-avatar" aria-hidden="true">✦</div>`
+    : `<div class="avatar" style="background:${getAvatarColor(item.author)}" aria-hidden="true">${escapeHtml(getInitials(item.author))}</div>`;
 
   const typeBadge =
     item.type === 'podcast'

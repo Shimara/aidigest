@@ -62,3 +62,10 @@ When asked to generate or update today's daily digest:
    git commit -m "chore(digest): daily AI Daily Digest <date>"
    git push origin main
    ```
+
+## Verified Profile Photos (`data/avatars.json`)
+
+Real-person portraits are stored locally under `assets/avatars/<slug>.jpg` (160×160 JPEG) and registered in `data/avatars.json`.
+- **Multi-source verification required:** Only add a photo when the person's identity (name + role) and portrait match across at least two independent official sources (e.g., official website, employer/company page, Wikipedia/Wikimedia Commons, or verified GitHub profile).
+- **Real photos only:** Never blindly scrape X avatars, cartoons, or logos.
+- **Fallback rule:** If verification is uncertain, omit the author from `data/avatars.json` so the UI cleanly displays colored initials.

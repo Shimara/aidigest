@@ -1,8 +1,6 @@
 {
   "description": "Custom AI authors tracked alongside the central Follow Builders feed. To suggest a new author via Pull Request, just add their name to the 'wishlist' array — our daily cloud AI agent will automatically find their best AI feeds (blog/Substack/YouTube RSS) and move them into 'authors'.",
-  "wishlist": [
-    "FELIX RIESEBERG (blog, něco dalšího?)"
-  ],
+  "wishlist": [],
   "authors": [
     {
       "name": "Peter van Hees",
@@ -13,6 +11,18 @@
           "type": "rss",
           "label": "petervanhees.com",
           "url": "https://www.petervanhees.com/rss/"
+        }
+      ]
+    },
+    {
+      "name": "Felix Rieseberg",
+      "role": "Claude Engineering at Anthropic · Electron Co-Maintainer",
+      "site": "https://felixrieseberg.com/",
+      "sources": [
+        {
+          "type": "rss",
+          "label": "felixrieseberg.com",
+          "url": "https://felixrieseberg.com/rss/"
         }
       ]
     }
