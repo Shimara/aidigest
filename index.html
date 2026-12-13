@@ -43,9 +43,9 @@
           <span class="btn-icon" id="theme-icon">☀</span>
           <span id="theme-label">Světlý režim</span>
         </button>
-        <button id="btn-settings" class="icon-text-btn" title="Nastavení cloudového zdroje dat">
+        <button id="btn-settings" class="icon-text-btn" title="Nastavení a soukromý sync">
           <span class="btn-icon">⚙</span>
-          <span>Zdroj dat</span>
+          <span>Nastavení &amp; Sync</span>
         </button>
       </div>
     </aside>
@@ -62,6 +62,7 @@
             <button id="btn-prev-day" class="circle-btn" title="Předchozí den (←)" aria-label="Předchozí den">‹</button>
             <button id="btn-next-day" class="circle-btn" title="Následující den (→)" aria-label="Následující den">›</button>
             <button id="btn-refresh" class="circle-btn" title="Obnovit data z cloudu" aria-label="Obnovit data">↻</button>
+            <button id="btn-settings-mobile" class="circle-btn" title="Nastavení a sync" aria-label="Nastavení">⚙</button>
           </div>
         </div>
 
@@ -137,6 +138,10 @@
             <strong id="meta-source">Cloud</strong>
           </div>
           <div class="meta-row">
+            <span>Sync uložených</span>
+            <strong id="meta-sync">Jen lokálně</strong>
+          </div>
+          <div class="meta-row">
             <span>Zkratky</span>
             <span class="kbd-group"><kbd>←</kbd> <kbd>→</kbd> dny · <kbd>/</kbd> hledat</span>
           </div>
@@ -145,25 +150,42 @@
     </aside>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings & Private Sync Modal -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="modal-title">Cloudový zdroj dat</h2>
+        <h2 id="modal-title">Nastavení &amp; Soukromý sync</h2>
         <button id="btn-close-modal" class="circle-btn" aria-label="Zavřít">✕</button>
       </div>
       <div class="modal-body">
-        <p class="modal-desc">
-          Aplikace standardně načítá data ze složky <code>./data</code> (ideální při hostování na GitHub Pages).
-          Pokud chceš stahovat data z jiné cloudové adresy, vlož sem její base URL:
-        </p>
-        <label class="field-label" for="input-data-base">Base URL zdroje dat (bez koncového lomítka)</label>
-        <input id="input-data-base" type="url" class="text-input" placeholder="./data nebo https://raw.githubusercontent.com/user/repo/main/data" />
-        <p class="field-hint">Ponech prázdné pro výchozí <code>./data</code>.</p>
+        <div class="modal-section">
+          <h3 class="modal-section-title">Soukromý sync uložených (GitHub Gist)</h3>
+          <p class="modal-desc">
+            Synchronizuje uložené příspěvky napříč všemi tvými Macy přes tajný (soukromý) GitHub Gist.
+            Token zůstává jen lokálně v prohlížeči.
+            <a href="https://github.com/settings/tokens/new?scopes=gist&description=AI%20Daily%20Digest%20Sync" target="_blank" rel="noopener noreferrer">Vytvořit token s oprávněním <code>gist</code> ↗</a>
+          </p>
+          <label class="field-label" for="input-gist-token">GitHub Personal Access Token (rozsah: <code>gist</code>)</label>
+          <input id="input-gist-token" type="password" class="text-input" placeholder="ghp_... (vlož stejný token na každém Macu)" autocomplete="off" />
+          <div class="sync-status-line" id="modal-sync-status">Stav: Nepřipojeno (ukládá se jen lokálně)</div>
+          <div class="inline-actions">
+            <button id="btn-sync-now" type="button" class="btn-secondary">Synchronizovat teď</button>
+            <button id="btn-disconnect-sync" type="button" class="btn-danger-ghost hidden">Odpojit sync</button>
+          </div>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">Zdroj dat digestu</h3>
+          <label class="field-label" for="input-data-base">Base URL zdroje dat (výchozí: <code>./data</code>)</label>
+          <input id="input-data-base" type="url" class="text-input" placeholder="./data nebo https://raw.githubusercontent.com/user/repo/main/data" />
+          <p class="field-hint">Ponech prázdné pro výchozí <code>./data</code>.</p>
+        </div>
       </div>
       <div class="modal-footer">
-        <button id="btn-reset-source" class="btn-secondary">Výchozí (./data)</button>
-        <button id="btn-save-source" class="btn-primary">Uložit a načíst</button>
+        <button id="btn-reset-source" type="button" class="btn-secondary">Výchozí zdroj</button>
+        <button id="btn-save-source" type="button" class="btn-primary">Uložit &amp; synchronizovat</button>
       </div>
     </div>
   </div>

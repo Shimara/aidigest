@@ -1,19 +1,44 @@
 // ============================================================================
-// AI Daily Digest — X-style PWA Client
-// Default language: Czech (CS), with per-post EN toggle + day-by-day history
+// AI Daily Digest — X/Twitter-style PWA Client
+// Default language: Czech (CS), per-post EN toggle, day-by-day history,
+// and Private GitHub Gist sync for cross-device bookmarks.
 // ============================================================================
 
 const STORAGE_KEYS = {
   theme: 'fb_theme',
   dataBase: 'fb_data_base',
-  saved: 'fb_saved_ids'
+  legacySaved: 'fb_saved_ids',
+  bookmarks: 'fb_bookmarks_v2',
+  gistToken: 'fb_gist_token',
+  gistId: 'fb_gist_id',
+  gistLastSync: 'fb_gist_last_sync'
 };
+
+const GIST_FILENAME = 'ai-daily-digest-bookmarks.json';
+const GIST_DESCRIPTION = 'AI Daily Digest — Private Bookmarks Sync';
+const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 
 const AVATAR_PALETTE = [
   '#1d9bf0', '#7856ff', '#00ba7c', '#f91880',
   '#ff7a00', '#0ea5e9', '#8b5cf6', '#14b8a6',
   '#e11d48', '#2563eb'
 ];
+
+function loadLocalBookmarks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.bookmarks);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        items: parsed.items && typeof parsed.items === 'object' ? parsed.items : {},
+        deleted: parsed.deleted && typeof parsed.deleted === 'object' ? parsed.deleted : {}
+      };
+    }
+  } catch {
+    // ignore corrupt storage
+  }
+  return { items: {}, deleted: {} };
+}
 
 const state = {
   index: null,
@@ -23,8 +48,15 @@ const state = {
   searchQuery: '',
   highlightsLang: 'cs',
   itemLangs: new Map(), // itemId -> 'cs' | 'en'
-  savedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || '[]')),
-  dataBase: localStorage.getItem(STORAGE_KEYS.dataBase) || './data'
+  bookmarks: loadLocalBookmarks(),
+  dataBase: localStorage.getItem(STORAGE_KEYS.dataBase) || './data',
+  gistToken: localStorage.getItem(STORAGE_KEYS.gistToken) || '',
+  gistId: localStorage.getItem(STORAGE_KEYS.gistId) || '',
+  lastSyncAt: localStorage.getItem(STORAGE_KEYS.gistLastSync) || '',
+  syncState: 'idle', // idle | syncing | ok | error
+  syncError: '',
+  syncTimer: null,
+  lastFocusSyncMs: 0
 };
 
 // -- DOM Helpers -------------------------------------------------------------
@@ -68,6 +100,7 @@ function formatDateLong(dateStr) {
 }
 
 function formatDateShort(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   const weekday = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short' }).format(dt);
@@ -96,6 +129,307 @@ function getCleanLinkLabel(link) {
   }
 }
 
+// -- Bookmarks Storage & Private GitHub Gist Sync ----------------------------
+
+function saveLocalBookmarks() {
+  localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+}
+
+function migrateLegacySavedIds() {
+  const legacyRaw = localStorage.getItem(STORAGE_KEYS.legacySaved);
+  if (!legacyRaw || !state.digest) return;
+  try {
+    const ids = JSON.parse(legacyRaw);
+    if (!Array.isArray(ids) || ids.length === 0) {
+      localStorage.removeItem(STORAGE_KEYS.legacySaved);
+      return;
+    }
+    const now = Date.now();
+    let changed = false;
+    for (const id of ids) {
+      if (!state.bookmarks.items[id] && !state.bookmarks.deleted[id]) {
+        const match = (state.digest.items || []).find((i) => i.id === id);
+        if (match) {
+          state.bookmarks.items[id] = { ...match, date: state.currentDate, savedAt: now };
+          changed = true;
+        }
+      }
+    }
+    if (changed) saveLocalBookmarks();
+    localStorage.removeItem(STORAGE_KEYS.legacySaved);
+  } catch {
+    localStorage.removeItem(STORAGE_KEYS.legacySaved);
+  }
+}
+
+function isBookmarked(id) {
+  return Boolean(state.bookmarks.items[id]);
+}
+
+function toggleBookmark(item) {
+  const now = Date.now();
+  if (state.bookmarks.items[item.id]) {
+    delete state.bookmarks.items[item.id];
+    state.bookmarks.deleted[item.id] = now;
+  } else {
+    state.bookmarks.items[item.id] = {
+      ...item,
+      date: item.date || state.currentDate,
+      savedAt: now
+    };
+    delete state.bookmarks.deleted[item.id];
+  }
+  saveLocalBookmarks();
+  scheduleGistSync();
+}
+
+function mergeBookmarkStores(localStore, remoteStore) {
+  const now = Date.now();
+  const merged = { items: {}, deleted: {} };
+  const allIds = new Set([
+    ...Object.keys(localStore.items || {}),
+    ...Object.keys(localStore.deleted || {}),
+    ...Object.keys(remoteStore.items || {}),
+    ...Object.keys(remoteStore.deleted || {})
+  ]);
+
+  for (const id of allIds) {
+    const lItem = localStore.items?.[id];
+    const rItem = remoteStore.items?.[id];
+    const lSaved = Number(lItem?.savedAt || 0);
+    const rSaved = Number(rItem?.savedAt || 0);
+    const bestSaved = Math.max(lSaved, rSaved);
+
+    const lDel = Number(localStore.deleted?.[id] || 0);
+    const rDel = Number(remoteStore.deleted?.[id] || 0);
+    const bestDel = Math.max(lDel, rDel);
+
+    if (bestSaved > bestDel && (lItem || rItem)) {
+      merged.items[id] = lSaved >= rSaved ? (lItem || rItem) : (rItem || lItem);
+    } else if (bestDel > 0 && now - bestDel < TOMBSTONE_TTL_MS) {
+      merged.deleted[id] = bestDel;
+    }
+  }
+  return merged;
+}
+
+function normalizeStore(raw) {
+  if (!raw || typeof raw !== 'object') return { items: {}, deleted: {} };
+  return {
+    items: raw.items && typeof raw.items === 'object' ? raw.items : {},
+    deleted: raw.deleted && typeof raw.deleted === 'object' ? raw.deleted : {}
+  };
+}
+
+async function githubFetch(url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${state.gistToken}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {})
+    }
+  });
+  return res;
+}
+
+async function findOrFetchRemoteGist() {
+  // 1. Try cached gistId first
+  if (state.gistId) {
+    const res = await githubFetch(`https://api.github.com/gists/${encodeURIComponent(state.gistId)}`);
+    if (res.ok) {
+      const gist = await res.json();
+      if (gist?.files?.[GIST_FILENAME]) return gist;
+    }
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('Neplatný token nebo chybí oprávnění gist.');
+    }
+    // Reset stale gistId and search
+    state.gistId = '';
+    localStorage.removeItem(STORAGE_KEYS.gistId);
+  }
+
+  // 2. Auto-discover existing secret gist across user's devices
+  const listRes = await githubFetch('https://api.github.com/gists?per_page=100');
+  if (!listRes.ok) {
+    if (listRes.status === 401 || listRes.status === 403) {
+      throw new Error('Neplatný GitHub token (zkontroluj rozsah gist).');
+    }
+    throw new Error(`GitHub API chyba (${listRes.status})`);
+  }
+  const gists = await listRes.json();
+  const match = Array.isArray(gists)
+    ? gists.find((g) => g?.files && Object.prototype.hasOwnProperty.call(g.files, GIST_FILENAME))
+    : null;
+
+  if (!match) return null;
+
+  // Fetch full gist details (list endpoint omits file content)
+  const fullRes = await githubFetch(`https://api.github.com/gists/${encodeURIComponent(match.id)}`);
+  if (!fullRes.ok) throw new Error(`Nepodařilo se načíst Gist (${fullRes.status})`);
+  return fullRes.json();
+}
+
+async function readGistStore(gist) {
+  const file = gist?.files?.[GIST_FILENAME];
+  if (!file) return { items: {}, deleted: {} };
+
+  let text = file.content || '';
+  if (file.truncated && file.raw_url) {
+    const rawRes = await fetch(file.raw_url);
+    if (rawRes.ok) text = await rawRes.text();
+  }
+
+  try {
+    return normalizeStore(JSON.parse(text));
+  } catch {
+    return { items: {}, deleted: {} };
+  }
+}
+
+async function createRemoteGist(store) {
+  const res = await githubFetch('https://api.github.com/gists', {
+    method: 'POST',
+    body: JSON.stringify({
+      description: GIST_DESCRIPTION,
+      public: false,
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(store, null, 2)
+        }
+      }
+    })
+  });
+  if (!res.ok) {
+    throw new Error(`Nepodařilo se vytvořit tajný Gist (${res.status})`);
+  }
+  return res.json();
+}
+
+async function updateRemoteGist(gistId, store) {
+  const res = await githubFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(store, null, 2)
+        }
+      }
+    })
+  });
+  if (!res.ok) {
+    throw new Error(`Nepodařilo se uložit do Gistu (${res.status})`);
+  }
+}
+
+function updateSyncStatusUi() {
+  const metaEl = $('#meta-sync');
+  const modalStatus = $('#modal-sync-status');
+  const disconnectBtn = $('#btn-disconnect-sync');
+
+  if (!state.gistToken) {
+    if (metaEl) metaEl.textContent = 'Jen lokálně';
+    if (modalStatus) {
+      modalStatus.textContent = 'Stav: Nepřipojeno (ukládá se jen lokálně)';
+      modalStatus.className = 'sync-status-line';
+    }
+    disconnectBtn?.classList.add('hidden');
+    return;
+  }
+
+  disconnectBtn?.classList.remove('hidden');
+
+  if (state.syncState === 'syncing') {
+    if (metaEl) metaEl.textContent = 'Synchronizuji…';
+    if (modalStatus) {
+      modalStatus.textContent = 'Stav: Synchronizuji s tajným GitHub Gistem…';
+      modalStatus.className = 'sync-status-line';
+    }
+  } else if (state.syncState === 'error') {
+    if (metaEl) metaEl.textContent = 'Chyba syncu';
+    if (modalStatus) {
+      modalStatus.textContent = `Chyba: ${state.syncError}`;
+      modalStatus.className = 'sync-status-line err';
+    }
+  } else {
+    const timeLabel = state.lastSyncAt ? formatTimestamp(state.lastSyncAt) : 'připojeno';
+    const count = Object.keys(state.bookmarks.items).length;
+    if (metaEl) metaEl.textContent = `Gist · ${timeLabel}`;
+    if (modalStatus) {
+      modalStatus.textContent = `Stav: Připojeno k tajnému Gistu (${count} uložených · ${timeLabel})`;
+      modalStatus.className = 'sync-status-line ok';
+    }
+  }
+}
+
+let syncInFlight = null;
+
+async function syncBookmarks() {
+  if (!state.gistToken) {
+    updateSyncStatusUi();
+    return false;
+  }
+  if (syncInFlight) return syncInFlight;
+
+  syncInFlight = (async () => {
+    state.syncState = 'syncing';
+    state.syncError = '';
+    updateSyncStatusUi();
+
+    try {
+      const existingGist = await findOrFetchRemoteGist();
+
+      if (!existingGist) {
+        const created = await createRemoteGist(state.bookmarks);
+        state.gistId = created.id;
+        localStorage.setItem(STORAGE_KEYS.gistId, created.id);
+      } else {
+        state.gistId = existingGist.id;
+        localStorage.setItem(STORAGE_KEYS.gistId, existingGist.id);
+
+        const remoteStore = await readGistStore(existingGist);
+        const merged = mergeBookmarkStores(state.bookmarks, remoteStore);
+        const remoteJson = JSON.stringify(remoteStore);
+        const mergedJson = JSON.stringify(merged);
+
+        state.bookmarks = merged;
+        saveLocalBookmarks();
+
+        if (mergedJson !== remoteJson) {
+          await updateRemoteGist(state.gistId, merged);
+        }
+      }
+
+      state.lastSyncAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEYS.gistLastSync, state.lastSyncAt);
+      state.syncState = 'ok';
+      updateSyncStatusUi();
+      updateCounts();
+      renderFeed();
+      return true;
+    } catch (err) {
+      state.syncState = 'error';
+      state.syncError = err.message || 'Neznámá chyba syncu';
+      updateSyncStatusUi();
+      return false;
+    } finally {
+      syncInFlight = null;
+    }
+  })();
+
+  return syncInFlight;
+}
+
+function scheduleGistSync() {
+  if (!state.gistToken) return;
+  clearTimeout(state.syncTimer);
+  state.syncTimer = setTimeout(() => {
+    syncBookmarks();
+  }, 500);
+}
+
 // -- Data Fetching -----------------------------------------------------------
 
 function getBaseUrl() {
@@ -120,7 +454,7 @@ async function loadIndex(preferredDate = null) {
     const days = index.days || [];
     $('#days-count-badge').textContent = String(days.length);
     $('#meta-updated').textContent = formatTimestamp(index.updatedAt);
-    $('#meta-source').textContent = state.dataBase === './data' ? 'Cloud / Výchozí' : state.dataBase.replace(/^https?:\/\//, '');
+    $('#meta-source').textContent = state.dataBase === './data' ? 'Cloud' : state.dataBase.replace(/^https?:\/\//, '');
 
     if (days.length === 0) {
       renderEmptyState('Zatím žádné digesty', 'Spusť cloudovou automatizaci nebo vygeneruj dnešní digest.');
@@ -142,7 +476,7 @@ async function loadIndex(preferredDate = null) {
 
 async function loadDay(dateStr) {
   state.currentDate = dateStr;
-  state.itemLangs.clear(); // Always reset to default Czech on day change
+  state.itemLangs.clear(); // Reset to default Czech on day change
   state.highlightsLang = 'cs';
   if (location.hash !== `#${dateStr}`) {
     history.replaceState(null, '', `#${dateStr}`);
@@ -156,6 +490,7 @@ async function loadDay(dateStr) {
   try {
     const digest = await fetchJson(`${getBaseUrl()}/digests/${dateStr}.json`);
     state.digest = digest;
+    migrateLegacySavedIds();
     $('#current-date-subtitle').textContent = digest.headlineCs || '';
     renderHighlights();
     updateCounts();
@@ -209,7 +544,6 @@ function renderHistory() {
 function updateNavButtons() {
   const days = state.index?.days || [];
   const idx = days.findIndex((d) => d.date === state.currentDate);
-  // days[0] is newest, days[days.length-1] is oldest
   $('#btn-prev-day').disabled = idx === -1 || idx >= days.length - 1;
   $('#btn-next-day').disabled = idx <= 0;
 }
@@ -235,6 +569,10 @@ function renderHighlights() {
   });
 }
 
+function getAllSavedItems() {
+  return Object.values(state.bookmarks.items).sort((a, b) => Number(b.savedAt || 0) - Number(a.savedAt || 0));
+}
+
 function updateCounts() {
   const items = state.digest?.items || [];
   const counts = {
@@ -242,7 +580,7 @@ function updateCounts() {
     x: items.filter((i) => i.type === 'x').length,
     podcast: items.filter((i) => i.type === 'podcast').length,
     blog: items.filter((i) => i.type === 'blog').length,
-    saved: items.filter((i) => state.savedIds.has(i.id)).length
+    saved: Object.keys(state.bookmarks.items).length
   };
 
   $('#count-all').textContent = String(counts.all);
@@ -253,13 +591,11 @@ function updateCounts() {
 }
 
 function getFilteredItems() {
-  const items = state.digest?.items || [];
+  const sourceItems = state.activeTab === 'saved' ? getAllSavedItems() : (state.digest?.items || []);
   const q = state.searchQuery.trim().toLowerCase();
 
-  return items.filter((item) => {
-    if (state.activeTab === 'saved') {
-      if (!state.savedIds.has(item.id)) return false;
-    } else if (state.activeTab !== 'all' && item.type !== state.activeTab) {
+  return sourceItems.filter((item) => {
+    if (state.activeTab !== 'all' && state.activeTab !== 'saved' && item.type !== state.activeTab) {
       return false;
     }
 
@@ -268,6 +604,7 @@ function getFilteredItems() {
       item.author,
       item.role,
       item.title,
+      item.date,
       item.takeawayCs,
       item.takeawayEn,
       Array.isArray(item.cs) ? item.cs.join(' ') : item.cs,
@@ -287,10 +624,10 @@ function renderParagraphs(content) {
   return arr.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
 }
 
-function renderPostCard(item) {
+function renderPostCard(item, { showDateChip = false } = {}) {
   const lang = state.itemLangs.get(item.id) || 'cs';
   const isEn = lang === 'en';
-  const isSaved = state.savedIds.has(item.id);
+  const isSaved = isBookmarked(item.id);
   const typeClass = item.type === 'podcast' ? 'is-podcast' : item.type === 'blog' ? 'is-blog' : '';
 
   const avatarHtml =
@@ -305,6 +642,11 @@ function renderPostCard(item) {
       ? `<span class="type-badge podcast">Podcast</span>`
       : item.type === 'blog'
       ? `<span class="type-badge blog">Blog</span>`
+      : '';
+
+  const dateChipHtml =
+    showDateChip && item.date
+      ? `<button type="button" class="date-chip-btn" data-action="jump-date" data-date="${escapeHtml(item.date)}" title="Přejít na den ${escapeHtml(item.date)}">${escapeHtml(formatDateShort(item.date))}</button>`
       : '';
 
   const titleHtml = item.title ? `<h3 class="post-title">${escapeHtml(item.title)}</h3>` : '';
@@ -338,6 +680,7 @@ function renderPostCard(item) {
             <div class="author-line">
               <span class="author-name">${escapeHtml(item.author)}</span>
               ${typeBadge}
+              ${dateChipHtml}
             </div>
             ${item.role ? `<span class="author-role">${escapeHtml(item.role)}</span>` : ''}
           </div>
@@ -371,15 +714,16 @@ function renderFeed() {
   if (items.length === 0) {
     const msg =
       state.activeTab === 'saved'
-        ? 'V tomto dni nemáš žádné uložené příspěvky. Klikni na ☆ u libovolné karty.'
+        ? 'Zatím nemáš žádné uložené příspěvky. Klikni na ☆ u libovolné karty.'
         : state.searchQuery
-        ? `Pro dotaz „${state.searchQuery}“ se v tomto dni nic nenašlo.`
+        ? `Pro dotaz „${state.searchQuery}“ se nic nenašlo.`
         : 'V této záložce dnes nejsou žádné položky.';
     renderEmptyState('Nic k zobrazení', msg);
     return;
   }
 
-  stream.innerHTML = items.map(renderPostCard).join('');
+  const showDateChip = state.activeTab === 'saved';
+  stream.innerHTML = items.map((item) => renderPostCard(item, { showDateChip })).join('');
 }
 
 function renderEmptyState(title, desc) {
@@ -389,6 +733,16 @@ function renderEmptyState(title, desc) {
       <p>${escapeHtml(desc)}</p>
     </div>
   `;
+}
+
+function setActiveTab(tabName) {
+  state.activeTab = tabName;
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    const active = b.dataset.tab === tabName;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+  renderFeed();
 }
 
 // -- Interactions ------------------------------------------------------------
@@ -402,11 +756,19 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ffffff' : '#000000');
 }
 
+function openSettingsModal() {
+  $('#input-data-base').value = state.dataBase === './data' ? '' : state.dataBase;
+  $('#input-gist-token').value = state.gistToken || '';
+  updateSyncStatusUi();
+  $('#settings-modal').classList.remove('hidden');
+}
+
 function bindEvents() {
   // History click (desktop + mobile)
   const onHistoryClick = (e) => {
     const btn = e.target.closest('[data-date]');
     if (!btn) return;
+    if (state.activeTab === 'saved') setActiveTab('all');
     loadDay(btn.dataset.date);
   };
   $('#history-list').addEventListener('click', onHistoryClick);
@@ -423,19 +785,14 @@ function bindEvents() {
     const idx = days.findIndex((d) => d.date === state.currentDate);
     if (idx > 0) loadDay(days[idx - 1].date);
   });
-  $('#btn-refresh').addEventListener('click', () => loadIndex(state.currentDate));
+  $('#btn-refresh').addEventListener('click', () => {
+    loadIndex(state.currentDate);
+    syncBookmarks();
+  });
 
   // Filter Tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.activeTab = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      renderFeed();
-    });
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
   });
 
   // Search inputs (synced)
@@ -448,19 +805,29 @@ function bindEvents() {
   $('#search-desktop').addEventListener('input', (e) => onSearch(e.target.value));
   $('#search-mobile').addEventListener('input', (e) => onSearch(e.target.value));
 
-  // Per-post CS/EN toggle & Bookmark delegation
+  // Per-post CS/EN toggle, Bookmark, & Date jump delegation
   $('#feed-stream').addEventListener('click', (e) => {
+    const jumpBtn = e.target.closest('[data-action="jump-date"]');
+    if (jumpBtn && jumpBtn.dataset.date) {
+      setActiveTab('all');
+      loadDay(jumpBtn.dataset.date);
+      return;
+    }
+
     const card = e.target.closest('.post-card');
     if (!card) return;
     const id = card.dataset.id;
 
+    const findItem = () =>
+      (state.digest?.items || []).find((i) => i.id === id) || state.bookmarks.items[id];
+
     const langBtn = e.target.closest('[data-action="lang"]');
     if (langBtn) {
       state.itemLangs.set(id, langBtn.dataset.lang);
-      const item = (state.digest?.items || []).find((i) => i.id === id);
+      const item = findItem();
       if (item) {
         const wrapper = document.createElement('div');
-        wrapper.innerHTML = renderPostCard(item).trim();
+        wrapper.innerHTML = renderPostCard(item, { showDateChip: state.activeTab === 'saved' }).trim();
         card.replaceWith(wrapper.firstElementChild);
       }
       return;
@@ -468,15 +835,17 @@ function bindEvents() {
 
     const bmBtn = e.target.closest('[data-action="bookmark"]');
     if (bmBtn) {
-      if (state.savedIds.has(id)) state.savedIds.delete(id);
-      else state.savedIds.add(id);
-      localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify([...state.savedIds]));
+      const item = findItem();
+      if (!item) return;
+      toggleBookmark(item);
       updateCounts();
       if (state.activeTab === 'saved') {
         renderFeed();
       } else {
-        bmBtn.classList.toggle('saved', state.savedIds.has(id));
-        bmBtn.textContent = state.savedIds.has(id) ? '★' : '☆';
+        const saved = isBookmarked(id);
+        bmBtn.classList.toggle('saved', saved);
+        bmBtn.textContent = saved ? '★' : '☆';
+        bmBtn.title = saved ? 'Odebrat z uložených' : 'Uložit příspěvek';
       }
     }
   });
@@ -495,29 +864,87 @@ function bindEvents() {
     applyTheme(next);
   });
 
-  // Settings modal
+  // Settings & Sync modal
   const modal = $('#settings-modal');
-  $('#btn-settings').addEventListener('click', () => {
-    $('#input-data-base').value = state.dataBase === './data' ? '' : state.dataBase;
-    modal.classList.remove('hidden');
-  });
+  $('#btn-settings').addEventListener('click', openSettingsModal);
+  $('#btn-settings-mobile')?.addEventListener('click', openSettingsModal);
   $('#btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.add('hidden');
   });
+
+  $('#btn-sync-now').addEventListener('click', async () => {
+    const tokenVal = $('#input-gist-token').value.trim();
+    if (tokenVal && tokenVal !== state.gistToken) {
+      state.gistToken = tokenVal;
+      state.gistId = '';
+      localStorage.setItem(STORAGE_KEYS.gistToken, tokenVal);
+      localStorage.removeItem(STORAGE_KEYS.gistId);
+    }
+    await syncBookmarks();
+  });
+
+  $('#btn-disconnect-sync').addEventListener('click', () => {
+    state.gistToken = '';
+    state.gistId = '';
+    state.lastSyncAt = '';
+    state.syncState = 'idle';
+    state.syncError = '';
+    localStorage.removeItem(STORAGE_KEYS.gistToken);
+    localStorage.removeItem(STORAGE_KEYS.gistId);
+    localStorage.removeItem(STORAGE_KEYS.gistLastSync);
+    $('#input-gist-token').value = '';
+    updateSyncStatusUi();
+  });
+
   $('#btn-reset-source').addEventListener('click', () => {
     state.dataBase = './data';
     localStorage.removeItem(STORAGE_KEYS.dataBase);
-    modal.classList.add('hidden');
+    $('#input-data-base').value = '';
     loadIndex();
   });
-  $('#btn-save-source').addEventListener('click', () => {
-    const val = $('#input-data-base').value.trim().replace(/\/+$/, '');
-    state.dataBase = val || './data';
-    if (val) localStorage.setItem(STORAGE_KEYS.dataBase, val);
+
+  $('#btn-save-source').addEventListener('click', async () => {
+    const baseVal = $('#input-data-base').value.trim().replace(/\/+$/, '');
+    const nextBase = baseVal || './data';
+    const baseChanged = nextBase !== state.dataBase;
+    state.dataBase = nextBase;
+    if (baseVal) localStorage.setItem(STORAGE_KEYS.dataBase, baseVal);
     else localStorage.removeItem(STORAGE_KEYS.dataBase);
-    modal.classList.add('hidden');
-    loadIndex();
+
+    const tokenVal = $('#input-gist-token').value.trim();
+    const tokenChanged = tokenVal !== state.gistToken;
+    state.gistToken = tokenVal;
+    if (tokenVal) {
+      localStorage.setItem(STORAGE_KEYS.gistToken, tokenVal);
+      if (tokenChanged) {
+        state.gistId = '';
+        localStorage.removeItem(STORAGE_KEYS.gistId);
+      }
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.gistToken);
+      localStorage.removeItem(STORAGE_KEYS.gistId);
+      state.gistId = '';
+    }
+
+    if (baseChanged) loadIndex();
+    if (state.gistToken) {
+      const ok = await syncBookmarks();
+      if (ok) modal.classList.add('hidden');
+    } else {
+      updateSyncStatusUi();
+      modal.classList.add('hidden');
+    }
+  });
+
+  // Auto-sync when returning to the app on another Mac (throttled to 60s)
+  window.addEventListener('focus', () => {
+    if (!state.gistToken) return;
+    const now = Date.now();
+    if (now - state.lastFocusSyncMs > 60000) {
+      state.lastFocusSyncMs = now;
+      syncBookmarks();
+    }
   });
 
   // Keyboard shortcuts
@@ -543,7 +970,10 @@ function init() {
   const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
   applyTheme(savedTheme);
   bindEvents();
-  loadIndex();
+  updateSyncStatusUi();
+  loadIndex().then(() => {
+    if (state.gistToken) syncBookmarks();
+  });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-daily-digest-v2';
+const CACHE_NAME = 'ai-daily-digest-v3';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,10 +17,14 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first for digest JSON data so daily updates appear immediately;
-// stale-while-revalidate for static app shell assets.
+// Never intercept external API calls (e.g. GitHub Gist sync);
+// Network-first for digest JSON data; stale-while-revalidate for static shell.
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
   if (url.pathname.includes('/data/') || url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(event.request)

@@ -19,8 +19,13 @@ Repozitář je napojený na `git@github.com:Shimara/aidigest.git`.
 
 ### 3. Zapni ranní Antigravity Cloud Automation
 1. V **Antigravity Web / App** připoj repozitář `Shimara/aidigest` a otevři **Automations** (nebo napiš `/automation`).
-2. Vlož připravený prompt ze souboru [AUTOMATION_PROMPT.md](./AUTOMATION_PROMPT.md) a aktivuj denní spuštění (např. v 7:30 `Europe/Prague`).
+2. Vlož připravený prompt ze souboru [AUTOMATION_PROMPT.md](./AUTOMATION_PROMPT.md) a aktivuj denní spuštění (doporučeně v 8:00 nebo 9:00 `Europe/Prague`).
 3. Hotovo — každé ráno se v cloudu jednou vygeneruje nový digest a všechna tvoje zařízení ho budou mít okamžitě připravený.
+
+### 4. Soukromý sync uložených příspěvků mezi Macy (GitHub Gist)
+1. Vytvoř si na GitHubu jeden osobní token s oprávněním **`gist`**: https://github.com/settings/tokens/new?scopes=gist&description=AI%20Daily%20Digest%20Sync
+2. V aplikaci klikni vlevo dole na **Nastavení & Sync**, vlož token a klikni **Uložit & synchronizovat**.
+3. Na každém dalším MacBooku / Mac Studiu vlož ten samý token — aplikace si tvůj tajný Gist najde automaticky a synchronizuje uložené příspěvky napříč celou historií.
 
 ## Lokální náhled
 
