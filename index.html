@@ -177,6 +177,21 @@
         <hr class="modal-divider" />
 
         <div class="modal-section">
+          <h3 class="modal-section-title">Vlastní zdroje &amp; návrhy autorů</h3>
+          <p class="modal-desc">
+            Další AI autoři sledovaní vedle centrálního feedu pro všechny čtenáře. Chceš přidat autora? Stačí dopsat jeho jméno do pole <code>wishlist</code> — ranní AI sama najde jeho nejlepší zdroje. Vlastník commituje přímo, ostatní odešlou návrh jako Pull Request.
+          </p>
+          <div id="custom-sources-list" class="custom-sources-list">Načítám vlastní zdroje…</div>
+          <div class="inline-actions">
+            <a class="btn-secondary link-btn" href="https://github.com/Shimara/aidigest/edit/main/custom-sources.json" target="_blank" rel="noopener noreferrer">
+              Navrhnout / upravit zdroje na GitHubu ↗
+            </a>
+          </div>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="modal-section">
           <h3 class="modal-section-title">Zdroj dat digestu</h3>
           <label class="field-label" for="input-data-base">Base URL zdroje dat (výchozí: <code>./data</code>)</label>
           <input id="input-data-base" type="url" class="text-input" placeholder="./data nebo https://raw.githubusercontent.com/user/repo/main/data" />

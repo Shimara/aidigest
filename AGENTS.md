@@ -1,30 +1,41 @@
-# Follow Builders PWA — Agent Instructions
+# AI Daily Digest — Agent Instructions
 
-This repository powers the daily AI Builders Digest PWA hosted on GitHub Pages (`https://shimara.github.io/aidigest/`).
+This repository powers the daily AI Daily Digest PWA hosted on GitHub Pages (`https://shimara.github.io/aidigest/`).
 
 ## Daily Digest Generation Procedure
 
 When asked to generate or update today's daily digest:
 
-1. **Fetch central feeds deterministically:**
+1. **Fetch central + custom feeds deterministically:**
    ```bash
    node scripts/fetch-feeds.mjs /tmp/fb-feeds.json
    ```
-   Check the printed `date` (`YYYY-MM-DD` in `Europe/Prague`) and `stats`. If `xBuilders`, `podcastEpisodes`, and `blogPosts` are all `0`, make no changes and report that there were no new updates today.
+   Check the printed `date` (`YYYY-MM-DD` in `Europe/Prague`) and `stats`.
 
-2. **Inspect schema & existing history:**
-   Read `/tmp/fb-feeds.json`, `data/index.json`, and the most recent file in `data/digests/` to match the exact JSON schema.
+2. **Resolve any new names in `custom-sources.json` (`wishlist`):**
+   If `customWishlist` in `/tmp/fb-feeds.json` is non-empty:
+   - For each name in `wishlist`, research their best public AI-focused sources (official blog / Ghost / Substack / WordPress RSS feed, YouTube channel RSS `https://www.youtube.com/feeds/videos.xml?channel_id=...`, or official web page).
+   - Prefer genuine RSS/Atom feeds that return HTTP 200 and carry real AI writing/talks. Verify every feed URL with `curl` before saving it.
+   - Move each resolved author from `wishlist` into `authors` in `custom-sources.json` with `{ "name", "role", "site", "sources": [{ "type": "rss"|"youtube"|"web", "label", "url" }] }`.
+   - Re-run `node scripts/fetch-feeds.mjs /tmp/fb-feeds.json` so their recent posts are fetched immediately.
 
-3. **Write `data/digests/<date>.json` following these strict rules:**
-   - **Zero fabrication:** Use ONLY facts, quotes, bios, and URLs present in `/tmp/fb-feeds.json`. Never invent content, guess job titles, or visit external sites.
+3. **Check for content:**
+   If `xBuilders`, `podcastEpisodes`, `blogPosts`, and `customArticles` are all `0` (and `custom-sources.json` was not modified), make no changes and report that there were no new updates today.
+
+4. **Inspect schema & existing history:**
+   Read `/tmp/fb-feeds.json`, `data/index.json`, and the most recent file in `data/digests/` to match the exact JSON schema. Avoid duplicating any custom article URL that already appeared in the previous day's digest JSON.
+
+5. **Write `data/digests/<date>.json` following these strict rules:**
+   - **Zero fabrication:** Use ONLY facts, quotes, bios, and URLs present in `/tmp/fb-feeds.json`. Never invent content, guess job titles, or fabricate links.
    - **Mandatory links:** Every item in `items` MUST include at least one exact `url` copied verbatim from `/tmp/fb-feeds.json` in its `links` array (`{ "label": "...", "url": "..." }`). Omit any item without a valid URL.
    - **X Builders (`type: "x"`):**
      - Include ONLY substantive posts (original takes, technical insights, product/model releases, industry analysis). Skip personal chatter, engagement bait, or vague link-only posts.
      - Set `author` to full name and `role` from the `bio` field. NEVER write `@handles`.
      - Write 2-4 crisp sentences in both Czech (`cs`) and English (`en`).
-   - **Official Blogs (`type: "blog"`, when present):**
-     - Summarize the core announcement, numbers/benchmarks, and practical impact in 2-3 paragraphs in both `cs` and `en`, using exact `title` and `url`.
-   - **Podcasts (`type: "podcast"`, at most 1 episode):**
+   - **Official Blogs & Custom Articles (`type: "blog"`):**
+     - Process both `blogs` and `customArticles` (with `contentType: "blog"`).
+     - Summarize the core announcement, argument, numbers/benchmarks, and practical takeaway in 2-3 paragraphs in both `cs` and `en`, using exact `author`, `role`, `title`, and `url`.
+   - **Podcasts (`type: "podcast"`):**
      - Write a standalone 3-paragraph remix in both `cs` and `en` (no filler like "In this episode" or "the host asks").
      - Populate 1-sentence `takeawayCs` / `takeawayEn` and 1 memorable direct quote (`quoteCs` / `quoteEn`) from the transcript.
      - Use exact `name` (`author`), `title`, and `url` from the JSON.
@@ -34,18 +45,18 @@ When asked to generate or update today's daily digest:
      - NEVER use em-dashes (`—`) in Czech or English.
    - Populate `headlineCs`, `headlineEn`, and 3-4 concise `highlights` (`{ "cs": "...", "en": "..." }`).
 
-4. **Update `data/index.json`:**
+6. **Update `data/index.json`:**
    - Update `updatedAt` to current ISO timestamp.
    - Upsert `{ "date": "<date>", "headlineCs": "...", "counts": { "x": N, "podcasts": M, "blogs": K } }` into `days`, sorted newest-first.
 
-5. **Validate JSON:**
+7. **Validate JSON:**
    ```bash
-   node -e "JSON.parse(require('fs').readFileSync('data/index.json','utf8')); JSON.parse(require('fs').readFileSync('data/digests/<date>.json','utf8')); console.log('JSON OK')"
+   node -e "JSON.parse(require('fs').readFileSync('data/index.json','utf8')); JSON.parse(require('fs').readFileSync('data/digests/<date>.json','utf8')); JSON.parse(require('fs').readFileSync('custom-sources.json','utf8')); console.log('JSON OK')"
    ```
 
-6. **Commit & push to `main`:**
+8. **Commit & push to `main`:**
    ```bash
-   git add data/
-   git commit -m "chore(digest): daily AI Builders Digest <date>"
+   git add data/ custom-sources.json
+   git commit -m "chore(digest): daily AI Daily Digest <date>"
    git push origin main
    ```

@@ -756,10 +756,43 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ffffff' : '#000000');
 }
 
+async function loadCustomSourcesList() {
+  const container = $('#custom-sources-list');
+  if (!container) return;
+  try {
+    const base = getBaseUrl().replace(/\/data$/, '');
+    const url = base && base !== '.' ? `${base}/custom-sources.json` : './custom-sources.json';
+    const data = await fetchJson(url);
+    const authors = data.authors || [];
+    const wishlist = data.wishlist || [];
+
+    if (authors.length === 0 && wishlist.length === 0) {
+      container.textContent = 'Zatím nejsou přidaní žádní vlastní autoři.';
+      return;
+    }
+
+    const authorPills = authors.map((a) => {
+      const label = a.sources?.[0]?.label || '';
+      const sub = label ? `<span class="source-pill-sub">· ${escapeHtml(label)}</span>` : '';
+      return `<span class="source-pill"><strong>${escapeHtml(a.name)}</strong>${sub}</span>`;
+    });
+
+    const wishlistPills = wishlist.map(
+      (name) =>
+        `<span class="source-pill pending">${escapeHtml(name)} <span class="source-pill-sub">· čeká na AI</span></span>`
+    );
+
+    container.innerHTML = [...authorPills, ...wishlistPills].join('');
+  } catch {
+    container.textContent = 'Nepodařilo se načíst seznam vlastních zdrojů.';
+  }
+}
+
 function openSettingsModal() {
   $('#input-data-base').value = state.dataBase === './data' ? '' : state.dataBase;
   $('#input-gist-token').value = state.gistToken || '';
   updateSyncStatusUi();
+  loadCustomSourcesList();
   $('#settings-modal').classList.remove('hidden');
 }
 
