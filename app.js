@@ -593,18 +593,25 @@ function updateNavButtons() {
 function renderHighlights() {
   const card = $('#highlights-card');
   const list = $('#highlights-list');
+  const printBox = $('#print-highlights');
   const items = state.digest?.highlights || [];
 
   if (items.length === 0) {
     card.style.display = 'none';
+    if (printBox) printBox.innerHTML = '';
     return;
   }
 
   card.style.display = '';
   const lang = state.highlightsLang;
-  list.innerHTML = items
+  const itemsHtml = items
     .map((h) => `<li>${escapeHtml(lang === 'en' ? (h.en || h.cs) : (h.cs || h.en))}</li>`)
     .join('');
+  list.innerHTML = itemsHtml;
+
+  if (printBox) {
+    printBox.innerHTML = `<h2>Rychlý přehled dne</h2><ul>${itemsHtml}</ul>`;
+  }
 
   document.querySelectorAll('#highlights-lang-toggle .lang-opt').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -1046,6 +1053,16 @@ function bindEvents() {
     const days = state.index?.days || [];
     const idx = days.findIndex((d) => d.date === state.currentDate);
     if (idx > 0) loadDay(days[idx - 1].date);
+  });
+  $('#btn-print')?.addEventListener('click', () => {
+    const prevTitle = document.title;
+    if (state.currentDate) {
+      document.title = `AI Daily Digest – ${state.currentDate}`;
+    }
+    window.print();
+    setTimeout(() => {
+      document.title = prevTitle;
+    }, 500);
   });
   $('#btn-refresh').addEventListener('click', () => {
     loadIndex(state.currentDate);

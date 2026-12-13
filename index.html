@@ -61,6 +61,13 @@
           <div class="header-actions">
             <button id="btn-prev-day" class="circle-btn" title="Předchozí den (←)" aria-label="Předchozí den">‹</button>
             <button id="btn-next-day" class="circle-btn" title="Následující den (→)" aria-label="Následující den">›</button>
+            <button id="btn-print" class="circle-btn" title="Tisk / Export PDF (i pro reMarkable)" aria-label="Tisk nebo export PDF">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V3h12v6"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7"/>
+              </svg>
+            </button>
             <button id="btn-refresh" class="circle-btn" title="Obnovit data z cloudu" aria-label="Obnovit data">↻</button>
             <button id="btn-settings-mobile" class="circle-btn" title="Nastavení a sync" aria-label="Nastavení">⚙</button>
           </div>
@@ -98,6 +105,9 @@
       <div class="mobile-search-wrap">
         <input id="search-mobile" type="search" class="search-input" placeholder="Hledat v tomto dni…" aria-label="Hledat v tomto dni" />
       </div>
+
+      <!-- Print / reMarkable Summary (hidden on screen) -->
+      <section id="print-highlights" class="print-only print-highlights" aria-hidden="true"></section>
 
       <!-- Feed Stream -->
       <section id="feed-stream" class="feed-stream" aria-live="polite"></section>

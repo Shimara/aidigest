@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-daily-digest-v6';
+const CACHE_NAME = 'ai-daily-digest-v7';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

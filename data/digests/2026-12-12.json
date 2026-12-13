@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T23:25:00+01:00",
+  "headlineCs": "GPT-6.3 Astra sklízí chválu i kritiku a Factory vysvětluje budoucnost software factories",
+  "headlineEn": "GPT-6.3 Astra draws praise and reality checks while Factory makes the case for software factories",
+  "highlights": [
+    {
+      "cs": "GPT-6.3 Astra reaguje na časové limity v promptech a prolomil ML plateau u Replitu, ale naráží na kritiku matoucího výběru modelů i přehnaného AGI hypu.",
+      "en": "GPT-6.3 Astra responds well to time constraints and broke through an ML plateau at Replit, while facing pushback on model-picker confusion and AGI hype."
+    },
+    {
+      "cs": "CEO Boxu Aaron Levie upozorňuje, že týmy čtvrtletí od čtvrtletí odstraňují rigidní omezení kolem agentů a přesouvají fokus na sandboxy, bezpečnost a evals.",
+      "en": "Box CEO Aaron Levie notes teams are stripping away rigid agent guardrails every quarter, shifting focus to sandboxes, security, tools, and evals."
+    },
+    {
+      "cs": "Matan Grinberg (Factory) v MAD Podcastu tvrdí, že kvůli novým zranitelnostem a post-kvantové kryptografii bude potřeba průběžně přepisovat veškerý software.",
+      "en": "Factory CEO Matan Grinberg argues on the MAD Podcast that continuous software rewriting is inevitable as frontier models uncover new vulnerabilities."
+    },
+    {
+      "cs": "Google Labs otevřel Project Genie naživo pro kohokoli bez pozvánky a Anthropic spustil vlastní podcast.",
+      "en": "Google Labs opened live Project Genie sessions to everyone without invites, and Anthropic launched its own podcast."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-thsottiaux-2026-12-12",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-12T06:17:00.000Z",
+      "cs": "Podělil se o praktický tip pro promptování GPT-6.3 Astra: model dobře reaguje na časová omezení, třeba když mu napíšeš, že odpověď potřebuješ rychle za 2 minuty, nebo mu naopak dáš 20 minut na vyladěný výsledek. Zároveň oslavil 11. narozeniny OpenAI a den vydání GPT-6.3 Astra s poznámkou, že trojnásobné limity znamenají, že reset limitů má teď trojnásobný dopad.",
+      "en": "Shared a practical prompting tip for GPT-6.3 Astra: the model responds well to explicit time-based constraints, such as asking for a quick 2-minute answer versus telling it to take 20 minutes for a polished result. He also marked OpenAI's 11th birthday alongside GPT-6.3 Astra day, noting that the 3X usage limits mean usage resets hit three times harder now that the reset has landed.",
+      "links": [
+        {
+          "label": "Prompt tip",
+          "url": "https://x.com/thsottiaux/status/2131634402371518654"
+        },
+        {
+          "label": "3X reset",
+          "url": "https://x.com/thsottiaux/status/2131494304573215049"
+        }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-12",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "Box CEO",
+      "handle": "levie",
+      "timestamp": "2026-12-12T04:20:16.000Z",
+      "cs": "Upozornil na zásadní posun v produktovém řízení agentů: každé čtvrtletí týmy odstraňují stále více rigidních pravidel a bublinkové fólie, kterou dřív kolem modelů stavěly, protože nové modely už samy udrží směr a vymyslí lepší postup. Hlavní prací je teď bezpečně rozšiřovat sandboxy, přístup k nástrojům a datům, zabezpečení, compute a evals. GPT-6.3 Astra označil za další obří skok, který nejvíc urychlí obory blízké programování, jako je design, kyberbezpečnost, výroba, life sciences a architektura.",
+      "en": "Observed a major shift in agent product management: each quarter, teams strip away more of the rigid bubble-wrap workflows and rules they previously built around models, because newer models stay on track and design better approaches on their own. The real work now is safely expanding sandboxes, tool access, security, compute, data access, and evals. He also called GPT-6.3 Astra a huge leap whose biggest impact will be accelerating fields adjacent to coding, including design, cybersecurity, manufacturing, life sciences, and architecture.",
+      "links": [
+        {
+          "label": "Agent PM shift",
+          "url": "https://x.com/levie/status/2131605029044044078"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "url": "https://x.com/levie/status/2131487204321202420"
+        }
+      ]
+    },
+    {
+      "id": "x-thenanyu-2026-12-12",
+      "type": "x",
+      "author": "Nan Yu",
+      "role": "Codex at OpenAI, formerly Linear",
+      "handle": "thenanyu",
+      "timestamp": "2026-12-11T21:21:03.000Z",
+      "cs": "Tvrdí, že modely jsou dnes už natolik dobré, že nejefektivnější způsob distribuce single-player softwaru je poslat někomu detailní specifikaci a nechat jeho Codex aplikaci rovnou postavit lokálně. Když uživatel chce něco upravit, jednoduše si to pár prompty doladí, což podle něj konečně naplňuje ideu skutečně přizpůsobitelného softwaru místo skládání nepadnoucích dílků.",
+      "en": "Argued that models are now strong enough that the best way to distribute single-player software is to send someone a thorough specification and let their Codex build it locally on their machine. If the user wants tweaks, they just prompt a few adjustments, realizing truly malleable software rather than gluing together ill-fitting components.",
+      "links": [
+        {
+          "label": "x.com/thenanyu",
+          "url": "https://x.com/thenanyu/status/2131499527731589212"
+        }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-12",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "Replit CEO",
+      "handle": "amasad",
+      "timestamp": "2026-12-12T00:46:16.000Z",
+      "cs": "Oznámil, že jeho ML projekt, u kterého se poslední tři generace modelů nedokázaly pohnout z místa, konečně prolomil GPT-6.3 Astra. V dalším příspěvku zdůraznil, že v Replitu neustále hledají pro zákazníky ty nejlepší tokeny za nejnižší cenu.",
+      "en": "Shared that an ML project of his had been stuck on a plateau across the last three generations of models, and GPT-6.3 Astra finally broke through. In a separate post, he emphasized Replit's ongoing focus on securing the best tokens at the lowest possible price for customers.",
+      "links": [
+        {
+          "label": "ML průlom",
+          "url": "https://x.com/amasad/status/2131534965041205721"
+        },
+        {
+          "label": "Cena tokenů",
+          "url": "https://x.com/amasad/status/2131551171441827898"
+        }
+      ]
+    },
+    {
+      "id": "x-danshipper-2026-12-12",
+      "type": "x",
+      "author": "Dan Shipper",
+      "role": "Every CEO",
+      "handle": "danshipper",
+      "timestamp": "2026-12-11T19:28:48.000Z",
+      "cs": "Vizualizoval strukturu psaní GPT-6.3 Astra oproti ostatním frontier modelům a ukázal, že Astra používá kratší věty i odpovědi, takže stručnost je zároveň její silnou i slabou stránkou. Podle něj působí civilněji a přirozeněji díky častějšímu oslovování ty a konkrétním příkladům z reálného světa, a zároveň připomněl, proč si lidé oblíbili model Neon pro jeho svěží styl.",
+      "en": "Visualized sentence-length patterns in GPT-6.3 Astra compared with other frontier models, showing that Astra writes shorter sentences and shorter answers, making concision both its strength and its weakness. He noted that Astra feels more casual and relatable because it uses 'you' and concrete real-world phrasing more often, while also highlighting why people love Neon for its fresh structural shapes.",
+      "links": [
+        {
+          "label": "Vizualizace stylu",
+          "url": "https://x.com/danshipper/status/2131471022029160857"
+        },
+        {
+          "label": "Srovnání",
+          "url": "https://x.com/danshipper/status/2131471281119977977"
+        }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-12",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "AI educator and interviewer",
+      "handle": "petergyang",
+      "timestamp": "2026-12-12T02:52:02.000Z",
+      "cs": "Zchladil nadšení kolem GPT-6.3 Astra jako AGI: nechal model v režimu extra high na pět pokusů přetvořit čtyři scény z traileru na GTA 6 v Three.js a Blenderu a výsledek označil za slušný, ale za očekáváním. Zároveň se pustil do virálních AI herních dem s tím, že 99 % z nich se nikdy nestane skutečnou hratelnou hrou na Steamu nebo v App Storu a AI nenahradí práci 5 000+ lidí, kteří na hře jako GTA 6 pracovali přes deset let.",
+      "en": "Pushed back on AGI hype around GPT-6.3 Astra after asking it (on extra-high effort with five revision attempts) to recreate four scenes from the GTA 6 trailer in Three.js and Blender, calling the output decent but below expectations. He also questioned viral AI game demos, pointing out that 99% never become real, lasting games on Steam or the App Store, and argued AI still cannot rival 5,000+ developers spending a decade crafting a title like GTA 6.",
+      "links": [
+        {
+          "label": "GTA 6 test",
+          "url": "https://x.com/petergyang/status/2131582821026369825"
+        },
+        {
+          "label": "AI herní dema",
+          "url": "https://x.com/petergyang/status/2131563954426290339"
+        }
+      ]
+    },
+    {
+      "id": "x-nikunj-2026-12-12",
+      "type": "x",
+      "author": "Nikunj Kothari",
+      "role": "Partner at FPV Ventures",
+      "handle": "nikunj",
+      "timestamp": "2026-12-12T04:21:57.000Z",
+      "cs": "Těší se na GPT-6.3 Astra, ale zkritizoval nepřehledný výběr modelů v OpenAI, kde vedle sebe figurují volby default, latest a 6.3 Astra. Přiznal, že i když s modely pracuje přes tři hodiny denně, už sám nepozná, který z nich má na co použít.",
+      "en": "Said he is excited for GPT-6.3 Astra, but criticized OpenAI's model picker for listing confusing options like default, latest, and 6.3 Astra. Even as someone spending more than three hours a day testing models, he admitted he can no longer tell which option to pick for what task.",
+      "links": [
+        {
+          "label": "x.com/nikunj",
+          "url": "https://x.com/nikunj/status/2131605451796275568"
+        }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-12",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "Vercel CEO",
+      "handle": "rauchg",
+      "timestamp": "2026-12-12T01:23:35.000Z",
+      "cs": "Postavil demo Vercel obchodu založené na otevřeném výzkumu Neural Deformable Optimizer (NeDO) od Nvidia a Dalian University (s uznáním pro AnkaHeChen), které plynule řeší fyziku látek přímo v prohlížeči. Zároveň vyzdvihl obrovské zrychlení vývoje ve Vercelu díky tomu, že vlastní nástroje používají k budování Vercelu, a rýpl si do dřívější skepse, zda má AI pro programování vůbec smysl.",
+      "en": "Built a browser-based Vercel store demo powered by Neural Deformable Optimizer (NeDO), open research from Nvidia and Dalian University (crediting AnkaHeChen) that solves cloth physics smoothly in the browser. He also highlighted Vercel's rapid shipping acceleration from dogfooding its own tools, joking about past doubts over whether AI coding was worth it.",
+      "links": [
+        {
+          "label": "NeDO demo",
+          "url": "https://x.com/rauchg/status/2131560563985756662"
+        },
+        {
+          "label": "Rychlost vývoje",
+          "url": "https://x.com/rauchg/status/2131440812827525386"
+        }
+      ]
+    },
+    {
+      "id": "x-googlelabs-2026-12-12",
+      "type": "x",
+      "author": "Google Labs",
+      "role": "Google AI tools & experiments",
+      "handle": "GoogleLabs",
+      "timestamp": "2026-12-11T23:20:33.000Z",
+      "cs": "Oznámil, že Project Genie si teď může vyzkoušet kdokoli naživo bez předplatného nebo pozvánky: stačí se přihlásit a spolu s ostatními v reálném čase ovlivňovat dění v živé relaci. Předplatitelé Google AI Ultra navíc mohou od dnešního dne spouštět vlastní livestreamy.",
+      "en": "Announced that anyone can now try Project Genie live without a subscription or invite by signing in and helping steer real-time sessions alongside others. Google AI Ultra subscribers can also pick from livestream apps and host their own sessions starting today.",
+      "links": [
+        {
+          "label": "Project Genie",
+          "url": "https://x.com/GoogleLabs/status/2131529602875174973"
+        }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-12",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO of Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-12T03:56:09.000Z",
+      "cs": "Pochválil Capy Captains jako pravděpodobnou špičku (SOTA) pro agentic coding, která změnila jeho pohled na fungování vlastní software factory. Zároveň vyzval k ochraně technologií obecného určení před monopolizací a naznačil příchod projektu ghardwarestack.",
+      "en": "Praised Capy Captains as likely state-of-the-art for agentic coding, saying it changed how he understands what his software factory can do. He also called for protecting general-purpose technologies against monopoly capture and teased that ghardwarestack is coming.",
+      "links": [
+        {
+          "label": "Capy Captains",
+          "url": "https://x.com/garrytan/status/2131598959835853265"
+        },
+        {
+          "label": "Ochrana před monopoly",
+          "url": "https://x.com/garrytan/status/2131531718616400305"
+        }
+      ]
+    },
+    {
+      "id": "x-steipete-2026-12-12",
+      "type": "x",
+      "author": "Peter Steinberger",
+      "role": "OpenClaw & OpenAI",
+      "handle": "steipete",
+      "timestamp": "2026-12-11T22:02:52.000Z",
+      "cs": "Stručně poznamenal, že persistent reasoning je pro agenty mnohem lepší přístup než příkazy typu /goal.",
+      "en": "Argued briefly that persistent reasoning beats /goal-style workflows for agents.",
+      "links": [
+        {
+          "label": "x.com/steipete",
+          "url": "https://x.com/steipete/status/2131510053069087090"
+        }
+      ]
+    },
+    {
+      "id": "x-alexalbert-2026-12-12",
+      "type": "x",
+      "author": "Alex Albert",
+      "role": "Research at Anthropic",
+      "handle": "alexalbert__",
+      "timestamp": "2026-12-11T16:43:42.000Z",
+      "cs": "Oznámil, že moderuje nový podcast Anthropicu, jehož první díly jsou už venku, a vyzval publikum, aby posílalo i nepříjemné otázky na kohokoli z Anthropicu v odpovědích nebo hlasovkách.",
+      "en": "Announced that he is hosting Anthropic's new podcast with the first episodes already out, and invited listeners to send tough questions for anyone at Anthropic via replies or voice notes.",
+      "links": [
+        {
+          "label": "Oznámení podcastu",
+          "url": "https://x.com/alexalbert__/status/2131429731061146017"
+        },
+        {
+          "label": "První epizody",
+          "url": "https://x.com/alexalbert__/status/2131429732638142839"
+        }
+      ]
+    },
+    {
+      "id": "x-realmadhuguru-2026-12-12",
+      "type": "x",
+      "author": "Madhu Guru",
+      "role": "Sr Director, AI at Meta (prev. Google)",
+      "handle": "realmadhuguru",
+      "timestamp": "2026-12-11T23:10:17.000Z",
+      "cs": "Vystřelil si z psaní dokumentů v roce 2026: správný postup je nasypat myšlenky do paralelních AI agentů, tři dny ladit 50 verzí, nakonec to vzdát, napsat dokument sám a všem tvrdit, že to odmakala flotila agentů, zatímco když ho rovnou napíšeš sám za den, jsi za boomera.",
+      "en": "Satirized 2026 doc-writing culture: the based way is spawning parallel AI agents, nitpicking through 50 drafts over three days, giving up to write it yourself, and still claiming an agent fleet did the heavy lifting, whereas writing it yourself in one day gets you called a boomer.",
+      "links": [
+        {
+          "label": "x.com/realmadhuguru",
+          "url": "https://x.com/realmadhuguru/status/2131527015643902347"
+        }
+      ]
+    },
+    {
+      "id": "x-zarazhangrui-2026-12-12",
+      "type": "x",
+      "author": "Zara Zhang",
+      "role": "Builder",
+      "handle": "zarazhangrui",
+      "timestamp": "2026-12-11T20:58:12.000Z",
+      "cs": "Upozornila, že AI tlačí všechny do stejnosti, takže lidé čím dál víc potřebují lepší způsoby, jak vyjádřit vlastní osobitost a vkus.",
+      "en": "Warned that AI is pushing everyone toward sameness, making it increasingly urgent to build better ways for people to express individuality and personal taste.",
+      "links": [
+        {
+          "label": "x.com/zarazhangrui",
+          "url": "https://x.com/zarazhangrui/status/2131493777907003718"
+        }
+      ]
+    },
+    {
+      "id": "podcast-mad-2026-12-12",
+      "type": "podcast",
+      "author": "The MAD Podcast with Matt Turck",
+      "role": "Host: Matt Turck · Guest: Matan Grinberg (Factory CEO)",
+      "title": "Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)",
+      "timestamp": "2026-12-10T12:30:00.000Z",
+      "takeawayCs": "Software se mění ze statických kódových základen na proměnlivý kód, který bude potřeba průběžně přepisovat pokaždé, když silnější AI model odhalí nové zranitelnosti, a skutečným jádrem engineeringu se stává okolní software factory složená ze specifikací, testů a kodifikovaného firemního know-how.",
+      "takeawayEn": "Software is shifting from static codebases into fluid code that must be continuously rewritten every time a stronger AI model discovers new vulnerabilities, making the surrounding software factory of specs, tests, and codified tribal knowledge the real engineering asset.",
+      "quoteCs": "Dřív lidští inženýři psali software. Teď budou stavět továrny, které ten software píšou.",
+      "quoteEn": "Human engineers used to build software. Now human engineers will build the factories that build their software.",
+      "cs": [
+        "Matan Grinberg strávil deset let v teoretické fyzice, než spoluzaložil Factory, firmu v hodnotě 5 miliard dolarů, která za tři roky vyrostla na budování AI software factories pro velké korporace. Po varování americké vlády, že objevy spojené s AI (odkazující na údajný důkaz P = BQP) ohrožují současné šifrovací standardy jako RSA a Diffie-Hellman, mluví Grinberg spíš o zdravé obezřetnosti než o panic-led growth. Firmy mají měsíce na přechod k post-kvantové kryptografii a Factory během 24 hodin vydalo open-source agent skill migrate-post-quantum, protože systematické migrace napříč celým kódem jsou přesně tím, v čem agenti excelují. Zásadnější ale je, že příště můžeme mít místo měsíců jen dny, takže se musí dramaticky zkrátit vývojové cykly a z vývojářů se čím dál víc stávají security engineers.",
+        "Když se kód bude přepisovat s každým novým frontier modelem, firemní know-how už nemůže žít jen v kódu nebo v hlavách lidí. Trvalou podobu produktu musí definovat specifikace, PRD, design systémy, deterministické CI kontroly, lintery a testy. Přesun pravidel do deterministických testů navíc řeší i context rot: místo cpát regulační PDF do kontextového okna agenta je lepší je spouštět v CI a nechat agenta reagovat na chyby. Návratnost investic do AI ve firmách dnes podle něj brzdí mnohem víc architektura kontextu a informací než samotné schopnosti modelů.",
+        "Stejně nekonvenční je jeho pohled na architekturu agentů. Odmítá paradigma AI kolegy, protože navázání agentů na oprávnění jednotlivých zaměstnanců jen klonuje sto let starou organizační strukturu do stínové hierarchie a zamyká firmy v lokálním minimu. Počítat, kolik agentů ti běží, nedává větší smysl než počítat procesy na notebooku; správnou jednotkou jsou sdílené, průběžně běžící work streams. Nakonec zmiňuje i bitter lesson pro agentní harnessy: modelově agnostický Droid od Factory překonává jedno-modelové nástroje právě proto, že podpora modelů od OpenAI, Anthropicu, Googlu i open-source brání přeučení na jeden styl. Open-source modely už u mnoha firemních zákazníků tvoří přes 50 % objemu tokenů, a to nejen kvůli ceně, ale i proto, že komerční frontier modely někdy firmám blokují obranné kyberbezpečnostní požadavky v momentě reálného útoku."
+      ],
+      "en": [
+        "Matan Grinberg spent a decade in theoretical physics before cofounding Factory, which has grown into a $5 billion company in three years building AI software factories for large enterprises. Following the US government's warning that AI-driven breakthroughs (linked to a purported P = BQP result) threaten current encryption standards like RSA and Diffie-Hellman, Grinberg sees a wake-up call for worry rather than panic-led growth. Companies have months to migrate to post-quantum cryptography, and Factory shipped an open-source migrate-post-quantum agent skill within 24 hours, because methodical codebase-wide migrations are exactly where agents shine. More importantly, future security shocks could leave days instead of months, meaning software cycle times must shrink dramatically and engineers are increasingly becoming security engineers.",
+        "As code gets rewritten every time a new frontier model drops, institutional knowledge can no longer live inside the code or in engineers' heads. Instead, the durable silhouette of a product lives in specs, PRDs, design systems, deterministic CI validators, linters, and tests. Offloading rules into deterministic checks also solves context rot: rather than stuffing regulatory PDFs into an agent's context window, run them automatically in CI and let agents iterate on failures. In Grinberg's view, enterprise ROI today is bottlenecked by the architecture of context and tribal knowledge far more than by model capability.",
+        "He is equally contrarian on agent architecture. He rejects the AI teammate paradigm because binding agents to individual employees' permissions simply clones a 100-year-old org chart into a shadow hierarchy, trapping teams in a local minimum. Counting how many agents you run is just as meaningless as counting processes on your laptop; the right abstraction is multiplayer, continuous work streams. Finally, Grinberg points to the bitter lesson of harnesses: Factory's model-agnostic Droid harness beats single-model competitors precisely because supporting OpenAI, Anthropic, Google, and open models prevents overfitting. Meanwhile, open-source models already account for over 50% of token volume at many enterprise customers, driven both by lower cost and by a surprising necessity: commercial frontier models sometimes refuse defensive cybersecurity requests when companies are actively under attack."
+      ],
+      "links": [
+        {
+          "label": "YouTube · DataDrivenNYC",
+          "url": "https://www.youtube.com/@DataDrivenNYC/videos"
+        }
+      ]
+    }
+  ]
+}

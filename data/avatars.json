@@ -108,6 +108,72 @@
         "https://github.com/felixrieseberg"
       ],
       "verifiedAt": "2026-12-13"
+    },
+    "ryo lu": {
+      "name": "Ryo Lu",
+      "handle": "ryolu_",
+      "role": "Designed Cursor, previously Notion and Stripe",
+      "image": "./assets/avatars/ryo-lu.jpg",
+      "verifiedSources": [
+        "https://github.com/ryokun6",
+        "https://ryo.lu/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "nikunj kothari": {
+      "name": "Nikunj Kothari",
+      "handle": "nikunj",
+      "role": "Partner at FPV Ventures",
+      "image": "./assets/avatars/nikunj-kothari.jpg",
+      "verifiedSources": [
+        "https://www.nikunjk.com/",
+        "https://github.com/kothari-nikunj"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "aditya agarwal": {
+      "name": "Aditya Agarwal",
+      "handle": "adityaag",
+      "role": "General Partner at SPC, Co-Founder at Bevel Health",
+      "image": "./assets/avatars/aditya-agarwal.jpg",
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Aditya_Agarwal",
+        "https://x.com/adityaag"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "amjad masad": {
+      "name": "Amjad Masad",
+      "handle": "amasad",
+      "role": "CEO at Replit",
+      "image": "./assets/avatars/amjad-masad.jpg",
+      "verifiedSources": [
+        "https://github.com/amasad",
+        "https://en.wikipedia.org/wiki/Amjad_Masad"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "peter steinberger": {
+      "name": "Peter Steinberger",
+      "handle": "steipete",
+      "role": "OpenAI · Founder of PSPDFKit",
+      "image": "./assets/avatars/peter-steinberger.jpg",
+      "verifiedSources": [
+        "https://github.com/steipete",
+        "https://steipete.me/"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    "nan yu": {
+      "name": "Nan Yu",
+      "handle": "thenanyu",
+      "role": "Codex at OpenAI, previously Linear",
+      "image": "./assets/avatars/nan-yu.jpg",
+      "verifiedSources": [
+        "https://github.com/thenanyu",
+        "https://x.com/thenanyu"
+      ],
+      "verifiedAt": "2026-12-13"
     }
   }
 }
