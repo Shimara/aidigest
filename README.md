@@ -11,7 +11,7 @@
 Základ denního přehledu vychází z otevřeného projektu **[Follow Builders](https://github.com/zarazhangrui/follow-builders)** (od Zary Zhang), který sleduje přední AI vývojáře, výzkumníky a zakladatele firem na X, oficiální AI blogy a podcasty — lidi, kteří AI skutečně staví, ne jen přeprodávají hype.
 
 Tento projekt celý digest **zprostředkovává v přehledném českém rozhraní ve stylu X/Twitteru**:
-- každý den ráno přibude čerstvý přehled v přirozené češtině (a u libovolného příspěvku si jedním klikem přepneš `CS | EN` na anglický originál),
+- každý den ráno přibude čerstvý přehled v češtině (a u libovolného příspěvku si jedním klikem přepneš `CS | EN` na anglický originál),
 - postupně přidávám i další vlastní autory a zdroje, které podle mě stojí ve světě vývoje AI za to sledovat (např. *Peter van Hees*),
 - **kdokoliv může přímo z aplikace poslat návrh**, koho dalšího do výběru zařadit.
 
