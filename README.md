@@ -42,24 +42,6 @@ Aplikace běží přímo na GitHub Pages na adrese **[https://shimara.github.io/
 
 ---
 
-## Synchronizace uložených příspěvků (`★`) mezi zařízeními
-
-Když si u příspěvku klikneš na hvězdičku `☆`, uloží se do záložky **Uložené**. Ve výchozím stavu se ukládá jen lokálně v daném prohlížeči.
-
-Pokud chceš mít své uložené příspěvky synchronizované napříč více zařízeními (např. mezi MacBooky, Mac Studiem a iPhonem), stačí si zdarma propojit svůj soukromý **GitHub Gist**. Tvoje uložené položky nikdo jiný nevidí a token zůstává uložený výhradně v tvém prohlížeči:
-
-1. Přihlas se na [GitHub](https://github.com/) (stačí bezplatný účet).
-2. Vytvoř si osobní token s oprávněním **`gist`**:
-   👉 **[Vytvořit GitHub token pro sync ↗](https://github.com/settings/tokens/new?scopes=gist&description=AI%20Daily%20Digest%20Sync)**
-   *(stačí zkontrolovat zaškrtnuté pole `gist`, dole kliknout na **Generate token** a zkopírovat vygenerovaný kód začínající `ghp_...`)*.
-3. V aplikaci **AI Daily Digest** klikni vlevo dole na **⚙ Nastavení & Sync**, vlož token do pole **GitHub Personal Access Token** a klikni na **Uložit nastavení**.
-   - Aplikace si u tebe na GitHubu sama vytvoří jeden tajný (soukromý) Gist se souborem `follow-builders-bookmarks.json`.
-4. Na každém dalším zařízení jen vlož **ten samý token** — aplikace si tvůj tajný Gist automaticky najde a propojí všechny uložené příspěvky napříč celou historií dnů.
-
-![AI Daily Digest — Device mockup (nainstalovaná macOS aplikace + iPhone)](docs/screenshots/device-mockup.png)
-
----
-
 ## Jak navrhnout další lidi ke sledování
 
 Máš tip na AI vývojáře, výzkumníka, blog nebo podcast, který by v přehledu neměl chybět? Můžeš poslat návrh přímo z aplikace:
@@ -69,6 +51,8 @@ Máš tip na AI vývojáře, výzkumníka, blog nebo podcast, který by v přehl
 3. Klikni na **Odeslat návrh přes GitHub ↗** — otevře se předvyplněný návrh, který stačí odeslat.
 
 Aktuálně přidané vlastní zdroje najdeš přímo v aplikaci i v souboru [`custom-sources.json`](./custom-sources.json).
+
+![AI Daily Digest — Device mockup (nainstalovaná macOS aplikace s návrhy zdrojů + iPhone)](docs/screenshots/device-mockup.png)
 
 ---
 
