@@ -1,6 +1,8 @@
 {
   "description": "Custom AI authors tracked alongside the central Follow Builders feed. To suggest a new author via Pull Request, just add their name to the 'wishlist' array — our daily cloud AI agent will automatically find their best AI feeds (blog/Substack/YouTube RSS) and move them into 'authors'.",
-  "wishlist": [],
+  "wishlist": [
+    "FELIX RIESEBERG (blog, něco dalšího?)"
+  ],
   "authors": [
     {
       "name": "Peter van Hees",
