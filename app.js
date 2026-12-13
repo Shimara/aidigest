@@ -1,5 +1,5 @@
 // ============================================================================
-// Follow Builders — X/Twitter-style PWA Client
+// AI Daily Digest — X-style PWA Client
 // Default language: Czech (CS), with per-post EN toggle + day-by-day history
 // ============================================================================
 

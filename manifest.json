@@ -1,7 +1,7 @@
 {
-  "name": "Follow Builders — AI Digest",
-  "short_name": "AI Builders",
-  "description": "Denní bilingvní AI Builders Digest v přehledném X/Twitter rozhraní s historií po dnech.",
+  "name": "AI Daily Digest",
+  "short_name": "AI Digest",
+  "description": "Denní AI přehled v přehledném X rozhraní s historií po dnech a přepínačem CS/EN.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
