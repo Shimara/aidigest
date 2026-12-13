@@ -1079,6 +1079,28 @@ button {
   color: var(--text-muted);
 }
 
+.field-label-spaced {
+  margin-top: 12px;
+}
+
+.text-area {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+}
+
+.text-area:focus {
+  border-color: var(--accent);
+}
+
 /* ---------- Responsive Breakpoints ---------- */
 
 @media (max-width: 1120px) {

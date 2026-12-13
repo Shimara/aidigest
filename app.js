@@ -14,6 +14,10 @@ const STORAGE_KEYS = {
   gistLastSync: 'fb_gist_last_sync'
 };
 
+const REPO_OWNER = 'Shimara';
+const REPO_NAME = 'aidigest';
+const CUSTOM_SOURCES_FILE = 'custom-sources.json';
+
 const GIST_FILENAME = 'ai-daily-digest-bookmarks.json';
 const GIST_DESCRIPTION = 'AI Daily Digest — Private Bookmarks Sync';
 const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
@@ -56,7 +60,8 @@ const state = {
   syncState: 'idle', // idle | syncing | ok | error
   syncError: '',
   syncTimer: null,
-  lastFocusSyncMs: 0
+  lastFocusSyncMs: 0,
+  canPushRepo: false
 };
 
 // -- DOM Helpers -------------------------------------------------------------
@@ -454,7 +459,6 @@ async function loadIndex(preferredDate = null) {
     const days = index.days || [];
     $('#days-count-badge').textContent = String(days.length);
     $('#meta-updated').textContent = formatTimestamp(index.updatedAt);
-    $('#meta-source').textContent = state.dataBase === './data' ? 'Cloud' : state.dataBase.replace(/^https?:\/\//, '');
 
     if (days.length === 0) {
       renderEmptyState('Zatím žádné digesty', 'Spusť cloudovou automatizaci nebo vygeneruj dnešní digest.');
@@ -756,44 +760,229 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ffffff' : '#000000');
 }
 
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+async function checkRepoPushAccess() {
+  state.canPushRepo = false;
+  if (!state.gistToken) {
+    updateCustomSourceButton();
+    return;
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${state.gistToken}`
+      }
+    });
+    if (res.ok) {
+      const repo = await res.json();
+      state.canPushRepo = Boolean(repo?.permissions?.push);
+    }
+  } catch {
+    state.canPushRepo = false;
+  }
+  updateCustomSourceButton();
+}
+
+function updateCustomSourceButton() {
+  const btn = $('#btn-submit-sources');
+  if (!btn) return;
+  btn.textContent = state.canPushRepo
+    ? 'Přidat ke zpracování AI'
+    : 'Odeslat návrh přes GitHub ↗';
+}
+
+function renderCustomSourcesPills(data) {
+  const container = $('#custom-sources-list');
+  if (!container) return;
+  const authors = data.authors || [];
+  const wishlist = data.wishlist || [];
+
+  if (authors.length === 0 && wishlist.length === 0) {
+    container.textContent = 'Zatím nejsou přidaní žádní vlastní autoři.';
+    return;
+  }
+
+  const authorPills = authors.map((a) => {
+    const label = a.sources?.[0]?.label || '';
+    const sub = label ? `<span class="source-pill-sub">· ${escapeHtml(label)}</span>` : '';
+    return `<span class="source-pill"><strong>${escapeHtml(a.name)}</strong>${sub}</span>`;
+  });
+
+  const wishlistPills = wishlist.map(
+    (name) =>
+      `<span class="source-pill pending">${escapeHtml(name)} <span class="source-pill-sub">· čeká na AI</span></span>`
+  );
+
+  container.innerHTML = [...authorPills, ...wishlistPills].join('');
+}
+
 async function loadCustomSourcesList() {
   const container = $('#custom-sources-list');
   if (!container) return;
   try {
-    const base = getBaseUrl().replace(/\/data$/, '');
-    const url = base && base !== '.' ? `${base}/custom-sources.json` : './custom-sources.json';
-    const data = await fetchJson(url);
-    const authors = data.authors || [];
-    const wishlist = data.wishlist || [];
-
-    if (authors.length === 0 && wishlist.length === 0) {
-      container.textContent = 'Zatím nejsou přidaní žádní vlastní autoři.';
-      return;
+    // Prefer fresh GitHub Contents API if owner token is connected so immediate commits show right away
+    if (state.gistToken && state.canPushRepo) {
+      const res = await fetch(
+        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CUSTOM_SOURCES_FILE}`,
+        {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${state.gistToken}`
+          }
+        }
+      );
+      if (res.ok) {
+        const file = await res.json();
+        const data = JSON.parse(base64ToUtf8(file.content));
+        renderCustomSourcesPills(data);
+        return;
+      }
     }
-
-    const authorPills = authors.map((a) => {
-      const label = a.sources?.[0]?.label || '';
-      const sub = label ? `<span class="source-pill-sub">· ${escapeHtml(label)}</span>` : '';
-      return `<span class="source-pill"><strong>${escapeHtml(a.name)}</strong>${sub}</span>`;
-    });
-
-    const wishlistPills = wishlist.map(
-      (name) =>
-        `<span class="source-pill pending">${escapeHtml(name)} <span class="source-pill-sub">· čeká na AI</span></span>`
-    );
-
-    container.innerHTML = [...authorPills, ...wishlistPills].join('');
+    const data = await fetchJson(`./${CUSTOM_SOURCES_FILE}`);
+    renderCustomSourcesPills(data);
   } catch {
     container.textContent = 'Nepodařilo se načíst seznam vlastních zdrojů.';
   }
 }
 
-function openSettingsModal() {
-  $('#input-data-base').value = state.dataBase === './data' ? '' : state.dataBase;
+async function submitCustomSources() {
+  const textarea = $('#input-custom-sources');
+  const statusEl = $('#custom-sources-status');
+  const btn = $('#btn-submit-sources');
+  const entries = (textarea?.value || '')
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (entries.length === 0) {
+    if (statusEl) {
+      statusEl.textContent = 'Zadej prosím alespoň jedno jméno, web nebo odkaz na X.';
+      statusEl.className = 'sync-status-line err';
+    }
+    return;
+  }
+
+  // Owner with write token -> commit directly to custom-sources.json wishlist
+  if (state.gistToken && state.canPushRepo) {
+    if (btn) btn.disabled = true;
+    if (statusEl) {
+      statusEl.textContent = 'Ukládám ke zpracování AI…';
+      statusEl.className = 'sync-status-line';
+    }
+    try {
+      const getRes = await fetch(
+        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CUSTOM_SOURCES_FILE}`,
+        {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${state.gistToken}`
+          }
+        }
+      );
+      if (!getRes.ok) throw new Error(`GitHub HTTP ${getRes.status}`);
+      const file = await getRes.json();
+      const data = JSON.parse(base64ToUtf8(file.content));
+      const existing = new Set((data.wishlist || []).map((x) => String(x).toLowerCase()));
+      const added = [];
+      for (const entry of entries) {
+        if (!existing.has(entry.toLowerCase())) {
+          data.wishlist = data.wishlist || [];
+          data.wishlist.push(entry);
+          existing.add(entry.toLowerCase());
+          added.push(entry);
+        }
+      }
+
+      if (added.length === 0) {
+        if (statusEl) {
+          statusEl.textContent = 'Tyto zdroje už jsou ve frontě ke zpracování.';
+          statusEl.className = 'sync-status-line ok';
+        }
+        return;
+      }
+
+      const nextContent = JSON.stringify(data, null, 2) + '\n';
+      const putRes = await fetch(
+        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CUSTOM_SOURCES_FILE}`,
+        {
+          method: 'PUT',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${state.gistToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `chore(sources): add to wishlist (${added.slice(0, 3).join(', ')})`,
+            content: utf8ToBase64(nextContent),
+            sha: file.sha
+          })
+        }
+      );
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub HTTP ${putRes.status}`);
+      }
+
+      textarea.value = '';
+      renderCustomSourcesPills(data);
+      if (statusEl) {
+        statusEl.textContent = `Přidáno (${added.length})! Ranní cloudová AI vybere nejlepší zdroje a navrhne je do digestu.`;
+        statusEl.className = 'sync-status-line ok';
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = `Nepodařilo se uložit: ${err.message}`;
+        statusEl.className = 'sync-status-line err';
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+    return;
+  }
+
+  // Visitors (or token without repo scope) -> open pre-filled GitHub Issue (zero JSON editing)
+  const title = `Návrh zdroje: ${entries.slice(0, 2).join(', ')}${entries.length > 2 ? '…' : ''}`;
+  const body = [
+    '### Navrhované zdroje pro AI Daily Digest',
+    '',
+    ...entries.map((e) => `- ${e}`),
+    '',
+    '_Odesláno z aplikace AI Daily Digest. Po schválení (label `approved`) cloudová AI sama vybere nejlepší zdroje daného autora._'
+  ].join('\n');
+
+  const issueUrl = `https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=source-suggestion`;
+  window.open(issueUrl, '_blank', 'noopener,noreferrer');
+  textarea.value = '';
+  if (statusEl) {
+    statusEl.textContent = 'Otevřel se předvyplněný návrh na GitHubu — stačí ho jedním klikem odeslat.';
+    statusEl.className = 'sync-status-line ok';
+  }
+}
+
+async function openSettingsModal() {
   $('#input-gist-token').value = state.gistToken || '';
+  const statusEl = $('#custom-sources-status');
+  if (statusEl) {
+    statusEl.textContent = '';
+    statusEl.className = 'sync-status-line';
+  }
   updateSyncStatusUi();
-  loadCustomSourcesList();
   $('#settings-modal').classList.remove('hidden');
+  await checkRepoPushAccess();
+  loadCustomSourcesList();
 }
 
 function bindEvents() {
@@ -906,6 +1095,8 @@ function bindEvents() {
     if (e.target === modal) modal.classList.add('hidden');
   });
 
+  $('#btn-submit-sources')?.addEventListener('click', submitCustomSources);
+
   $('#btn-sync-now').addEventListener('click', async () => {
     const tokenVal = $('#input-gist-token').value.trim();
     if (tokenVal && tokenVal !== state.gistToken) {
@@ -914,7 +1105,7 @@ function bindEvents() {
       localStorage.setItem(STORAGE_KEYS.gistToken, tokenVal);
       localStorage.removeItem(STORAGE_KEYS.gistId);
     }
-    await syncBookmarks();
+    await Promise.all([syncBookmarks(), checkRepoPushAccess()]);
   });
 
   $('#btn-disconnect-sync').addEventListener('click', () => {
@@ -923,28 +1114,16 @@ function bindEvents() {
     state.lastSyncAt = '';
     state.syncState = 'idle';
     state.syncError = '';
+    state.canPushRepo = false;
     localStorage.removeItem(STORAGE_KEYS.gistToken);
     localStorage.removeItem(STORAGE_KEYS.gistId);
     localStorage.removeItem(STORAGE_KEYS.gistLastSync);
     $('#input-gist-token').value = '';
     updateSyncStatusUi();
-  });
-
-  $('#btn-reset-source').addEventListener('click', () => {
-    state.dataBase = './data';
-    localStorage.removeItem(STORAGE_KEYS.dataBase);
-    $('#input-data-base').value = '';
-    loadIndex();
+    updateCustomSourceButton();
   });
 
   $('#btn-save-source').addEventListener('click', async () => {
-    const baseVal = $('#input-data-base').value.trim().replace(/\/+$/, '');
-    const nextBase = baseVal || './data';
-    const baseChanged = nextBase !== state.dataBase;
-    state.dataBase = nextBase;
-    if (baseVal) localStorage.setItem(STORAGE_KEYS.dataBase, baseVal);
-    else localStorage.removeItem(STORAGE_KEYS.dataBase);
-
     const tokenVal = $('#input-gist-token').value.trim();
     const tokenChanged = tokenVal !== state.gistToken;
     state.gistToken = tokenVal;
@@ -958,9 +1137,10 @@ function bindEvents() {
       localStorage.removeItem(STORAGE_KEYS.gistToken);
       localStorage.removeItem(STORAGE_KEYS.gistId);
       state.gistId = '';
+      state.canPushRepo = false;
     }
 
-    if (baseChanged) loadIndex();
+    await checkRepoPushAccess();
     if (state.gistToken) {
       const ok = await syncBookmarks();
       if (ok) modal.classList.add('hidden');

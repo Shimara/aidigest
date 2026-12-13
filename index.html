@@ -134,10 +134,6 @@
             <strong id="meta-updated">—</strong>
           </div>
           <div class="meta-row">
-            <span>Zdroj dat</span>
-            <strong id="meta-source">Cloud</strong>
-          </div>
-          <div class="meta-row">
             <span>Sync uložených</span>
             <strong id="meta-sync">Jen lokálně</strong>
           </div>
@@ -159,13 +155,28 @@
       </div>
       <div class="modal-body">
         <div class="modal-section">
-          <h3 class="modal-section-title">Soukromý sync uložených (GitHub Gist)</h3>
+          <h3 class="modal-section-title">Vlastní zdroje &amp; návrhy autorů</h3>
           <p class="modal-desc">
-            Synchronizuje uložené příspěvky napříč všemi tvými Macy přes tajný (soukromý) GitHub Gist.
-            Token zůstává jen lokálně v prohlížeči.
-            <a href="https://github.com/settings/tokens/new?scopes=gist&description=AI%20Daily%20Digest%20Sync" target="_blank" rel="noopener noreferrer">Vytvořit token s oprávněním <code>gist</code> ↗</a>
+            Napiš jméno, web nebo odkaz na X profil (každý na nový řádek). Cloudová AI na pozadí vybere nejlepší zdroje daného autora a zařadí je do denního digestu.
           </p>
-          <label class="field-label" for="input-gist-token">GitHub Personal Access Token (rozsah: <code>gist</code>)</label>
+          <div id="custom-sources-list" class="custom-sources-list">Načítám vlastní zdroje…</div>
+          <label class="field-label field-label-spaced" for="input-custom-sources">Přidat nebo navrhnout zdroje</label>
+          <textarea id="input-custom-sources" class="text-area" rows="3" placeholder="Např.:&#10;Simon Willison&#10;https://x.com/karpathy&#10;https://www.petervanhees.com"></textarea>
+          <div class="sync-status-line" id="custom-sources-status"></div>
+          <div class="inline-actions">
+            <button id="btn-submit-sources" type="button" class="btn-primary">Odeslat návrh přes GitHub ↗</button>
+          </div>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">Soukromý sync uložených (GitHub)</h3>
+          <p class="modal-desc">
+            Synchronizuje uložené příspěvky napříč všemi tvými Macy přes tajný GitHub Gist. Vlastníkovi repozitáře zároveň umožní přidávat zdroje výše jedním klikem. Token zůstává jen lokálně v prohlížeči.
+            <a href="https://github.com/settings/tokens/new?scopes=gist,public_repo&description=AI%20Daily%20Digest" target="_blank" rel="noopener noreferrer">Vytvořit GitHub token ↗</a>
+          </p>
+          <label class="field-label" for="input-gist-token">GitHub Personal Access Token</label>
           <input id="input-gist-token" type="password" class="text-input" placeholder="ghp_... (vlož stejný token na každém Macu)" autocomplete="off" />
           <div class="sync-status-line" id="modal-sync-status">Stav: Nepřipojeno (ukládá se jen lokálně)</div>
           <div class="inline-actions">
@@ -173,34 +184,9 @@
             <button id="btn-disconnect-sync" type="button" class="btn-danger-ghost hidden">Odpojit sync</button>
           </div>
         </div>
-
-        <hr class="modal-divider" />
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Vlastní zdroje &amp; návrhy autorů</h3>
-          <p class="modal-desc">
-            Další AI autoři sledovaní vedle centrálního feedu pro všechny čtenáře. Chceš přidat autora? Stačí dopsat jeho jméno do pole <code>wishlist</code> — ranní AI sama najde jeho nejlepší zdroje. Vlastník commituje přímo, ostatní odešlou návrh jako Pull Request.
-          </p>
-          <div id="custom-sources-list" class="custom-sources-list">Načítám vlastní zdroje…</div>
-          <div class="inline-actions">
-            <a class="btn-secondary link-btn" href="https://github.com/Shimara/aidigest/edit/main/custom-sources.json" target="_blank" rel="noopener noreferrer">
-              Navrhnout / upravit zdroje na GitHubu ↗
-            </a>
-          </div>
-        </div>
-
-        <hr class="modal-divider" />
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Zdroj dat digestu</h3>
-          <label class="field-label" for="input-data-base">Base URL zdroje dat (výchozí: <code>./data</code>)</label>
-          <input id="input-data-base" type="url" class="text-input" placeholder="./data nebo https://raw.githubusercontent.com/user/repo/main/data" />
-          <p class="field-hint">Ponech prázdné pro výchozí <code>./data</code>.</p>
-        </div>
       </div>
       <div class="modal-footer">
-        <button id="btn-reset-source" type="button" class="btn-secondary">Výchozí zdroj</button>
-        <button id="btn-save-source" type="button" class="btn-primary">Uložit &amp; synchronizovat</button>
+        <button id="btn-save-source" type="button" class="btn-primary">Uložit nastavení</button>
       </div>
     </div>
   </div>

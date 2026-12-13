@@ -12,12 +12,14 @@ When asked to generate or update today's daily digest:
    ```
    Check the printed `date` (`YYYY-MM-DD` in `Europe/Prague`) and `stats`.
 
-2. **Resolve any new names in `custom-sources.json` (`wishlist`):**
+2. **Resolve any new entries in `custom-sources.json` (`wishlist`):**
+   Entries in `wishlist` can be a plain person's name (e.g. `"Simon Willison"`), a website URL (e.g. `"https://simonwillison.net"`), or an X/Twitter profile link (e.g. `"https://x.com/..."`).
    If `customWishlist` in `/tmp/fb-feeds.json` is non-empty:
-   - For each name in `wishlist`, research their best public AI-focused sources (official blog / Ghost / Substack / WordPress RSS feed, YouTube channel RSS `https://www.youtube.com/feeds/videos.xml?channel_id=...`, or official web page).
-   - Prefer genuine RSS/Atom feeds that return HTTP 200 and carry real AI writing/talks. Verify every feed URL with `curl` before saving it.
-   - Move each resolved author from `wishlist` into `authors` in `custom-sources.json` with `{ "name", "role", "site", "sources": [{ "type": "rss"|"youtube"|"web", "label", "url" }] }`.
+   - For each entry, research the author or site and identify their **best public AI-focused sources** for a daily digest (official blog / Ghost / Substack / WordPress RSS feed, YouTube channel RSS `https://www.youtube.com/feeds/videos.xml?channel_id=...`, or official web page).
+   - Prefer genuine RSS/Atom feeds that return HTTP 200 and carry substantive AI writing/talks. Verify every feed URL with `curl` before saving it.
+   - Move each resolved entry from `wishlist` into `authors` in `custom-sources.json` with `{ "name", "role", "site", "sources": [{ "type": "rss"|"youtube"|"web", "label", "url" }] }`.
    - Re-run `node scripts/fetch-feeds.mjs /tmp/fb-feeds.json` so their recent posts are fetched immediately.
+   - Also check open GitHub issues labeled `source-suggestion` AND `approved` on `Shimara/aidigest` (if GitHub tools/CLI are available in the remote environment) and treat approved suggestions the same way, closing the issue with a short comment listing the discovered feeds.
 
 3. **Check for content:**
    If `xBuilders`, `podcastEpisodes`, `blogPosts`, and `customArticles` are all `0` (and `custom-sources.json` was not modified), make no changes and report that there were no new updates today.
