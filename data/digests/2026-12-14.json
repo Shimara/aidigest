@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T09:22:00+01:00",
+  "headlineCs": "Jason Fried odmítá SaaSpokalypsu a stavitelé rozebírají dopad AI na kreativní obory i kyberbezpečnost",
+  "headlineEn": "Jason Fried pushes back on the SaaSpocalypse as builders unpack AI's impact on creative industries and cybersecurity",
+  "highlights": [
+    {
+      "cs": "Jason Fried z 37signals v podcastu AI & I vysvětlil, proč týmový software jen tak nezanikne, jak v Basecampu přecházejí na kulturu rychlých dem a proč je hlavní novou dovedností soudnost.",
+      "en": "On AI & I, 37signals CEO Jason Fried explained why group software is far harder to replace than solo tools, how Basecamp is shifting to a demo culture, and why discernment is now the key skill."
+    },
+    {
+      "cs": "Aaron Levie popsal, jak AI agenti přetvoří film, hry, architekturu i design díky okamžitému prototypování, zatímco Guillermo Rauch označil dnešní éru za skutečné zrození softwarového inženýrství.",
+      "en": "Aaron Levie mapped out how AI agents will reshape film, gaming, architecture, and design through instant prototyping, while Guillermo Rauch called this era the true birth of software engineering."
+    },
+    {
+      "cs": "Amjad Masad vidí v AI cestu k samoopravnému softwaru, který posílí kyberobranu kritické infrastruktury, a Nikunj Kothari čeká v roce 2027 masivní přepisování lidmi psané architektury.",
+      "en": "Amjad Masad argued that AI economics enable self-healing software that tilts cybersecurity toward defenders, while Nikunj Kothari expects 2027 to bring a massive token-driven rewrite of human-written infrastructure."
+    },
+    {
+      "cs": "Zara Zhang upozornila na 25% pokles studentů informatiky na Harvardu při růstu zájmu o filozofii a Peter Yang porovnal GTA 6 záběry z GPT-6.3 Astra Ultra i postřehy CEO Linear o práci s agenty.",
+      "en": "Zara Zhang highlighted a 25% drop in Harvard computer science majors alongside growing philosophy enrollment, while Peter Yang shared GPT-6.3 Astra Ultra trailer tests and Linear's CEO on tracking agent work."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-levie-2026-12-14",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-14T05:25:03.000Z",
+      "cs": "Rozebral, jak AI agenti zásadně promění hry, animaci, film, architekturu, design fyzických produktů i marketing. Okamžité prototypování stovek variant zrychlí storyboarding i kvalitu výstupů desetkrát a umožní malým indie týmům konkurovat velkým studiím, kde dříve byly potřeba desítky či stovky lidí. Zároveň zdůraznil, že i když trh zaplaví nekvalitní obsah, nejvíc nakonec vytěží profesionálové s dobrým vkusem a technickými dovednostmi, kteří nově zvládnou většinu procesu sami.",
+      "en": "Laid out how AI agents are set to transform gaming, animation, film, architecture, physical product design, and marketing. Instant prototyping across hundreds of variants can make storyboarding and overall production quality ten times better while letting tiny indie teams compete on projects that previously required dozens or hundreds of people. Even with an initial wave of slop, he argues that experts with strong taste and technical skills will capture the biggest leverage.",
+      "links": [
+        { "label": "AI v kreativních oborech", "url": "https://x.com/levie/status/2132346105824502059" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-14",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-13T19:37:12.000Z",
+      "cs": "Upozornil, že lidé, kteří dříve nikdy nepsali kód, už dnes staví ohromující věci, což část tradičních expertů dráždí. Přirovnal to k přístupu Steva Jobse u iPhonu, který postupoval od zážitku koncového uživatele zpět k technickému řešení, a ke sporu mezi end-to-end testováním a triviálními testy typu add(2, 2). Současnou dobu označil za skutečné zrození softwarového inženýrství a vzkázal nováčkům, aby se nenechali zastrašit a soustředili se na dodávání hodnoty zákazníkům.",
+      "en": "Pointed out that people who have never touched code are already building remarkable products, much to the frustration of some traditional experts. He compared this shift to Steve Jobs working backwards from end-user experience on the iPhone and to the long-running debate between end-to-end testing and trivial unit tests. Calling this moment the true birth of software engineering, he urged newcomers not to feel diminished and to focus on shipping delight to customers.",
+      "links": [
+        { "label": "Zrození softwarového inženýrství", "url": "https://x.com/rauchg/status/2132198167341109454" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-14",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-13T19:24:41.000Z",
+      "cs": "Připomněl, že velká část světové kritické infrastruktury běží na zastaralém softwaru jednoduše proto, že jeho modernizace byla dosud ekonomicky neúnosná. Podle něj AI zásadně mění ekonomiku tvorby i údržby kódu, čímž postupně naklání rovnováhu sil ve prospěch kybernetických obránců. Své myšlenky k éře samoopravného softwaru rozepsal v článku pro Semafor.",
+      "en": "Noted that much of the world's critical infrastructure still runs on aging software simply because modernizing it was economically infeasible. AI is reshaping software economics in a way that ultimately tilts the balance of power toward cyber defenders, ushering in what he calls the era of self-healing software in a new piece for Semafor.",
+      "links": [
+        { "label": "Samoopravný software", "url": "https://x.com/amasad/status/2132195021084610570" }
+      ]
+    },
+    {
+      "id": "x-nikunj-2026-12-14",
+      "type": "x",
+      "author": "Nikunj Kothari",
+      "role": "Partner at FPV Ventures",
+      "handle": "nikunj",
+      "timestamp": "2026-12-14T01:30:41.000Z",
+      "cs": "Předpověděl, že rok 2027 bude rokem, kdy lidstvo začne spotřebovávat tokeny na přepisování každého základního stavebního bloku technické architektury napsaného lidmi. Současně podle něj firmy utratí obrovské množství tokenů za dočasnou ochranu a záplatování proti útočníkům. Trh už tento posun po událostech posledních měsíců částečně vnímá, ale podle Kothariho ho zatím zdaleka plně nezapracoval do ocenění.",
+      "en": "Predicted that 2027 will be the year humanity begins spending tokens to rewrite every fundamental building block of human-written technical architecture. At the same time, companies will burn massive token budgets patching and defending against bad actors as a stopgap. While recent events have caught the market's attention, he believes this shift is still not fully priced in.",
+      "links": [
+        { "label": "Přepis architektury v roce 2027", "url": "https://x.com/nikunj/status/2132287124024303811" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-14",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator, Creator of GStack & GBrain",
+      "handle": "garrytan",
+      "timestamp": "2026-12-13T18:06:46.000Z",
+      "cs": "Připomněl stavitelům, jaké konkurenční výhody jim v éře AI stále zůstávají: vlastní vkus, iniciativa, osobní i firemní znalostní báze, vlastní skill soubory a deterministické testy pro kontrolu výstupů agentů. Vedle hostované verze odkázal také na open-source variantu nástrojů GStack a GBrain, kterou si může každý provozovat sám a napojit na libovolné stávající agenty.",
+      "en": "Reminded builders of the moats that still hold up in the AI era: personal taste, agency, a personal and company brain, custom skill files, and deterministic tests for agent output. Alongside the hosted option, he pointed to the self-hostable open-source release designed to work with any existing agent setup.",
+      "links": [
+        { "label": "Konkurenční výhody v éře AI", "url": "https://x.com/garrytan/status/2132175412239483178" },
+        { "label": "Open-source self-host", "url": "https://x.com/garrytan/status/2132175574269607979" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-14",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-14T01:00:10.000Z",
+      "cs": "Sdílel postřeh z rozhovoru s CEO Linear Karrim Saarinenem: lidé dnes spouštějí spoustu agentů, ale večer často tápou, co vlastně dotáhli do konce, a pomáhá jim mít projektový workbench, kam se sbíhá kontext, uživatelská zpětná vazba i vzniklé issues. V samostatném testu nechal GPT-6.3 Astra Ultra v režimu persistent za hodinu znovuvytvořit čtyři záběry z traileru na GTA 6, přičemž výsledek hodnotil výrazně lépe než dříve a spotřeboval jen 3 % svého Pro limitu.",
+      "en": "Shared a takeaway from his interview with Linear CEO Karri Saarinen: running many agents often leaves people unsure what they actually accomplished by the end of the day, so pulling project context, user feedback, and issues into a shared workbench restores a clear sense of progress. Separately, he ran GPT-6.3 Astra Ultra in persistent mode for an hour to recreate four shots from the GTA 6 trailer, getting noticeably stronger results while using only 3% of his Pro limit.",
+      "links": [
+        { "label": "Linear CEO o práci s agenty", "url": "https://x.com/petergyang/status/2132279447936254228" },
+        { "label": "GTA 6 test s Astra Ultra", "url": "https://x.com/petergyang/status/2132254033054498842" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-14",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-13T18:21:47.000Z",
+      "cs": "Poznamenal, že když před šesti lety psal svou knihu Coding Career, nečekaně tím vytvořil přesný manuál pro svět, ve kterém je samotné psaní kódu vyřešený problém. To, co v kariéře kolem vývoje záleželo dřív, podle něj dnes záleží ještě mnohem víc. Kniha i audiokniha jsou kompletně zdarma online a tištěná verze je za nákladovou cenu na Amazonu, přičemž synchronizaci a formátování zajistil GPT6 Astra.",
+      "en": "Reflected that when he wrote his Coding Career book six years ago, he unintentionally wrote a guide to everything that still matters once coding itself is solved. Those surrounding career skills mattered back then, he noted, and matter even more today. Both the human-written book and narrated audiobook are free online, with print copies sold at cost after being ported and formatted with GPT6 Astra.",
+      "links": [
+        { "label": "Coding Career v éře AI", "url": "https://x.com/swyx/status/2132179190464340183" }
+      ]
+    },
+    {
+      "id": "x-zarazhangrui-2026-12-14",
+      "type": "x",
+      "author": "Zara Zhang",
+      "role": "Builder & Creator of Follow Builders",
+      "handle": "zarazhangrui",
+      "timestamp": "2026-12-14T03:38:20.000Z",
+      "cs": "Upozornila na data z Harvard Magazine, podle kterých klesl počet studentů oboru Computer Science na Harvardu mezi lety 2025 a 2026 o celých 25 %. Ve stejném období naopak roste počet studentů, kteří si volí jako hlavní obor filozofii.",
+      "en": "Highlighted data from Harvard Magazine showing that the number of computer science majors at Harvard fell by 25% between 2025 and 2026. Over the same period, enrollment in philosophy majors has been growing.",
+      "links": [
+        { "label": "Pokles CS na Harvardu", "url": "https://x.com/zarazhangrui/status/2132319249083588905" }
+      ]
+    },
+    {
+      "id": "podcast-aiandi-2026-12-14",
+      "type": "podcast",
+      "author": "AI & I by Every",
+      "role": "Guest: Jason Fried (CEO, 37signals / Basecamp)",
+      "title": "Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried",
+      "timestamp": "2026-12-04T18:53:36.000Z",
+      "takeawayCs": "Zatímco si jednotlivci díky AI snadno postaví vlastní jednoúčelové nástroje, týmový SaaS funguje jako sdílená ústava firmy a většina běžných podniků nechce udržovat interní software mimo svůj hlavní byznys.",
+      "takeawayEn": "While AI makes personal tools effortless to build, group SaaS acts as a company's shared operating constitution, and most non-tech businesses have no desire to maintain custom internal software outside their core craft.",
+      "quoteCs": "Zubař nepodniká v softwaru. Nepodniká v back-office CRM. To není to, co chce dělat, stejně jako já nechci čistit zuby.",
+      "quoteEn": "A dentist is not in the software business. They're not in the back office CRM business. This is not what they want to be doing any more than I want to clean teeth.",
+      "cs": [
+        "Ještě před rokem v 37signals nepoužívali AI k psaní produkčního kódu, ale skok v kvalitě modelů od konce loňského roku a nástup Opus 5.5 všechno obrátily naruby. Jason Fried se díky tomu po třiceti letech od začátků v 90. letech vrátil k vlastní tvorbě bez delegování na ostatní a přes víkend si pomocí Claude postavil nástroj na psaní, o kterém uvažoval deset let. V rámci firmy navíc dokázali během pár týdnů kompletně přepsat backend e-mailové služby HEY, do čehož by se dříve kvůli náročnosti vůbec nepustili. Protože cena experimentování spadla téměř na nulu, 37signals pozastavilo svou klasickou metodiku Shape Up a přešlo na kulturu rychlých dem: místo abstraktních pitchů lidé během dvou dnů rovnou postaví funkční prototyp na živých datech a tým okamžitě zkouší, jak se používá.",
+        "Možnost postavit cokoli během chvilky však přináší i dvě vážná rizika: rozbředlost produktu a chaos z rozdílného tempa lidí a agentů. Fried přirovnává dobrý produkt k kompaktní městské čtvrti, kde je vše na dosah, zatímco neřízené generování funkcí vede k neosobnímu předměstí. Právě proto s agenty nepracuje v několikadenních autonomních bězích, ale v dvou až tříminutových krocích po jedné drobné úpravě, aby udržel vlastní soudnost a nenechal si naservírovat stovky změn najednou. Velkou nevyřešenou výzvou v Basecampu je také soužití dvou rychlostí: i když Basecamp i HEY už mají CLI rozhraní pro agenty, agenti produkují tolik odpovědí a notifikací za 30 sekund, že zahlcují lidské kolegy. Tým proto hledá produktová pravidla, jak zkrotit hluk a zároveň automatizovat návazné věci kolem vydání nové funkce, jako jsou nápověda, interní oznámení a podklady pro podporu.",
+        "Hrozbu takzvané SaaSpokalypsy vidí Fried i Dan Shipper jako silně přehnanou. Postavit si nástroj pro jednoho člověka je tisíckrát jednodušší než navrhnout a dlouhodobě udržovat týmový software pro šedesát lidí, kde musí platit jasná pravidla a konzistence. Týmový SaaS funguje jako společná ústava nebo standardizovaný pravopis: jeho hodnota roste tím, že každý v týmu ví, kde věci najde, aniž by se musel učit pokaždé jiný vlastní výtvor kolegy, který navíc může odejít na dovolenou. Ušetřit 200 tisíc dolarů ročně za interní náhradu drahého systému dává smysl, ale stavět si náhradu nástroje za 800 dolarů se většině firem prodraží. Do budoucna Fried odmítá dalekosáhlé předpovědi a hlídá hlavně to, aby lidi práce s novými nástroji dál bavila; stejně jako dnes nikdo neříká, že práci odvedl jeho laptop nebo Figma, časem se přestane mluvit o tom, co udělala AI, a vrátí se jednoduché: podívejte, co jsme vytvořili."
+      ],
+      "en": [
+        "A year ago, 37signals was not using AI to write production code, yet rapid model progress and the arrival of Opus 5.5 transformed how the company operates. For Jason Fried, the shift brought back the hands-on joy of his 1990s beginnings: instead of delegating, he used Claude over a weekend to build a personal writing app he had wanted for a decade. Inside the company, the team rewrote the entire backend of its HEY email service in just a couple of weeks, an ambitious project they would never have attempted before. With exploration now almost free, 37signals paused its well-known Shape Up process and moved into a demo culture where teammates spend two days building a real prototype on live data rather than pitching abstract ideas on paper.",
+        "Unlimited generation speed introduces two new hazards: product sprawl and the friction of humans and agents operating at two completely different speeds. Fried compares great software to a tight, walkable city neighborhood, warning that unchecked feature additions quickly turn an app into lifeless suburban sprawl. That is why he rejects multi-day autonomous agent runs in favor of rapid two-to-three-minute iterations, reviewing one small change at a time so human discernment stays sharp. Inside Basecamp, where both Basecamp and HEY now expose CLIs for agents, the team is actively wrestling with agent noise: when an agent replies in 30 seconds with long updates and floods notifications, the workspace can feel out of control for human teammates. Meanwhile, they are automating the surrounding launch chores so help docs, customer announcements, and support updates ship the moment a feature goes live.",
+        "Both Fried and Dan Shipper view the hyped SaaSpocalypse as wildly overblown. Vibe coding a solo tool is a thousand times easier than building and maintaining group software that sixty people rely on every day. Shared SaaS works like a company constitution or standardized spelling: its compounding value lies in everyone agreeing on where work lives and how it flows, rather than maintaining bespoke tools written by someone who might go on sabbatical. Replacing a $200,000 enterprise contract might justify custom software, whereas rebuilding an $800 tool costs far more in distraction for non-tech businesses like dentists or real estate teams. Refusing to make grand predictions in a post-prediction era, Fried focuses on keeping the work genuinely enjoyable, expecting AI tools to fade into the background just like laptops or Figma until teams simply say, look what we made."
+      ],
+      "links": [
+        { "label": "YouTube · AI & I by Every", "url": "https://www.youtube.com/watch?v=8EVMh017XPk" }
+      ]
+    }
+  ]
+}
