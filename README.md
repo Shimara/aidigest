@@ -32,26 +32,50 @@ Aplikace běží na GitHub Pages na adrese **[https://shimara.github.io/aidigest
 
 ---
 
-## Vlastní zdroje a synchronizace
+## Funkce a podrobné návody
 
-Přímo v nabídce **`⌄`** → **Vlastní zdroje & nastavení** můžeš sledovat seznam vlastních autorů, navrhnout nové zdroje jedním klikem nebo si připojit soukromou synchronizaci uložených příspěvků (`★`) přes vlastní tajný GitHub Gist.
+Všechny klíčové funkce aplikace — včetně správy vlastních zdrojů a soukromé synchronizace napříč zařízeními — jsou detailně popsané na samostatných podstránkách:
 
 ![AI Daily Digest — Nastavení vlastních zdrojů a soukromý sync napříč zařízeními](docs/screenshots/device-mockup.png)
 
----
-
-## Funkce a podrobné návody
-
-Jednotlivé funkce aplikace jsou atomicky popsané na samostatných podstránkách:
-
-| Funkce | Popis | Podstránka |
-| :--- | :--- | :--- |
-| **Čtení & jazyk `EN`** | Výchozí čeština, přepínání jednotlivých karet do originálu, typy příspěvků (X, podcasty, blogy) a Rychlý přehled dne | [docs/READING.md](docs/READING.md) |
-| **Archiv, filtry & hledání** | Procházení historie dnů, automaticky skrývané prázdné záložky, fulltextové vyhledávání, klávesové zkratky (`←`, `→`, `/`) a tmavý/světlý režim | [docs/HISTORY_SEARCH.md](docs/HISTORY_SEARCH.md) |
-| **Instalace PWA & offline** | Instalace v Chrome i Safari, chování Service Workeru (`sw.js`), offline cache a ruční obnova dat | [docs/PWA.md](docs/PWA.md) |
-| **Vlastní zdroje & návrhy** | Přidání vlastních autorů přes GitHub Issue nebo přímý wishlist v `custom-sources.json` a ranní AI výběr RSS feedů | [docs/CUSTOM_SOURCES.md](docs/CUSTOM_SOURCES.md) |
-| **Soukromá synchronizace (`★`)** | Synchronizace uložených příspěvků napříč zařízeními přes tajný GitHub Gist | [docs/SYNC.md](docs/SYNC.md) |
-| **Ověřené profilové fotky** | Pravidlo dvou nezávislých zdrojů (`data/avatars.json`), chytrý fallback na iniciály a audit přes `audit-avatars.mjs` | [docs/AVATARS.md](docs/AVATARS.md) |
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="docs/READING.md">📖 Čtení &amp; jazyk EN</a></h3>
+      <p>Výchozí čeština, přepínání jednotlivých karet do anglického originálu, Rychlý přehled dne a struktura příspěvků z X, podcastů i blogů.</p>
+      <p><a href="docs/READING.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="docs/HISTORY_SEARCH.md">🗂 Archiv, filtry &amp; hledání</a></h3>
+      <p>Procházení archivu po dnech, automaticky skrývané prázdné záložky, fulltextové hledání, klávesové zkratky (<code>←</code>, <code>→</code>, <code>/</code>), menu <code>⌄</code> a tmavý/světlý režim.</p>
+      <p><a href="docs/HISTORY_SEARCH.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="docs/CUSTOM_SOURCES.md">➕ Vlastní zdroje &amp; návrhy</a></h3>
+      <p>Sledování vlastních autorů a blogů nad rámec hlavního feedu, odesílání návrhů přes GitHub Issue i přímý wishlist s ranním AI výběrem RSS.</p>
+      <p><a href="docs/CUSTOM_SOURCES.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="docs/SYNC.md">★ Soukromá synchronizace</a></h3>
+      <p>Obousměrná synchronizace uložených příspěvků (<code>★</code>) mezi Macy a iPhonem přes tvůj vlastní tajný GitHub Gist bez jakéhokoliv cizího serveru.</p>
+      <p><a href="docs/SYNC.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="docs/PWA.md">📲 Instalace PWA &amp; offline</a></h3>
+      <p>Instalace jako samostatná aplikace v Chrome a iOS Safari, strategie offline cache v Service Workeru (<code>sw.js</code>) a ruční obnova dat.</p>
+      <p><a href="docs/PWA.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="docs/AVATARS.md">🖼 Ověřené profilové fotky</a></h3>
+      <p>Pravidlo ověření ze dvou nezávislých oficiálních zdrojů (<code>data/avatars.json</code>), chytrý fallback na iniciály a audit přes <code>audit-avatars.mjs</code>.</p>
+      <p><a href="docs/AVATARS.md"><strong>Otevřít návod →</strong></a></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
