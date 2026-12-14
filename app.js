@@ -14,7 +14,7 @@ const STORAGE_KEYS = {
   gistLastSync: 'fb_gist_last_sync'
 };
 
-const APP_VERSION = 'v1.0';
+const APP_VERSION = 'v1.1';
 const REPO_OWNER = 'Shimara';
 const REPO_NAME = 'aidigest';
 const CUSTOM_SOURCES_FILE = 'custom-sources.json';
@@ -602,22 +602,32 @@ function renderHistory() {
   $('#mobile-history').innerHTML = mobileHtml;
 }
 
+function formatHighlightsCountCs(count) {
+  if (count <= 0) return '';
+  if (count === 1) return '1 bod';
+  if (count >= 2 && count <= 4) return `${count} body`;
+  return `${count} bodů`;
+}
+
 function renderHighlights() {
   const card = $('#highlights-card');
   const list = $('#highlights-list');
   const mobileCard = $('#mobile-highlights-card');
   const mobileList = $('#mobile-highlights-list');
+  const mobileCount = $('#mobile-highlights-count');
   const langBtn = $('#highlights-lang-btn');
   const items = state.digest?.highlights || [];
 
   if (items.length === 0) {
     if (card) card.style.display = 'none';
     if (mobileCard) mobileCard.style.display = 'none';
+    if (mobileCount) mobileCount.textContent = '';
     return;
   }
 
   if (card) card.style.display = '';
   if (mobileCard) mobileCard.style.display = '';
+  if (mobileCount) mobileCount.textContent = formatHighlightsCountCs(items.length);
 
   const isEn = state.highlightsLang === 'en';
   const html = items
