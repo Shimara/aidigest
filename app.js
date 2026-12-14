@@ -14,6 +14,7 @@ const STORAGE_KEYS = {
   gistLastSync: 'fb_gist_last_sync'
 };
 
+const APP_VERSION = 'v1.0';
 const REPO_OWNER = 'Shimara';
 const REPO_NAME = 'aidigest';
 const CUSTOM_SOURCES_FILE = 'custom-sources.json';
@@ -112,8 +113,10 @@ function formatDateShort(dateStr) {
   if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
-  const weekday = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short' }).format(dt);
-  return `${weekday} ${d}. ${m}. ${y}`;
+  const rawWeekday = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short' }).format(dt);
+  const weekday = rawWeekday.charAt(0).toUpperCase() + rawWeekday.slice(1);
+  const currentYear = new Date().getFullYear();
+  return y === currentYear ? `${weekday} ${d}. ${m}.` : `${weekday} ${d}. ${m}. ${y}`;
 }
 
 function formatTimestamp(iso) {
@@ -336,18 +339,21 @@ async function updateRemoteGist(gistId, store) {
 function updateSyncStatusUi() {
   const metaEl = $('#meta-sync');
   const modalStatus = $('#modal-sync-status');
+  const syncNowBtn = $('#btn-sync-now');
   const disconnectBtn = $('#btn-disconnect-sync');
 
   if (!state.gistToken) {
-    if (metaEl) metaEl.textContent = 'Jen lokálně';
+    if (metaEl) metaEl.textContent = 'Lokálně';
     if (modalStatus) {
       modalStatus.textContent = 'Stav: Nepřipojeno (ukládá se jen lokálně)';
       modalStatus.className = 'sync-status-line';
     }
+    syncNowBtn?.classList.add('hidden');
     disconnectBtn?.classList.add('hidden');
     return;
   }
 
+  syncNowBtn?.classList.remove('hidden');
   disconnectBtn?.classList.remove('hidden');
 
   if (state.syncState === 'syncing') {
@@ -365,7 +371,7 @@ function updateSyncStatusUi() {
   } else {
     const timeLabel = state.lastSyncAt ? formatTimestamp(state.lastSyncAt) : 'připojeno';
     const count = Object.keys(state.bookmarks.items).length;
-    if (metaEl) metaEl.textContent = `Gist · ${timeLabel}`;
+    if (metaEl) metaEl.textContent = 'Gist sync';
     if (modalStatus) {
       modalStatus.textContent = `Stav: Připojeno k tajnému Gistu (${count} uložených · ${timeLabel})`;
       modalStatus.className = 'sync-status-line ok';
@@ -495,8 +501,10 @@ async function loadIndex(preferredDate = null) {
     dot?.classList.remove('error');
 
     const days = index.days || [];
-    $('#days-count-badge').textContent = String(days.length);
-    $('#meta-updated').textContent = formatTimestamp(index.updatedAt);
+    const updatedEl = $('#meta-updated');
+    if (updatedEl) {
+      updatedEl.textContent = index.updatedAt ? `Aktualizováno ${formatTimestamp(index.updatedAt)}` : '—';
+    }
 
     if (days.length === 0) {
       renderEmptyState('Zatím žádné digesty', 'Spusť cloudovou automatizaci nebo vygeneruj dnešní digest.');
@@ -525,7 +533,6 @@ async function loadDay(dateStr) {
   }
 
   renderHistory();
-  updateNavButtons();
   $('#current-date-title').textContent = formatDateLong(dateStr);
   $('#feed-stream').innerHTML = `<div class="state-box"><p>Načítám digest pro ${escapeHtml(dateStr)}…</p></div>`;
 
@@ -534,6 +541,16 @@ async function loadDay(dateStr) {
     state.digest = digest;
     migrateLegacySavedIds();
     $('#current-date-subtitle').textContent = digest.headlineCs || '';
+
+    // Reset category tab to 'all' if the newly selected day has 0 items in that category
+    if (state.activeTab !== 'all' && state.activeTab !== 'saved') {
+      const hasCategoryItems = (digest.items || []).some((i) => i.type === state.activeTab);
+      if (!hasCategoryItems) {
+        state.activeTab = 'all';
+        syncTabButtonsUi();
+      }
+    }
+
     renderHighlights();
     updateCounts();
     renderFeed();
@@ -543,29 +560,31 @@ async function loadDay(dateStr) {
   }
 }
 
+function stepDay(delta) {
+  const days = state.index?.days || [];
+  const idx = days.findIndex((d) => d.date === state.currentDate);
+  const nextIdx = idx + delta;
+  if (idx !== -1 && nextIdx >= 0 && nextIdx < days.length) {
+    if (state.activeTab === 'saved') setActiveTab('all');
+    loadDay(days[nextIdx].date);
+  }
+}
+
 // -- Rendering ---------------------------------------------------------------
 
 function renderHistory() {
   const days = state.index?.days || [];
-  const todayIso = days[0]?.date;
 
   const desktopHtml = days
-    .map((day, idx) => {
+    .map((day) => {
       const active = day.date === state.currentDate ? 'active' : '';
       const counts = day.counts || {};
-      const parts = [];
-      if (counts.x) parts.push(`${counts.x} X`);
-      if (counts.podcasts) parts.push(`${counts.podcasts} Pod`);
-      if (counts.blogs) parts.push(`${counts.blogs} Blog`);
-      const badge = idx === 0 && day.date === todayIso ? '<span class="today-badge">Nejnovější</span>' : '';
+      const total = Number(counts.x || 0) + Number(counts.podcasts || 0) + Number(counts.blogs || 0);
 
       return `
         <button class="history-item ${active}" data-date="${escapeHtml(day.date)}">
-          <div class="history-item-top">
-            <span class="history-date">${escapeHtml(formatDateShort(day.date))}</span>
-            ${badge}
-          </div>
-          <span class="history-meta">${escapeHtml(parts.join(' · ') || 'Digest')}</span>
+          <span class="history-date">${escapeHtml(formatDateShort(day.date))}</span>
+          ${total > 0 ? `<span class="history-meta">${total}</span>` : ''}
         </button>
       `;
     })
@@ -583,32 +602,36 @@ function renderHistory() {
   $('#mobile-history').innerHTML = mobileHtml;
 }
 
-function updateNavButtons() {
-  const days = state.index?.days || [];
-  const idx = days.findIndex((d) => d.date === state.currentDate);
-  $('#btn-prev-day').disabled = idx === -1 || idx >= days.length - 1;
-  $('#btn-next-day').disabled = idx <= 0;
-}
-
 function renderHighlights() {
   const card = $('#highlights-card');
   const list = $('#highlights-list');
+  const mobileCard = $('#mobile-highlights-card');
+  const mobileList = $('#mobile-highlights-list');
+  const langBtn = $('#highlights-lang-btn');
   const items = state.digest?.highlights || [];
 
   if (items.length === 0) {
-    card.style.display = 'none';
+    if (card) card.style.display = 'none';
+    if (mobileCard) mobileCard.style.display = 'none';
     return;
   }
 
-  card.style.display = '';
-  const lang = state.highlightsLang;
-  list.innerHTML = items
-    .map((h) => `<li>${escapeHtml(lang === 'en' ? (h.en || h.cs) : (h.cs || h.en))}</li>`)
+  if (card) card.style.display = '';
+  if (mobileCard) mobileCard.style.display = '';
+
+  const isEn = state.highlightsLang === 'en';
+  const html = items
+    .map((h) => `<li>${escapeHtml(isEn ? (h.en || h.cs) : (h.cs || h.en))}</li>`)
     .join('');
 
-  document.querySelectorAll('#highlights-lang-toggle .lang-opt').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
+  if (list) list.innerHTML = html;
+  if (mobileList) mobileList.innerHTML = html;
+
+  if (langBtn) {
+    langBtn.classList.toggle('is-en', isEn);
+    langBtn.setAttribute('aria-pressed', String(isEn));
+    langBtn.title = isEn ? 'Přepnout přehled zpět na češtinu' : 'Zobrazit přehled anglicky';
+  }
 }
 
 function getAllSavedItems() {
@@ -625,11 +648,15 @@ function updateCounts() {
     saved: Object.keys(state.bookmarks.items).length
   };
 
-  $('#count-all').textContent = String(counts.all);
-  $('#count-x').textContent = String(counts.x);
-  $('#count-podcast').textContent = String(counts.podcast);
-  $('#count-blog').textContent = String(counts.blog);
-  $('#count-saved').textContent = String(counts.saved);
+  for (const [tab, count] of Object.entries(counts)) {
+    const countEl = $(`#count-${tab}`);
+    if (countEl) countEl.textContent = count > 0 ? String(count) : '';
+
+    if (tab !== 'all') {
+      const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+      btn?.classList.toggle('hidden', count === 0 && state.activeTab !== tab);
+    }
+  }
 }
 
 function getFilteredItems() {
@@ -728,10 +755,13 @@ function renderPostCard(item, { showDateChip = false } = {}) {
             </div>
             ${item.role ? `<span class="author-role">${escapeHtml(item.role)}</span>` : ''}
           </div>
-          <div class="lang-toggle" role="group" aria-label="Přepnout jazyk příspěvku">
-            <button type="button" class="lang-opt ${!isEn ? 'active' : ''}" data-action="lang" data-lang="cs">CS</button>
-            <button type="button" class="lang-opt ${isEn ? 'active' : ''}" data-action="lang" data-lang="en">EN</button>
-          </div>
+          <button
+            type="button"
+            class="quiet-lang-btn ${isEn ? 'is-en' : ''}"
+            data-action="toggle-lang"
+            aria-pressed="${isEn}"
+            title="${isEn ? 'Přepnout zpět na češtinu' : 'Zobrazit anglický originál'}"
+          >EN</button>
         </div>
         ${titleHtml}
         ${takeawayHtml}
@@ -740,7 +770,6 @@ function renderPostCard(item, { showDateChip = false } = {}) {
         <div class="post-footer">
           <div class="links-row">${linksHtml}</div>
           <div class="post-actions-right">
-            ${isEn ? '<span class="lang-indicator-en">EN originál</span>' : ''}
             <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-action="bookmark" title="${isSaved ? 'Odebrat z uložených' : 'Uložit příspěvek'}" aria-label="Uložit příspěvek">
               ${isSaved ? '★' : '☆'}
             </button>
@@ -779,13 +808,18 @@ function renderEmptyState(title, desc) {
   `;
 }
 
-function setActiveTab(tabName) {
-  state.activeTab = tabName;
+function syncTabButtonsUi() {
   document.querySelectorAll('.tab-btn').forEach((b) => {
-    const active = b.dataset.tab === tabName;
+    const active = b.dataset.tab === state.activeTab;
     b.classList.toggle('active', active);
     b.setAttribute('aria-selected', String(active));
   });
+}
+
+function setActiveTab(tabName) {
+  state.activeTab = tabName;
+  syncTabButtonsUi();
+  updateCounts();
   renderFeed();
 }
 
@@ -1014,6 +1048,8 @@ async function submitCustomSources() {
 
 async function openSettingsModal() {
   $('#input-gist-token').value = state.gistToken || '';
+  const advDetails = $('#advanced-sync-details');
+  if (advDetails) advDetails.open = Boolean(state.gistToken);
   const statusEl = $('#custom-sources-status');
   if (statusEl) {
     statusEl.textContent = '';
@@ -1023,6 +1059,33 @@ async function openSettingsModal() {
   $('#settings-modal').classList.remove('hidden');
   await checkRepoPushAccess();
   loadCustomSourcesList();
+}
+
+function setMoreMenuOpen(open) {
+  const menu = $('#more-menu');
+  const btn = $('#btn-more-menu');
+  if (!menu || !btn) return;
+  menu.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+}
+
+function openMobileSearch() {
+  const wrap = $('#mobile-search-wrap');
+  const input = $('#search-mobile');
+  if (!wrap || !input) return;
+  wrap.classList.remove('hidden');
+  input.focus();
+}
+
+function closeMobileSearch() {
+  const wrap = $('#mobile-search-wrap');
+  if (wrap) wrap.classList.add('hidden');
+  if (state.searchQuery) {
+    state.searchQuery = '';
+    if ($('#search-desktop')) $('#search-desktop').value = '';
+    if ($('#search-mobile')) $('#search-mobile').value = '';
+    renderFeed();
+  }
 }
 
 function bindEvents() {
@@ -1036,21 +1099,40 @@ function bindEvents() {
   $('#history-list').addEventListener('click', onHistoryClick);
   $('#mobile-history').addEventListener('click', onHistoryClick);
 
-  // Prev / Next / Refresh
-  $('#btn-prev-day').addEventListener('click', () => {
-    const days = state.index?.days || [];
-    const idx = days.findIndex((d) => d.date === state.currentDate);
-    if (idx !== -1 && idx < days.length - 1) loadDay(days[idx + 1].date);
+  // Scroll-down / Chevron More Menu (▾)
+  $('#btn-more-menu')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isHidden = $('#more-menu')?.classList.contains('hidden');
+    setMoreMenuOpen(Boolean(isHidden));
   });
-  $('#btn-next-day').addEventListener('click', () => {
-    const days = state.index?.days || [];
-    const idx = days.findIndex((d) => d.date === state.currentDate);
-    if (idx > 0) loadDay(days[idx - 1].date);
+
+  // Auto-close menu when any menu item is clicked (including future PDF / reMarkable actions)
+  $('#more-menu')?.addEventListener('click', (e) => {
+    if (e.target.closest('.menu-item')) {
+      setMoreMenuOpen(false);
+    }
   });
+
+  // Dismiss menu reliably on first outside tap on iPadOS/iOS (where document 'click' may not fire)
+  const closeMenuOnOutsideEvent = (e) => {
+    const menu = $('#more-menu');
+    if (!menu || menu.classList.contains('hidden')) return;
+    const wrap = $('#more-menu-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      setMoreMenuOpen(false);
+    }
+  };
+  document.addEventListener('pointerdown', closeMenuOnOutsideEvent);
+  document.addEventListener('click', closeMenuOnOutsideEvent);
+
   $('#btn-refresh').addEventListener('click', () => {
     loadIndex(state.currentDate);
     syncBookmarks();
   });
+
+  // Mobile collapsible search
+  $('#btn-toggle-mobile-search')?.addEventListener('click', openMobileSearch);
+  $('#btn-close-mobile-search')?.addEventListener('click', closeMobileSearch);
 
   // Filter Tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -1067,7 +1149,7 @@ function bindEvents() {
   $('#search-desktop').addEventListener('input', (e) => onSearch(e.target.value));
   $('#search-mobile').addEventListener('input', (e) => onSearch(e.target.value));
 
-  // Per-post CS/EN toggle, Bookmark, & Date jump delegation
+  // Per-post EN toggle, Bookmark, & Date jump delegation
   $('#feed-stream').addEventListener('click', (e) => {
     const jumpBtn = e.target.closest('[data-action="jump-date"]');
     if (jumpBtn && jumpBtn.dataset.date) {
@@ -1083,9 +1165,10 @@ function bindEvents() {
     const findItem = () =>
       (state.digest?.items || []).find((i) => i.id === id) || state.bookmarks.items[id];
 
-    const langBtn = e.target.closest('[data-action="lang"]');
+    const langBtn = e.target.closest('[data-action="toggle-lang"]');
     if (langBtn) {
-      state.itemLangs.set(id, langBtn.dataset.lang);
+      const nextLang = state.itemLangs.get(id) === 'en' ? 'cs' : 'en';
+      state.itemLangs.set(id, nextLang);
       const item = findItem();
       if (item) {
         const wrapper = document.createElement('div');
@@ -1112,11 +1195,9 @@ function bindEvents() {
     }
   });
 
-  // Highlights CS/EN toggle
-  $('#highlights-lang-toggle').addEventListener('click', (e) => {
-    const btn = e.target.closest('.lang-opt');
-    if (!btn) return;
-    state.highlightsLang = btn.dataset.lang;
+  // Highlights EN toggle
+  $('#highlights-lang-btn')?.addEventListener('click', () => {
+    state.highlightsLang = state.highlightsLang === 'en' ? 'cs' : 'en';
     renderHighlights();
   });
 
@@ -1129,7 +1210,6 @@ function bindEvents() {
   // Settings & Sync modal
   const modal = $('#settings-modal');
   $('#btn-settings').addEventListener('click', openSettingsModal);
-  $('#btn-settings-mobile')?.addEventListener('click', openSettingsModal);
   $('#btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.add('hidden');
@@ -1202,17 +1282,37 @@ function bindEvents() {
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!$('#more-menu')?.classList.contains('hidden')) {
+        setMoreMenuOpen(false);
+        return;
+      }
+      if (!modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+        return;
+      }
+      if (e.target.id === 'search-mobile') {
+        closeMobileSearch();
+        return;
+      }
+    }
+
     if (e.target.matches('input, textarea')) {
       if (e.key === 'Escape') e.target.blur();
       return;
     }
+
     if (e.key === '/') {
       e.preventDefault();
-      $('#search-desktop')?.focus();
+      if (window.matchMedia('(max-width: 1120px)').matches) {
+        openMobileSearch();
+      } else {
+        $('#search-desktop')?.focus();
+      }
     } else if (e.key === 'ArrowLeft') {
-      $('#btn-prev-day')?.click();
+      stepDay(1);
     } else if (e.key === 'ArrowRight') {
-      $('#btn-next-day')?.click();
+      stepDay(-1);
     }
   });
 }
@@ -1220,6 +1320,8 @@ function bindEvents() {
 // -- Init --------------------------------------------------------------------
 
 function init() {
+  const versionBadge = $('#app-version-badge');
+  if (versionBadge) versionBadge.textContent = APP_VERSION;
   const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
   applyTheme(savedTheme);
   bindEvents();

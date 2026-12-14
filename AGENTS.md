@@ -2,6 +2,21 @@
 
 This repository powers the daily AI Daily Digest PWA hosted on GitHub Pages (`https://shimara.github.io/aidigest/`).
 
+## Hlavní pravidla vývoje (Lokálně → Kontrola → „Naostro“)
+
+Při jakémkoli vývoji a úpravách aplikace **VŽDY** dodržuj tento postup:
+
+1. **Návrh vs. implementace:** Pokud uživatel chce návrh, názor nebo konzultaci, nejprve pouze popiš návrh a **nesahej do kódu**, dokud implementaci neschválí.
+2. **Nejdřív pouze lokálně (žádný automatický push na GitHub):** Veškeré úpravy kódu, UI, stylů, skriptů nebo dokumentace dělej **výhradně lokálně**. Nikdy nespouštěj `git push` z vlastní iniciativy, protože push do `main` okamžitě přepíše veřejnou ostrou aplikaci na GitHub Pages.
+3. **Lokální kontrola v aplikaci:** Po úpravě spusť (nebo ověř) lokální server `node scripts/preview.mjs` (`http://127.0.0.1:3456`), aby si uživatel změny zkontroloval lokálně v prohlížeči. Při změně `index.html`, `styles.css` nebo `app.js` vždy navyš `CACHE_NAME` v `sw.js`, aby lokální náhled ani PWA nezůstaly na staré cache.
+4. **Nasazení „naostro“ až na pokyn:** Commit a `git push origin main` proveď **teprve po výslovném potvrzení uživatele** po lokální kontrole — uživatel pro nasazení na GitHub používá pokyn **„naostro“** (např. *„dej to naostro“*, *„můžeš naostro“*, *„pushni to“*). Před pushem nejprve proveď `git pull --rebase`, aby nevznikl konflikt s ranním digestem.
+5. **Verzování aplikace (`vX.Y` — `v1.0`, `v1.1`, `v1.2`…):**
+   - Každé nasazení úprav aplikace (nová featura nebo oprava kódu/UI) „naostro“ zvedne druhé číslo verze o 1 (první číslo jen při zásadním přepsání aplikace).
+   - Denní generování digestů (`data/`, `custom-sources.json`) verzi aplikace nezvedá.
+   - Při přípravě nové verze spusť `node scripts/release.mjs` (nebo `node scripts/release.mjs major`), což zvedne `VERSION`, `CACHE_NAME` v `sw.js`, `APP_VERSION` v `app.js` a doplní `CHANGELOG.md`.
+   - Při nasazení „naostro“ vytvoř k release commitu i git tag (`git tag vX.Y`) a pushni včetně tagů (`git push origin main --tags`).
+6. **Výjimka pro ranní automatizaci:** Pravidlo č. 2–5 neomezuje automatický ranní běh *Daily Digest Generation Procedure* níže — když je agent výslovně požádán o vygenerování denního digestu, aktualizuje `data/` (případně `custom-sources.json`) a pushne je rovnou do `main`.
+
 ## Daily Digest Generation Procedure
 
 When asked to generate or update today's daily digest:

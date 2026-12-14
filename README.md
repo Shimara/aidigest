@@ -2,7 +2,7 @@
 
 **Denní souhrn toho nejdůležitějšího ze světa AI v češtině — přehledně, kompaktně a bez zbytečného šumu.**
 
-👉 **[Otevřít aplikaci AI Daily Digest ↗](https://shimara.github.io/aidigest/)** *(funguje přímo v prohlížeči, nic nemusíš stahovat z GitHubu)*
+👉 **[Otevřít aplikaci AI Daily Digest ↗](https://shimara.github.io/aidigest/)** *(běží přímo v prohlížeči, nic nemusíš instalovat z GitHubu)*
 
 ![AI Daily Digest — Hero shot (MacBook Pro + iPhone)](docs/screenshots/hero-shot.png)
 
@@ -12,47 +12,46 @@
 
 Základ denního přehledu vychází z otevřeného projektu **[Follow Builders](https://github.com/zarazhangrui/follow-builders)** (od Zary Zhang), který sleduje přední AI vývojáře, výzkumníky a zakladatele firem na X, oficiální AI blogy a podcasty — lidi, kteří AI skutečně staví, ne jen přeprodávají hype.
 
-Tento projekt celý digest **zprostředkovává v přehledném českém rozhraní ve stylu X/Twitteru**:
-- každý den ráno přibude čerstvý přehled v češtině (a u libovolného příspěvku si jedním klikem přepneš `CS | EN` na anglický originál),
-- postupně přidávám i další vlastní autory a zdroje, které podle mě stojí ve světě vývoje AI za to sledovat (např. *Peter van Hees*),
+Tento projekt celý digest **zprostředkovává v čistém českém rozhraní**:
+- každý den ráno přibude čerstvý přehled v češtině (a u libovolného příspěvku si jedním klikem přepneš **`EN`** na anglický originál),
+- u autorů se zobrazují **ověřené reálné portréty** (případně barevné iniciály, pokud profil zatím není ověřený),
+- postupně přidávám i **vlastní autory a blogy**, které podle mě stojí ve světě vývoje AI za to sledovat (např. *Peter van Hees* nebo *Felix Rieseberg*),
 - **kdokoliv může přímo z aplikace poslat návrh**, koho dalšího do výběru zařadit.
 
-### Co aplikace umí
-- **Výchozí čeština + přepínač `CS | EN` u každé karty** — čteš rychle v češtině, a když tě konkrétní příspěvek zaujme, přepneš si jen ten jeden do anglického originálu.
-- **Historie po jednotlivých dnech** — v levém panelu (nebo šipkami `←` / `→`) se můžeš kdykoliv vrátit k předchozím dnům.
-- **Rychlé filtry a vyhledávání** — přepínání mezi `Vše`, `X`, `Podcasty`, `Blogy` a `Uložené`, plus okamžité vyhledávání klávesou `/`.
-- **Tmavý i světlý režim** a plně responzivní zobrazení pro telefon.
+---
+
+## Jak aplikace vypadá v praxi
+
+Aplikace běží na GitHub Pages na adrese **[https://shimara.github.io/aidigest/](https://shimara.github.io/aidigest/)** a je připravená jako **PWA (Progressive Web App)** pro desktop i mobil — podporuje tmavý i světlý režim, archiv po dnech a okamžité vyhledávání.
+
+![AI Daily Digest v Google Chrome — instalace jako Chrome aplikace a světlý režim](docs/screenshots/browser-chrome-pwa.png)
+
+### Rychlá instalace do plochy nebo Docku
+- **Google Chrome (macOS / Windows):** V pravé části adresního řádku klikni na **Nainstalovat** *(případně menu `⋮` → **Odeslat, uložit a sdílet** → **Nainstalovat stránku jako aplikaci**)*.
+- **iPhone / iPad (Safari):** Klepni na tlačítko **Sdílet** a zvol **Přidat na plochu**.
 
 ---
 
-## Jak aplikaci používat a nainstalovat jako Google Chrome aplikaci
+## Vlastní zdroje a synchronizace
 
-Aplikace běží přímo na GitHub Pages na adrese **[https://shimara.github.io/aidigest/](https://shimara.github.io/aidigest/)** a je připravená jako **PWA (Progressive Web App)** — můžeš si ji nainstalovat jako samostatnou aplikaci bez lišt prohlížeče:
+Přímo v nabídce **`⌄`** → **Vlastní zdroje & nastavení** můžeš sledovat seznam vlastních autorů, navrhnout nové zdroje jedním klikem nebo si připojit soukromou synchronizaci uložených příspěvků (`★`) přes vlastní tajný GitHub Gist.
 
-![AI Daily Digest v Google Chrome — instalace jako Chrome aplikace a světlý režim s přepínačem EN](docs/screenshots/browser-chrome-pwa.png)
-
-### Google Chrome (macOS / Windows)
-1. Otevři **[https://shimara.github.io/aidigest/](https://shimara.github.io/aidigest/)** v Google Chrome.
-2. V pravé části adresního řádku klikni na ikonu **Nainstalovat** *(případně v menu `⋮` → **Odeslat, uložit a sdílet** → **Nainstalovat stránku jako aplikaci**)*.
-3. Aplikace se objeví mezi tvými aplikacemi (na Macu i v Docku / Launchpadu) a otevírá se jako čisté samostatné okno.
-
-### iPhone / iPad (Safari)
-1. Otevři **[https://shimara.github.io/aidigest/](https://shimara.github.io/aidigest/)** v Safari.
-2. Klepni na tlačítko **Sdílet** a zvol **Přidat na plochu**.
+![AI Daily Digest — Nastavení vlastních zdrojů a soukromý sync napříč zařízeními](docs/screenshots/device-mockup.png)
 
 ---
 
-## Jak navrhnout další lidi ke sledování
+## Funkce a podrobné návody
 
-Máš tip na AI vývojáře, výzkumníka, blog nebo podcast, který by v přehledu neměl chybět? Můžeš poslat návrh přímo z aplikace:
+Jednotlivé funkce aplikace jsou atomicky popsané na samostatných podstránkách:
 
-1. Otevři **⚙ Nastavení & Sync** v aplikaci **AI Daily Digest**.
-2. V sekci **Vlastní zdroje & návrhy autorů** napiš jméno autora, jeho web nebo odkaz na X profil *(každý návrh na nový řádek)*.
-3. Klikni na **Odeslat návrh přes GitHub ↗** — otevře se předvyplněný návrh, který stačí odeslat.
-
-Aktuálně přidané vlastní zdroje najdeš přímo v aplikaci i v souboru [`custom-sources.json`](./custom-sources.json).
-
-![AI Daily Digest — Device mockup (nainstalovaná macOS aplikace s návrhy zdrojů + iPhone)](docs/screenshots/device-mockup.png)
+| Funkce | Popis | Podstránka |
+| :--- | :--- | :--- |
+| **Čtení & jazyk `EN`** | Výchozí čeština, přepínání jednotlivých karet do originálu, typy příspěvků (X, podcasty, blogy) a Rychlý přehled dne | [docs/READING.md](docs/READING.md) |
+| **Archiv, filtry & hledání** | Procházení historie dnů, automaticky skrývané prázdné záložky, fulltextové vyhledávání, klávesové zkratky (`←`, `→`, `/`) a tmavý/světlý režim | [docs/HISTORY_SEARCH.md](docs/HISTORY_SEARCH.md) |
+| **Instalace PWA & offline** | Instalace v Chrome i Safari, chování Service Workeru (`sw.js`), offline cache a ruční obnova dat | [docs/PWA.md](docs/PWA.md) |
+| **Vlastní zdroje & návrhy** | Přidání vlastních autorů přes GitHub Issue nebo přímý wishlist v `custom-sources.json` a ranní AI výběr RSS feedů | [docs/CUSTOM_SOURCES.md](docs/CUSTOM_SOURCES.md) |
+| **Soukromá synchronizace (`★`)** | Synchronizace uložených příspěvků napříč zařízeními přes tajný GitHub Gist | [docs/SYNC.md](docs/SYNC.md) |
+| **Ověřené profilové fotky** | Pravidlo dvou nezávislých zdrojů (`data/avatars.json`), chytrý fallback na iniciály a audit přes `audit-avatars.mjs` | [docs/AVATARS.md](docs/AVATARS.md) |
 
 ---
 
