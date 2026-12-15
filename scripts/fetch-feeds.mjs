@@ -9,16 +9,23 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = join(__dirname, '..');
 const CUSTOM_SOURCES_PATH = join(ROOT_DIR, 'custom-sources.json');
 
-const FEED_X_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json';
-const FEED_PODCASTS_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json';
-const FEED_BLOGS_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-blogs.json';
+const CENTRAL_REPO = 'zarazhangrui/follow-builders';
+const CENTRAL_FILES = {
+  x: 'feed-x.json',
+  podcasts: 'feed-podcasts.json',
+  blogs: 'feed-blogs.json'
+};
 
 const OUT_PATH = process.argv[2] || '/tmp/fb-feeds.json';
 const LOOKBACK_HOURS = Number(process.env.CUSTOM_LOOKBACK_HOURS || 48);
@@ -32,20 +39,54 @@ function getTodayPrague() {
   }).format(new Date());
 }
 
-async function fetchJson(url) {
+async function fetchJsonWithHeaders(url, headers = {}) {
   try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'AI-Daily-Digest-Fetcher/1.0', ...headers },
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!res.ok) return { ok: false, error: `HTTP ${res.status} from ${url}` };
+    return { ok: true, data: await res.json() };
+  } catch (err) {
+    return { ok: false, error: `${err?.message || 'fetch failed'} (${url})` };
   }
+}
+
+async function fetchCentralFeed(filename) {
+  const errors = [];
+
+  // 1. Direct raw.githubusercontent.com
+  const rawUrl = `https://raw.githubusercontent.com/${CENTRAL_REPO}/main/${filename}`;
+  const direct = await fetchJsonWithHeaders(rawUrl);
+  if (direct.ok) return { data: direct.data, via: 'raw.githubusercontent.com', errors };
+  errors.push(direct.error);
+
+  // 2. Authenticated GitHub CLI (works when raw.githubusercontent.com is blocked and only api.github.com is allowlisted)
+  try {
+    const { stdout } = await execFileAsync(
+      'gh',
+      ['api', `repos/${CENTRAL_REPO}/contents/${filename}`, '-H', 'Accept: application/vnd.github.raw+json'],
+      { maxBuffer: 20 * 1024 * 1024, timeout: 15000 }
+    );
+    return { data: JSON.parse(stdout), via: 'gh-api', errors };
+  } catch (err) {
+    errors.push(`gh api failed for ${filename}: ${err?.message || 'unknown error'}`);
+  }
+
+  // 3. Direct api.github.com fallback (if gh is unavailable)
+  const apiUrl = `https://api.github.com/repos/${CENTRAL_REPO}/contents/${filename}`;
+  const apiRes = await fetchJsonWithHeaders(apiUrl, { Accept: 'application/vnd.github.raw+json' });
+  if (apiRes.ok) return { data: apiRes.data, via: 'api.github.com', errors };
+  errors.push(apiRes.error);
+
+  return { data: null, via: null, errors };
 }
 
 async function fetchText(url) {
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'AI-Daily-Digest-Fetcher/1.0' }
+      headers: { 'User-Agent': 'AI-Daily-Digest-Fetcher/1.0' },
+      signal: AbortSignal.timeout(10000)
     });
     if (!res.ok) return null;
     return await res.text();
@@ -189,12 +230,21 @@ async function fetchCustomSources() {
 
 async function main() {
   const date = getTodayPrague();
-  const [feedX, feedPodcasts, feedBlogs, custom] = await Promise.all([
-    fetchJson(FEED_X_URL),
-    fetchJson(FEED_PODCASTS_URL),
-    fetchJson(FEED_BLOGS_URL),
+  const [resX, resPodcasts, resBlogs, custom] = await Promise.all([
+    fetchCentralFeed(CENTRAL_FILES.x),
+    fetchCentralFeed(CENTRAL_FILES.podcasts),
+    fetchCentralFeed(CENTRAL_FILES.blogs),
     fetchCustomSources()
   ]);
+
+  const feedX = resX.data;
+  const feedPodcasts = resPodcasts.data;
+  const feedBlogs = resBlogs.data;
+
+  const centralErrors = [];
+  if (!feedX) centralErrors.push({ feed: CENTRAL_FILES.x, errors: resX.errors });
+  if (!feedPodcasts) centralErrors.push({ feed: CENTRAL_FILES.podcasts, errors: resPodcasts.errors });
+  if (!feedBlogs) centralErrors.push({ feed: CENTRAL_FILES.blogs, errors: resBlogs.errors });
 
   const payload = {
     date,
@@ -207,6 +257,12 @@ async function main() {
       customArticles: custom.articles.length,
       customWishlistCount: custom.wishlist.length
     },
+    centralSources: {
+      x: resX.via,
+      podcasts: resPodcasts.via,
+      blogs: resBlogs.via
+    },
+    centralErrors,
     x: feedX?.x || [],
     blogs: feedBlogs?.blogs || [],
     podcasts: feedPodcasts?.podcasts || [],
@@ -217,7 +273,13 @@ async function main() {
   };
 
   await writeFile(OUT_PATH, JSON.stringify(payload, null, 2), 'utf-8');
-  console.log(JSON.stringify({ status: 'ok', outPath: OUT_PATH, date, stats: payload.stats }, null, 2));
+
+  if (centralErrors.length > 0) {
+    console.error(JSON.stringify({ status: 'error', outPath: OUT_PATH, date, stats: payload.stats, centralErrors }, null, 2));
+    process.exit(1);
+  }
+
+  console.log(JSON.stringify({ status: 'ok', outPath: OUT_PATH, date, centralSources: payload.centralSources, stats: payload.stats }, null, 2));
 }
 
 main().catch((err) => {

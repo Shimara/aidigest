@@ -25,7 +25,7 @@ When asked to generate or update today's daily digest:
    ```bash
    node scripts/fetch-feeds.mjs /tmp/fb-feeds.json
    ```
-   Check the printed `date` (`YYYY-MM-DD` in `Europe/Prague`) and `stats`.
+   Check the printed `status` (`"ok"`), `date` (`YYYY-MM-DD` in `Europe/Prague`), `centralSources`, and `stats`. Note: `fetch-feeds.mjs` automatically falls back from `raw.githubusercontent.com` to `gh api` / `api.github.com` if raw GitHub is blocked. If the command exits non-zero or prints `"status": "error"` (`centralErrors` non-empty), **stop and report the fetch error** — never treat a failed fetch as "no new updates".
 
 2. **Resolve any new entries in `custom-sources.json` (`wishlist`):**
    Entries in `wishlist` can be a plain person's name (e.g. `"Simon Willison"`), a website URL (e.g. `"https://simonwillison.net"`), or an X/Twitter profile link (e.g. `"https://x.com/..."`).
@@ -37,7 +37,7 @@ When asked to generate or update today's daily digest:
    - Also check open GitHub issues labeled `source-suggestion` AND `approved` on `Shimara/aidigest` (if GitHub tools/CLI are available in the remote environment) and treat approved suggestions the same way, closing the issue with a short comment listing the discovered feeds.
 
 3. **Check for content:**
-   If `xBuilders`, `podcastEpisodes`, `blogPosts`, and `customArticles` are all `0` (and `custom-sources.json` was not modified), make no changes and report that there were no new updates today.
+   If `status` is `"ok"`, `centralErrors` is empty, and `xBuilders`, `podcastEpisodes`, `blogPosts`, and `customArticles` are all `0` (and `custom-sources.json` was not modified), make no changes and report that there were no new updates today.
 
 4. **Inspect schema & existing history:**
    Read `/tmp/fb-feeds.json`, `data/index.json`, and the most recent file in `data/digests/` to match the exact JSON schema. Avoid duplicating any custom article URL that already appeared in the previous day's digest JSON.
