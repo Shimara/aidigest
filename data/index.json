@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-14T09:22:00+01:00",
+  "updatedAt": "2026-12-15T10:27:00+01:00",
   "days": [
+    {
+      "date": "2026-12-15",
+      "headlineCs": "Google spouští nového Gemini agenta, Claude přidává mobilní widgety a stavitelé testují OpenAI Skydive i nativní video v Astra",
+      "counts": {
+        "x": 12,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-14",
       "headlineCs": "Jason Fried odmítá SaaSpokalypsu a stavitelé rozebírají dopad AI na kreativní obory i kyberbezpečnost",

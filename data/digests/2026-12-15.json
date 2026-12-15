@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T10:27:00+01:00",
+  "headlineCs": "Google spouští nového Gemini agenta, Claude přidává mobilní widgety a stavitelé testují OpenAI Skydive i nativní video v Astra",
+  "headlineEn": "Google launches a continuous Gemini agent, Claude adds mobile widgets, and builders test OpenAI Skydive alongside Astra's native video",
+  "highlights": [
+    {
+      "cs": "Google spustil zdarma nového Gemini agenta v jednom souvislém vlákně pro rychlé dotazy i úkoly na pozadí, zatímco Anthropic uvedl v betě vlastní widgety na domovskou obrazovku iOS a Androidu.",
+      "en": "Google rolled out a free continuous-thread Gemini agent for quick questions and background errands, while Anthropic launched custom Claude Home Screen widgets in beta on iOS and Android."
+    },
+    {
+      "cs": "Sam Altman, Thibault Sottiaux, Peter Yang a Peter Steinberger sdíleli první dojmy ze Skydive a nativního porozumění audiu a videu v modelu Astra, od hraní StarCraftu 2 po rychlejší computer use.",
+      "en": "Sam Altman, Thibault Sottiaux, Peter Yang, and Peter Steinberger shared early impressions of Skydive and Astra's native audio and video understanding, from StarCraft 2 matches to faster computer use."
+    },
+    {
+      "cs": "Aaron Levie rozebral, proč při 100x zrychlení digitální tvorby zůstávají dlouhodobou výhodou jen fyzikální limity, síťové efekty, důvěra, regulace a unikátní data.",
+      "en": "Aaron Levie explained why 100x faster digital production shifts durable business moats toward physical constraints, network effects, customer trust, regulation, and proprietary data loops."
+    },
+    {
+      "cs": "Ari z Datalogy v podcastu Unsupervised Learning vysvětlil, proč datová zeď neexistuje, jak funguje přepisování dat místo generování z nuly a proč velké firmy směřují k vlastním specializovaným modelům.",
+      "en": "On Unsupervised Learning, Datalogy's Ari argued that the data wall is overblown, contrasted rephrasing with naive synthetic data, and explained why enterprises are moving toward owning specialized models."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-joshwoodward-2026-12-15",
+      "type": "x",
+      "author": "Josh Woodward",
+      "role": "VP at Google, Google Labs, Gemini App & Google AI Studio",
+      "handle": "joshwoodward",
+      "timestamp": "2026-12-14T17:00:18.000Z",
+      "cs": "Oznámil spuštění nového Gemini agenta, který funguje jako jedno souvislé vlákno podobné psaní se spolehlivým asistentem pro rychlé dotazy a úkoly na pozadí. Novinka je zdarma a postupně se rozšiřuje v USA, Kanadě, Austrálii a Jižní Koreji. Běžné chaty zůstávají pro psaní, programování a hlubokou práci, přičemž tým už interně testuje vylepšený chatovací harness.",
+      "en": "Announced the launch of the new Gemini agent, designed as one continuous thread like texting a trusted assistant for quick questions and background errands. It is free and rolling out across the US, Canada, Australia, and South Korea. Standard chats remain the main workspace for writing, coding, and deep work, while an upgraded chat harness is already in internal testing.",
+      "links": [
+        { "label": "Spuštění Gemini agenta", "url": "https://x.com/joshwoodward/status/2132521071551402326" }
+      ]
+    },
+    {
+      "id": "x-claudeai-2026-12-15",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-14T17:52:31.000Z",
+      "cs": "Anthropic spustil v betě vlastní widgety na domovskou obrazovku pro iOS 26.4+ a Android 12+ na tarifech Pro, Max a Ultra. Uživatel stačí popsat, co chce vidět, například poznámky k další schůzce nebo skóre, a Claude vytvoří widget napojený na propojené aplikace. Na Androidu lze widgety navíc posouvat a psát přímo do nich, třeba pro třídění nákupního seznamu podle uliček.",
+      "en": "Anthropic launched custom Home Screen widgets in beta for iOS 26.4+ and Android 12+ on Pro, Max, and Ultra plans. Users simply describe what they want to see, such as next-meeting notes or a scoreboard, and Claude builds a widget connected to their apps. On Android, widgets are also scrollable and interactive, letting users type in groceries and sort them by aisle.",
+      "links": [
+        { "label": "Widgety v aplikaci Claude", "url": "https://x.com/claudeai/status/2132534213522149429" },
+        { "label": "Interaktivní widgety na Androidu", "url": "https://x.com/claudeai/status/2132534216324006208" },
+        { "label": "Dostupnost a požadavky", "url": "https://x.com/claudeai/status/2132534218920202273" }
+      ]
+    },
+    {
+      "id": "x-thsottiaux-2026-12-15",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-14T19:27:14.000Z",
+      "cs": "Upřesnil dostupnost nové funkce od OpenAI: je dostupná na všech tarifech Pro a Business 100, přičemž během svátků se dostane i částečný přístup na tarif Plus. Vzhledem k vysoké výpočetní náročnosti začíná vydání na macOS a verze pro Windows bude následovat.",
+      "en": "Shared rollout details for OpenAI's new release: it is available on all Pro and Business 100 plans, with partial access coming to Plus plans over the holidays. Because it is compute-intensive, the rollout starts on macOS with Windows to follow.",
+      "links": [
+        { "label": "Dostupnost na Pro a macOS", "url": "https://x.com/thsottiaux/status/2132558049995010532" }
+      ]
+    },
+    {
+      "id": "x-sama-2026-12-15",
+      "type": "x",
+      "author": "Sam Altman",
+      "role": "CEO at OpenAI",
+      "handle": "sama",
+      "timestamp": "2026-12-14T20:16:26.000Z",
+      "cs": "Komentoval nasazení Skydive s tím, že je velmi rychlé a v momentech, kdy funguje dobře, dává uživateli pocit superhrdiny. Označil to za malou připomínku toho, o kolik lepší může technologie ještě být.",
+      "en": "Commented on Skydive, noting that it is very fast and makes users feel like a superhero when it works well. He called it a small reminder of how much better technology can still get.",
+      "links": [
+        { "label": "Sam Altman o Skydive", "url": "https://x.com/sama/status/2132570430586376613" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-15",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-15T05:30:15.000Z",
+      "cs": "Otestoval OpenAI Skydive v dalších zápasech StarCraftu 2: model porazí počítač na obtížnost Easy a občas i Medium, ale na Hard nestačí, protože zvládá makroekonomiku lépe než mikrořízení jednotek. Dodal také, že rychlejší computer use u Skydive odemkly modely, které nativně chápou video a audio, což už nyní nabízejí OpenAI i Gemini.",
+      "en": "Tested Skydive in more StarCraft 2 matches, finding it can beat the Easy and occasionally Medium AI but loses to Hard because it is stronger at macro than microing units. He also noted that Skydive's faster computer use is unlocked by models that natively understand video and audio, a capability both OpenAI and Gemini now ship.",
+      "links": [
+        { "label": "Skydive ve StarCraftu 2", "url": "https://x.com/petergyang/status/2132709803478905193" },
+        { "label": "Video a audio jako základ computer use", "url": "https://x.com/petergyang/status/2132699950538805428" }
+      ]
+    },
+    {
+      "id": "x-steipete-2026-12-15",
+      "type": "x",
+      "author": "Peter Steinberger",
+      "role": "Creator of OpenClaw & OpenAI",
+      "handle": "steipete",
+      "timestamp": "2026-12-14T20:17:03.000Z",
+      "cs": "Zdůraznil, že celá řada praktických scénářů se najednou stala výrazně lepší, rychlejší a levnější díky tomu, že Astra rozumí audiu a videu nativně, místo aby se musela spoléhat na přepisy nebo různé okliky.",
+      "en": "Pointed out that a wide range of use cases just became significantly better, faster, and cheaper now that Astra understands audio and video natively rather than relying on transcription or workarounds.",
+      "links": [
+        { "label": "Nativní audio a video v Astra", "url": "https://x.com/steipete/status/2132570587646365909" }
+      ]
+    },
+    {
+      "id": "x-alexalbert-2026-12-15",
+      "type": "x",
+      "author": "Alex Albert",
+      "role": "Research at Anthropic",
+      "handle": "alexalbert__",
+      "timestamp": "2026-12-15T00:38:59.000Z",
+      "cs": "Poznamenal, že AI, která člověka sleduje při práci a v reálném čase ho hlasem vede při stavbě čehokoli na způsob Tonyho Starka, byla jeho dětským snem. Podle něj bude brzy běžné postavit před sebe kameru a nechat si živě radit se vším od pájení po golfový švih.",
+      "en": "Reflected that an AI watching you work and talking you through building anything in real time like Tony Stark would have been his childhood dream. He expects it will soon be normal to prop up a camera for live coaching on everything from soldering to a golf swing.",
+      "links": [
+        { "label": "Živý AI koučink přes kameru", "url": "https://x.com/alexalbert__/status/2132636504531046574" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-15",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-15T05:27:15.000Z",
+      "cs": "Rozebral, jak vypadají dlouhodobé konkurenční výhody ve světě, kde se zpracování a tvorba čehokoli digitálního zrychlí nejméně stokrát, od softwaru a výzkumu po zábavu a průmyslový design. Samotný digitální výstup firmy přestává stačit a skutečným moatem se stávají věci, které takto zrychlit nejdou: fyzikální limity, síťové efekty, důvěra zákazníků, velké objemy dat, regulace či IP a unikátní zpětnovazební smyčky.",
+      "en": "Analyzed what durable moats look like when producing or processing anything digital accelerates by at least 100x across software, research, entertainment, and manufacturing design. Because digital output alone can no longer serve as a moat, long-term defensibility shifts to areas AI cannot easily speed up: physical constraints, network effects, customer trust, large data accumulation, deep regulation or IP, and unique customer feedback loops.",
+      "links": [
+        { "label": "Konkurenční výhody při 100x zrychlení", "url": "https://x.com/levie/status/2132709049334734938" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-15",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-14T23:13:35.000Z",
+      "cs": "Uvedl, že spojení špičkového rozhraní pro agenty s nasazovací infrastrukturou Vercel umožňuje týmu botů postavit a provozovat kompletní online byznys jakéhokoli typu a v jakémkoli měřítku, od jednoho návštěvníka po miliardy.",
+      "en": "Highlighted that pairing a strong agent interface with Vercel's deployment infrastructure enables a team of bots to build and operate an end-to-end online business of any kind, scaling from a single visitor to billions.",
+      "links": [
+        { "label": "Tým botů na infrastruktuře Vercel", "url": "https://x.com/rauchg/status/2132615010811851148" }
+      ]
+    },
+    {
+      "id": "x-googlelabs-2026-12-15",
+      "type": "x",
+      "author": "Google Labs",
+      "role": "Google's home for AI tools and experiments",
+      "handle": "GoogleLabs",
+      "timestamp": "2026-12-14T19:20:52.000Z",
+      "cs": "Sdílelo pohled do zákulisí spolupráce s designérským studiem ustwo na vývoji hry Hoard pomocí experimentálního nástroje Pillowfort. Partnerství se zaměřilo na to, jak studio nástroj reálně používá a jak jej přirozeně zapojit do stávajících produkčních postupů.",
+      "en": "Shared a behind-the-scenes look at partnering with design studio ustwo to build the game Hoard using Pillowfort, focusing on how real studios adopt the tool and integrate it naturally into existing workflows.",
+      "links": [
+        { "label": "Pillowfort a studio ustwo", "url": "https://x.com/GoogleLabs/status/2132556447838007673" }
+      ]
+    },
+    {
+      "id": "x-adityaag-2026-12-15",
+      "type": "x",
+      "author": "Aditya Agarwal",
+      "role": "General Partner at SPC & Co-Founder at Bevel Health",
+      "handle": "adityaag",
+      "timestamp": "2026-12-15T04:46:48.000Z",
+      "cs": "Prohlásil, že Apple si podle něj vůbec neuvědomuje, jak hluboce je v tuto chvíli disruptován celý jeho softwarový, operační i aplikační stack, zatímco se stále dokola řeší SiriAI, která ani spolehlivě nezvládá převod řeči na text.",
+      "en": "Argued that Apple has no idea how deeply its software, OS, and app stack is being disrupted right now while commentary remains stuck on SiriAI, which still struggles with basic speech-to-text.",
+      "links": [
+        { "label": "Disrupce softwarového stacku Applu", "url": "https://x.com/adityaag/status/2132698868924170478" }
+      ]
+    },
+    {
+      "id": "x-mattturck-2026-12-15",
+      "type": "x",
+      "author": "Matt Turck",
+      "role": "VC at FirstMark Capital & Host of MAD Podcast",
+      "handle": "mattturck",
+      "timestamp": "2026-12-14T20:11:44.000Z",
+      "cs": "Poznamenal zajímavý trend z pracovního trhu: kandidáti při vyjednávání o odměně očividně zadávají AI, aby jim sepsala e-mail se vším, o co si v nabídce říct, což vede k inflaci nejen finančních nároků, ale i smluvních podmínek.",
+      "en": "Observed a new hiring trend: candidates are clearly using AI to draft emails listing every possible term and dollar figure to ask for in offer negotiations, driving inflation in both compensation and contract terms.",
+      "links": [
+        { "label": "AI při vyjednávání o platech", "url": "https://x.com/mattturck/status/2132569245603045706" }
+      ]
+    },
+    {
+      "id": "podcast-unsupervised-2026-12-15",
+      "type": "podcast",
+      "author": "Unsupervised Learning",
+      "role": "Host: Jacob Efron · Guest: Ari (Datalogy)",
+      "title": "Ep 99: What’s Next for AI Training Data: Synthetic Data, RL & Owning Your Model",
+      "timestamp": "2026-12-14T13:55:09.000Z",
+      "takeawayCs": "Veřejný internet zdaleka není vytěžený, ale klíčem k lepším i levnějším modelům je chytrý výběr a přeformulování kvalitních dat místo naivního generování syntetických textů z nuly.",
+      "takeawayEn": "The public internet is far from exhausted, and building stronger, cheaper models depends on smart data curation and rephrasing rather than naive synthetic data generation from scratch.",
+      "quoteCs": "Pro daný rozpočet specializovaný model vždy překoná univerzální model.",
+      "quoteEn": "For a given cost, a specialized model will always outperform a general purpose model.",
+      "cs": [
+        "Průlom moderních LLM podle Ariho z Datalogy nezačal jen samotným transformerem, ale hlavně přechodem na self-supervised learning, který odstranil nutnost ručního štítkování dat a otevřel cestu k tréninku na celém internetu. Tím se však obrátila dřívější rovnice: dat je najednou přebytek, ale výpočetní výkon zůstává omezený i u největších laboratoří. Většina veřejných dat modelům nic nového nedá a chybně označené nebo nekvalitní příklady výkon aktivně snižují, takže rozhodující výhodou je přesné filtrování a výběr toho, co model ještě neumí. Tvrzení o datové zdi a vyčerpání veřejného internetu je podle Ariho přehnané, protože různé metody filtrování dnes vybírají téměř nepřekrývající se podmnožiny dat a ze stejného základu lze získat násobně více hodnoty, navíc ještě před započtením obrovského množství firemních interních dat.",
+        "U syntetických dat Ari ostře rozlišuje dva přístupy. Generování trénovacích dat úplně z nuly větším modelem je ve výsledku jen skrytá destilace: student nikdy nepřeroste učitele a při opakovaném použití vede k degeneraci výstupů. Naopak metoda zvaná rephrasing vezme ověřený, kvalitní reálný údaj a převede jej do desítek různých formátů, od cvičných testů po dialogy. Protože faktická informace pochází ze zdrojových dat a nikoli z modelu samotného, stačí k transformaci levný malý model a výsledný trénovaný model dokáže překonat i nástroj, který data upravoval. U multimodálních dat, například pro VLM, jsou veřejné datasety natolik zašuměné, že správná kurace přináší i více než stonásobnou úsporu výpočetního výkonu oproti běžným datasetům, zatímco u textu jde o šestinásobek až dvacetinásobek.",
+        "Stejný důraz na kvalitu platí i pro RL prostředí, která nesmí být ani příliš lehká, ani nemožná, a zároveň musí bránit tomu, aby modely obcházely zadání hledáním zkratek bez skutečného porozumění. Ari zároveň věří, že velké podniky se postupně odkloní od drahého stavění klíčových funkcí čistě na cizích API, kde hrozí ztráta marží i závislost na dodavateli, a nasadí jednotky až desítky menších specializovaných modelů pro své nejdůležitější procesy. Tomu má pomoci i autonomní výzkumný agent DataSmith, který samostatně hledá optimální recepty na míchání a čištění dat, včetně přísného oddělení znalostní hranice pro kvantitativní finanční firmy, aby modely při zpětném testování nemohly podvádět znalostí budoucnosti."
+      ],
+      "en": [
+        "According to Datalogy's Ari, the LLM breakthrough was driven as much by self-supervised learning as by the transformer architecture, removing the manual labeling bottleneck and unlocking internet-scale training. That shift flipped the constraint: data is now abundant while compute remains strictly limited even at frontier labs. Most raw public data adds no useful signal and bad examples actively degrade generalization, making data selection and calibration decisive. Ari pushes back on the idea that AI has hit a data wall, noting that different filtering pipelines select almost non-overlapping subsets of the public web with huge room to extract more value, even before tapping vast private enterprise datasets.",
+        "On synthetic data, Ari draws a sharp line between generator-driven synthesis and rephrasing. Asking a frontier model to invent training textbooks from scratch is disguised distillation: a student cannot surpass its teacher and repeated loops risk mode collapse. Rephrasing instead conditions a model on a verified organic data point and transforms it into many diverse templates and formats, such as comprehension questions or dialogues. Because the ground-truth information comes from the source data rather than the generator, a small, cheap rephraser can produce datasets that train models stronger than the rephraser itself. In multimodal and VLM training, where public datasets are far noisier than text, proper curation can yield over 100x compute efficiency compared to standard baselines.",
+        "The same rigor applies to RL environments, which must sit in a model's Goldilocks difficulty zone while avoiding subtle shortcuts that let models hack rewards without learning the underlying task. Longer term, Ari expects enterprises to move away from building core workflows solely on closed frontier APIs, reducing margin compression and vendor lock-in by owning a handful of specialized models for critical tasks. Autonomous research agents like DataSmith accelerate this shift by discovering optimal data mixes without human intervention, even enforcing strict temporal knowledge cutoffs across both organic and synthetic data for quantitative trading firms."
+      ],
+      "links": [
+        { "label": "YouTube · Unsupervised Learning", "url": "https://www.youtube.com/watch?v=dL4GstJ-s-Y" }
+      ]
+    }
+  ]
+}
