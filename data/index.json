@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T09:01:00+01:00",
+  "updatedAt": "2026-12-17T09:02:00+01:00",
   "days": [
+    {
+      "date": "2026-12-17",
+      "headlineCs": "Claude vstupuje do Outlooku, Replit přibírá Cline a stavitelé řeší Tech Credit i persistentní Astra 6.3",
+      "counts": {
+        "x": 11,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-16",
       "headlineCs": "Google uvádí Gemini Decision 2 a Lyria 4, Claude přidává Salesforce a Manifest otevírá Harbor Hub pro agentní evals",

@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T09:02:00+01:00",
+  "headlineCs": "Claude vstupuje do Outlooku, Replit přibírá Cline a stavitelé řeší Tech Credit i persistentní Astra 6.3",
+  "headlineEn": "Claude launches in Outlook, Replit brings in Cline, and builders weigh Tech Credit alongside persistent Astra 6.3",
+  "highlights": [
+    {
+      "cs": "Google přidal do Notebooku Immersive Audio Overviews až s 10 rolemi a umožnil nastavit Gemini agenta jako výchozí, zatímco Anthropic spustil Claude for Outlook a vylepšil Word i PowerPoint.",
+      "en": "Google launched Immersive Audio Overviews in Notebook with up to 10 host roles and made the Gemini agent settable as default, while Anthropic shipped Claude for Outlook alongside Word and PowerPoint upgrades."
+    },
+    {
+      "cs": "Boris Cherny popsal fenomén Tech Credit, kdy týmy odkládají práci na novější modely, Dan Shipper si pochválil persistentní režim Astra 6.3 a Sam Altman předvedl návrh létajícího autíčka ze 140 znaků.",
+      "en": "Boris Cherny coined Tech Credit for teams deferring tasks to upcoming models, Dan Shipper praised Astra 6.3's Persistent mode, and Sam Altman showed 6.3 Astra designing a mini flying car from a 140-character prompt."
+    },
+    {
+      "cs": "Replit přivítal tým open-source agenta Cline do svého workspace, South Park Commons s fondem 575 milionů dolarů sází čistě na frontier tech a Vercel rozšiřuje otevřený standard rozšiřitelnosti agentů.",
+      "en": "Replit welcomed the open-source Cline team into its workspace, South Park Commons refocused its $575M fund exclusively on frontier tech, and Vercel expanded work on an open agent extensibility standard."
+    },
+    {
+      "cs": "V podcastu Latent Space vysvětlili spoluzakladatelé Dyno Therapeutics, jak DNA čárové kódy a modely Leap, Psi a Phi nahrazují milionové experimenty na primátech při návrhu genových terapií.",
+      "en": "On Latent Space, Dyno Therapeutics co-founders explained how DNA-barcoded multiplexing and their Leap, Psi, and Phi AI systems skip million-dollar primate discovery experiments in gene therapy delivery."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-joshwoodward-2026-12-17",
+      "type": "x",
+      "author": "Josh Woodward",
+      "role": "VP at Google, Google Labs, Gemini App & Google AI Studio",
+      "handle": "joshwoodward",
+      "timestamp": "2026-12-17T05:32:14.000Z",
+      "cs": "Google spustil v aplikaci Notebook největší dosavadní upgrade svého podcastového formátu pod názvem Immersive Audio Overviews. Novinka umožňuje přidat hudbu a zvukové efekty, zapojit až 10 moderátorů a definovat jejich role, například spolumoderátory nebo kombinaci hostitele a hosta, přičemž je dostupná pro předplatitele Pro a Ultra na webu i mobilu a v příštích týdnech dorazí i pro Free uživatele. Zároveň tým za necelých 24 hodin splnil nejčastější přání uživatelů a umožnil nastavit nového Gemini agenta jako výchozího.",
+      "en": "Google rolled out Immersive Audio Overviews in Notebook, its biggest upgrade yet to the original podcast format, letting users add music and sound effects, configure up to 10 hosts, and define roles such as co-anchors or host and guest. The feature is live now for Pro and Ultra users on mobile and web and will expand to Free users over the coming weeks. Separately, after users asked to make the newly launched Gemini agent their default, the team shipped that option in under 24 hours.",
+      "links": [
+        { "label": "Immersive Audio Overviews v Notebook", "url": "https://x.com/joshwoodward/status/2133262953063534669" },
+        { "label": "Gemini agent jako výchozí", "url": "https://x.com/joshwoodward/status/2133435077417943283" }
+      ]
+    },
+    {
+      "id": "x-claudeai-2026-12-17",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-16T20:32:34.000Z",
+      "cs": "Claude for Outlook vstoupil do obecné dostupnosti a na všech placených tarifech tak doplňuje integrace pro Excel, PowerPoint a Word. Anthropic zároveň do Wordu přidal nové možnosti sledování změn (redlining) a zrychlil tvorbu prezentací v PowerPointu. Na konkrétním nasazení pak tým vyzdvihl službu Radical Health vedenou Simone Korsgaard Jensen, která na Claude staví odborné onkologické konzultace a nepřetržitou sesterskou podporu pro pacienty s rakovinou po celých USA.",
+      "en": "Claude for Outlook is now generally available across all paid plans, joining Claude integrations for Excel, PowerPoint, and Word, alongside new redlining features in Word and faster slide deck creation in PowerPoint. Separately, Anthropic spotlighted Radical Health, led by CEO Simone Korsgaard Jensen, which uses Claude to give cancer patients across the US expert treatment opinions modeled on top oncologists plus 24/7 nursing support.",
+      "links": [
+        { "label": "Claude for Outlook a novinky v Office", "url": "https://x.com/claudeai/status/2133249367868092649" },
+        { "label": "Radical Health na Claude", "url": "https://x.com/claudeai/status/2133299265791316265" }
+      ]
+    },
+    {
+      "id": "x-bcherny-2026-12-17",
+      "type": "x",
+      "author": "Boris Cherny",
+      "role": "Claude at Anthropic",
+      "handle": "bcherny",
+      "timestamp": "2026-12-17T02:44:33.000Z",
+      "cs": "Popsal nový trend mezi vývojáři, kteří záměrně odkládají některé funkce o měsíc či dva, protože budoucí modely je zvládnou postavit rychleji a kvalitněji. Tento přístup označil jako Tech Credit (opak technického dluhu) nebo tech deflaci: vzhledem k obrovskému produktovému převisu je lidský čas cennější při rychlém dodávání dnešních věcí než při složitém řešení úloh, které příští generace modelů vyřeší sama. S nadsázkou dodal i méně lichotivý výklad, že inženýři si zvykají na autonomii modelů a ztrácejí chuť do práce, kterou model nezvládne sám.",
+      "en": "Observed a new engineering habit where teammates defer building certain features by a month or two because newer models will soon implement them faster and better. Calling this phenomenon Tech Credit (the inverse of tech debt) or tech deflation, he noted that a large product overhang makes human time far more valuable when shipping today rather than grinding on problems future models will easily handle. A less generous reading, he added, is that engineers are growing allergic to work models cannot yet complete fairly autonomously.",
+      "links": [
+        { "label": "Koncept Tech Credit", "url": "https://x.com/bcherny/status/2133385146942529738" },
+        { "label": "Tech deflation", "url": "https://x.com/bcherny/status/2133392876956704898" }
+      ]
+    },
+    {
+      "id": "x-sama-2026-12-17",
+      "type": "x",
+      "author": "Sam Altman",
+      "role": "OpenAI",
+      "handle": "sama",
+      "timestamp": "2026-12-16T23:07:22.000Z",
+      "cs": "Sdílel ukázku schopností modelu 6.3 Astra, který dokáže ze zadání o délce 140 znaků navrhnout a sestrojit miniaturní létající auto. S humorem k tomu poznamenal, že kromě samotného promptu je k tomu potřeba také autorizace platby kartou na několik set dolarů za součástky a motory.",
+      "en": "Shared a demonstration of 6.3 Astra building a mini flying car from a 140-character prompt. In a follow-up note, he quipped that the workflow also requires several hundred dollars of credit card spend authorization for parts and motors.",
+      "links": [
+        { "label": "6.3 Astra a mini létající auto", "url": "https://x.com/sama/status/2133338112294302061" },
+        { "label": "Rozpočet na součástky", "url": "https://x.com/sama/status/2133338224638742597" }
+      ]
+    },
+    {
+      "id": "x-danshipper-2026-12-17",
+      "type": "x",
+      "author": "Dan Shipper",
+      "role": "CEO at Every",
+      "handle": "danshipper",
+      "timestamp": "2026-12-16T23:01:11.000Z",
+      "cs": "Upozornil na znatelnou změnu nálady v týmu Every kolem modelu Astra 6.3. Zatímco po prvotním vydání na něj nikdo v týmu trvale nepřešel, jeho nasazení v persistentním režimu přináší úplně nové možnosti práce a už teď podle něj působí zvláštně nemoci modelu jednoduše zadat, aby na úkolu pracoval šest hodin v kuse.",
+      "en": "Highlighted a vibe shift inside Every around Astra 6.3: even though nobody on the team switched to the model right after launch, running it in Persistent mode is changing their minds. He noted it unlocks genuinely new workflows and already feels strange not being able to tell a model to go work on a task for six hours.",
+      "links": [
+        { "label": "Astra 6.3 v Persistent režimu", "url": "https://x.com/danshipper/status/2133336668480421945" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-17",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-17T03:26:24.000Z",
+      "cs": "Shrnul současné rozdělení rolí mezi špičkovými modely: Astra 6.3 podle něj funguje jako CEO a vědecký výzkumník, Gemini Neon jako softwarový inženýr a Opus 5.5 jako přísný engineering manager a oponentní kritik. V navazujícím příspěvku také vyzdvihl napojení Gemini Decisions 2 API do vlastního AI agenta pro zpracování hlasových zpráv, díky čemuž si prý připadá jako při stavbě počítače z filmu Her.",
+      "en": "Summarized the current model meta by role: Astra 6.3 as CEO and science researcher, Gemini Neon as software engineer, and Opus 5.5 as the curmudgeon engineering manager and adversarial critic. Separately, he noted that wiring the Gemini Decisions 2 API into an AI agent to process voice messages feels like building the computer from the movie Her.",
+      "links": [
+        { "label": "Aktuální role modelů", "url": "https://x.com/garrytan/status/2133403410716312054" },
+        { "label": "Gemini Decisions 2 API pro hlasové zprávy", "url": "https://x.com/garrytan/status/2133334907284070621" }
+      ]
+    },
+    {
+      "id": "x-trq212-2026-12-17",
+      "type": "x",
+      "author": "Thariq",
+      "role": "OpenAI, formerly Claude Code at Anthropic",
+      "handle": "trq212",
+      "timestamp": "2026-12-17T01:04:37.000Z",
+      "cs": "Zdůraznil, že cílem AI agentů nemá být automatizace samotné kreativity, ale odemčení zcela nových tvůrčích procesů nejen u her na Twitchi, ale i v hudbě, 2D grafice, animaci a videu. Tvůrci mohou agentům předat vlastní skici, motion capture data, PSD soubory, videoklipy nebo beaty a pracovat dál se svými oblíbenými nástroji, přičemž Codex jim pomůže tvořit originální díla rychleji a kvalitněji bez generického balastu.",
+      "en": "Argued that agents should enable entirely new creative processes rather than automate creativity away, pointing beyond games on Twitch to music, 2D art, animation, and video. Instead of generating generic slop, creators can bring their own sketches, mocap footage, PSD files, video clips, and beats into their existing tools while Codex helps them craft original art faster and better.",
+      "links": [
+        { "label": "Agenti a nové tvůrčí procesy", "url": "https://x.com/trq212/status/2133367730829152601" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-17",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-16T16:31:18.000Z",
+      "cs": "Přivítal tým open-source projektu Cline v Replitu a připomněl, že právě Cline jako jeden z prvních otevřeně ukázal světu schopnosti programovacích agentů. Zatímco Replit dosud otevíral vývoj softwaru širokému publiku ve firmách, spojení s Cline přivádí do stejného pracovního prostředí i profesionální vývojáře.",
+      "en": "Welcomed the Cline team to Replit, praising their early open-source work demonstrating what coding agents can do. He explained that while Replit focused on bringing software development to everyone in the enterprise, integrating Cline brings professional developers into the exact same workspace.",
+      "links": [
+        { "label": "Cline míří do Replitu", "url": "https://x.com/amasad/status/2133238550019653859" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-17",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-17T00:17:59.000Z",
+      "cs": "Oznámil, že Vercel rozšiřuje spolupráci s předními systémovými integrátory na otevřeném standardu pro rozšiřitelnost AI agentů. Zároveň zveřejnil technický článek o tom, jak tlak na nejrychlejší nasazovací infrastrukturu vedl tým k diagnostice, záplatování a odeslání opravy přímo do linuxového jádra, a přivítal Marka Mildenbergera (bývalého Chief Counsel v AWS) jako nového Chief Legal Officera.",
+      "en": "Announced that Vercel is expanding collaboration with leading systems integrators on an open standard for agent extensibility. He also shared a technical writeup on diagnosing, patching, and upstreaming a Linux kernel fix driven by deployment performance needs, and welcomed former AWS Chief Counsel Mark Mildenberger as Vercel's Chief Legal Officer.",
+      "links": [
+        { "label": "Otevřený standard rozšiřitelnosti agentů", "url": "https://x.com/rauchg/status/2133315860152631532" },
+        { "label": "Oprava v linuxovém jádru", "url": "https://x.com/rauchg/status/2133314906212745528" },
+        { "label": "Mark Mildenberger jako CLO Vercel", "url": "https://x.com/rauchg/status/2133355992280887723" }
+      ]
+    },
+    {
+      "id": "x-adityaag-2026-12-17",
+      "type": "x",
+      "author": "Aditya Agarwal",
+      "role": "General Partner at SPC, Co-Founder at Bevel Health",
+      "handle": "adityaag",
+      "timestamp": "2026-12-16T18:10:57.000Z",
+      "cs": "Oznámil, že komunita a fond South Park Commons (SPC) se nově zaměřuje výhradně na frontier technologie a trhy, protože příliš mnoho chytrých týmů dnes staví jen obměny téhož nápadu. Fond s objemem 575 milionů dolarů láká výzkumníky, vědce, robotiky i open-source tvůrce a nabídne jim výpočetní kapacity počínaje kredity 500 tisíc dolarů až po dedikované clustery v roce 2027, přičemž jako vzor raného odvážného experimentu zmínil Goodfire s jeho čerstvým kolem 200 milionů dolarů.",
+      "en": "Announced that South Park Commons (SPC) is refocusing exclusively on frontier technologies and markets, arguing that too many talented teams are building variations of the same AI ideas. Backed by a $575M fund, SPC is bringing in researchers, scientists, roboticists, and open-source contributors alongside compute support starting at $500K in credits and expanding to dedicated clusters in 2027, citing Goodfire's $200M raise after an early Llama 3.3 interpretability demo.",
+      "links": [
+        { "label": "SPC se zaměřuje na frontier tech", "url": "https://x.com/adityaag/status/2133263628061049275" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-17",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-17T02:03:29.000Z",
+      "cs": "Připomněl loňské vánoční svátky, kdy svět objevil kvality Claude Code a jeho adopce prudce vystřelila. Letos podle něj OpenAI, Anthropic, Google a možná i Meta závodí o podobný sváteční průlomový moment, takže tempo vydávání novinek rozhodně nezpomalí.",
+      "en": "Recalled how last year's holiday break sparked a breakout Claude Code moment as developers realized how capable it was and adoption surged. This year, he expects OpenAI, Anthropic, Google, and possibly Meta to race for a similar holiday moment, meaning the shipping pace will not slow down anytime soon.",
+      "links": [
+        { "label": "Sváteční závody AI laboratoří", "url": "https://x.com/petergyang/status/2133382542690857284" }
+      ]
+    },
+    {
+      "id": "podcast-latentspace-2026-12-17",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Guests: Adrian Veres (Co-founder & CSO, Dyno Therapeutics) · Sam Sinai (Co-founder & Head of ML, Dyno Therapeutics)",
+      "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+      "timestamp": "2026-12-17T02:22:56.000Z",
+      "takeawayCs": "Spojení vysoce paralelního multiplexování s DNA čárovými kódy, mechanistických AI modelů a agentních nástrojů mění doručování genových terapií z pomalých pokusů v modulární inženýrství, které dokáže přeskočit milionové experimenty.",
+      "takeawayEn": "Combining high-throughput DNA-barcoded multiplexing with mechanistic AI models and agentic lab tools turns gene delivery from slow trial-and-error into modular engineering that can skip million-dollar discovery experiments.",
+      "quoteCs": "Mám velkou důvěru a naději v uvažovací modely, ale fyzická vrstva je jiná disciplína a k dosažení velkého rozdílu vyžaduje skutečnou interakci se světem.",
+      "quoteEn": "I have a lot of faith and hope in reasoning models, but the physical layer is a different beast, and it requires actual interaction with the world to be able to make a big difference.",
+      "cs": [
+        "Společnost Dyno Therapeutics, která vzešla z laboratoře George Churche na Harvardu kolem roku 2018 díky Ericu Kelsicovi, Adrianu Veresovi a Samu Sinaiovi, řeší klíčový problém genových terapií: jak doručit léčebný genetický náklad přesně do mozku, svalů nebo srdce. Místo pomalého robotického testování po jednom vzorku (obdoba CPU) sází firma na takzvané GPU pro biologii v podobě masivního multiplexování. Do jednoho pokusu na primátech vstříkne přibližně bilion částic představujících stovky tisíc AI navržených variant virových bílkovinných obalů (AAV kapsid o zhruba 700 aminokyselinách) označených unikátními DNA čárovými kódy v každém kroku klonování. Z jediného zvířete tak tým získá detailní mapu pozitivních i negativních dat o tom, co se dostalo přes hematoencefalickou bariéru, a systém Leap už dokáže přeskočit roční průzkumnou fázi za zhruba milion dolarů a přímo navrhnout desítky kandidátů, z nichž zhruba polovina překoná dosavadní výsledky lidských vědců i o více než stonásobek.",
+        "Po prvních black-box modelech VAE z roku 2017 se vývoj posunul k takzvanému gray-box přístupu, který kombinuje data z pokusů na zvířatech se strukturním modelováním vazeb na receptory ve stylu AlphaFoldu, aby modely mimo známou distribuci nehalucinovaly. Tento posun umožnil vznik open-weight modelu Dyno Psi vytvořeného ve spolupráci s Nvidií, který využívá flow matching bez náročného modelování všech postranních řetězců, takže zvládne celé velké kapsidy a lze jej doladit na nových datech do 24 hodin. Nad ním pak běží interní agentní vrstva Phi, která experimentálním biologům z laboratoře automaticky řídí výpočetní clustery, filtry i patentové kontroly, zatímco další výzkum řeší únik před imunitním systémem a možnost opakovaného podání terapie změnou povrchu kapsidy bez ztráty funkce.",
+        "Dyno zároveň spolupracuje s OpenAI a Anthropic na hodnocení biologických schopností i bezpečnosti modelů, kde například Opus 5.5 již překonal všechny lidské kandidáty na náročných syntetických RNA úlohách z dřívějších přijímacích testů, ačkoli fyzická syntéza DNA a reálná práce v laboratoři stále představují tvrdé překážky. Zakladatelé prosazují vnímání genových léků nikoli jako klasických pilulek, ale jako genetické chirurgie s pružnější regulací pro vzácné nemoci, kde k vyléčení všech pacientů stačí vyrobit jen několik málo šarží. Jejich dlouhodobým cílem je takzvaná genetická agency: oddělit spolehlivý doručovací obal od samotné léčebné instrukce tak, aby nové terapie dokázaly rychle využít nejen farmaceutické firmy, ale i nadace či rodiče dětí se vzácnými genetickými chorobami."
+      ],
+      "en": [
+        "Spun out of George Church's Harvard lab around 2018 by CEO Eric Kelsic, CSO Adrian Veres, and Head of ML Sam Sinai, Dyno Therapeutics tackles the delivery bottleneck in genetic medicines: steering DNA or CRISPR payloads to specific organs such as the brain, muscle, or heart. Rather than automating one-at-a-time assays with robots (the CPU approach), Dyno built a GPU for biology around DNA-barcoded multiplexing, injecting roughly a trillion particles spanning hundreds of thousands of ML-designed 700-amino-acid AAV protein shells into a single primate study and tracking every cloning step and organ readout. Because failed variants become clean negative training examples, their Leap ML system can now bypass the 200,000-variant discovery campaign that typically takes a year and $1 million, directly proposing small validation batches where roughly half outperform prior benchmarks by up to 118-fold.",
+        "After starting with black-box VAEs in 2017 that risked out-of-distribution hallucinations, Dyno moved toward gray-box mechanistic modeling inspired by AlphaFold, anchoring sequence generation on receptor interactions such as crossing the blood-brain barrier. That work led to Dyno Psi, an open-weight flow-matching protein design model trained with Nvidia that omits explicit all-atom side chains so it can scale to full capsids and fine-tune within 24 hours. Layered on top is Phi, an internal agentic system that handles GPU cluster allocation, filtering, and IP checks so wet-lab biologists can run ML campaigns without managing infrastructure, while the research team also tackles immune evasion and redosing by changing a capsid's surface without altering its targeting function.",
+        "Dyno partners with both Anthropic and OpenAI on beneficial biology benchmarks and biosecurity evaluations, noting that models like Opus 5.5 now score above the 100th percentile of elite human scientists on synthetic RNA design challenges, even though physical DNA synthesis and wet-lab execution remain stubborn bottlenecks. Looking ahead, Veres and Sinai argue that regulators and society should treat genetic medicines more like genetic surgery than traditional pills, especially for ultra-rare diseases that only need a few manufacturing batches. Their North Star is genetic agency: keeping delivery capsids modular so biotechs, nonprofits, and even parents racing to save children with rare genetic conditions can deploy precision cures."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
