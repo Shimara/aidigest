@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T09:02:00+01:00",
+  "headlineCs": "Claude spouští živý překlad a ZDR pro firmy, Vercel zrychluje Workflows a LangChain ukazuje model Raven One",
+  "headlineEn": "Claude launches live translation and ZDR for enterprises, Vercel scales Workflows, and LangChain unveils Raven One",
+  "highlights": [
+    {
+      "cs": "Anthropic na Claude Platform spustil veřejnou betu zero data retention (ZDR) se zárukami Enterprise Frontier Safeguards, hlasový režim v 50 jazycích a živý obousměrný překlad na iOS a Androidu.",
+      "en": "Anthropic launched public beta zero data retention (ZDR) with Enterprise Frontier Safeguards on the Claude Platform, voice mode in 50 languages, and live two-way translation on iOS and Android."
+    },
+    {
+      "cs": "Google Labs otevřelo Pillowfort v 63 zemích s modelem Nano Banana 3, Google se spojil s fondem Antler a Replit nasadil bezpečnostní roje nad modelem OpenAI Daybreak.",
+      "en": "Google Labs expanded Pillowfort to 63 countries with Nano Banana 3, Google partnered with Antler for early-stage founders, and Replit deployed security swarms powered by OpenAI's Daybreak model."
+    },
+    {
+      "cs": "Vercel Workflows díky QuickJS snapshotům zvládají nekonečně dlouhé běhy agentů, GPT-6.3 Astra Persistent našel při editaci o 36 % více úprav a Aaron Levie radí plánovat projekty s růstem budoucích modelů.",
+      "en": "Vercel Workflows now support infinite agent sequences via QuickJS snapshotting, GPT-6.3 Astra Persistent found 36% more copy edits in Every's benchmark, and Aaron Levie urged teams to plan around future model leaps."
+    },
+    {
+      "cs": "V podcastu Latent Space představili Harrison Chase a Julia Schottenstein z LangChain trajektorijní model Raven One, přechod od úkolů k cílům v LangSmith Engine a poučení z nasazení u Workday a LinkedIn.",
+      "en": "On Latent Space, LangChain's Harrison Chase and Julia Schottenstein discussed trajectory model Raven One, shifting from tasks to goals in LangSmith Engine, and production agent deployments at Workday and LinkedIn."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-claudeai-2026-12-18",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-17T19:07:10.000Z",
+      "cs": "Firmy stavějící produkty na Claude Platform mohou nově svým oprávněným zákazníkům nabízet nulové uchovávání dat (ZDR) společně s Enterprise Frontier Safeguards, které vstoupilo do veřejné bety. Anthropic zároveň výrazně rozšířil jazykovou podporu: diktování funguje v 60 jazycích a hlasový režim v 50 jazycích na všech tarifech (mimo angličtinu v betě). Pro předplatitele tarifů Pro, Max a Ultra na iPhonu a Androidu navíc přibyl beta režim živého hlasového překladu při sdílení telefonu mezi dvěma lidmi.",
+      "en": "Companies building on the Claude Platform can now offer eligible customers zero data retention (ZDR) paired with Enterprise Frontier Safeguards, available today in public beta. Anthropic also expanded voice capabilities across all plans with dictation in 60 languages and voice mode in 50 languages (non-English languages in beta). Additionally, live out-loud translation between two speakers sharing a phone is now in beta on iPhone and Android for Pro, Max, and Ultra plans.",
+      "links": [
+        { "label": "Zero data retention na Claude Platform", "url": "https://x.com/claudeai/status/2133640163351777650" },
+        { "label": "Diktování v 60 a hlas v 50 jazycích", "url": "https://x.com/claudeai/status/2133624245741580689" },
+        { "label": "Živý překlad v mobilní aplikaci", "url": "https://x.com/claudeai/status/2133624242889687348" }
+      ]
+    },
+    {
+      "id": "x-googlelabs-2026-12-18",
+      "type": "x",
+      "author": "Google Labs",
+      "role": "Google’s home for AI tools and experiments",
+      "handle": "GoogleLabs",
+      "timestamp": "2026-12-17T21:04:34.000Z",
+      "cs": "Experimentální herní platforma Pillowfort z dílny Google Labs se oficiálně otevřela uživatelům v 63 zemích. Zároveň v ní začal běžet model Nano Banana 3, který podle týmu přináší výrazné celoplošné zvýšení kvality u herních výtvorů komunity.",
+      "en": "Google Labs announced that its AI game-creation platform Pillowfort is now officially live in 63 countries. Alongside the geographic expansion, Nano Banana 3 went live inside Pillowfort, delivering broad quality improvements across user-built games.",
+      "links": [
+        { "label": "Pillowfort v 63 zemích", "url": "https://x.com/GoogleLabs/status/2133669705932325112" },
+        { "label": "Nano Banana 3 v Pillowfort", "url": "https://x.com/GoogleLabs/status/2133613101031550990" }
+      ]
+    },
+    {
+      "id": "x-joshwoodward-2026-12-18",
+      "type": "x",
+      "author": "Josh Woodward",
+      "role": "VP at Google, Google Labs, Gemini App & Google AI Studio",
+      "handle": "joshwoodward",
+      "timestamp": "2026-12-17T16:58:24.000Z",
+      "cs": "Oznámil nové partnerství Googlu s globálním raným investičním fondem Antler, které má tisícům začínajících zakladatelů pomoci stavět produkty rychleji. Vybrané týmy v rámci spolupráce získají přímý přístup k frontier modelům Google DeepMind, přednostní přístup k funkcím Gemini, technické konzultace i přímou zpětnovazební smyčku s výzkumníky Googlu.",
+      "en": "Announced a new partnership between Google and global early-stage VC firm Antler aimed at helping thousands of early-stage founders move faster. Participating teams receive direct access to Google DeepMind's frontier models, early access to Gemini features, technical office hours, and direct feedback loops with Google researchers.",
+      "links": [
+        { "label": "Partnerství Googlu a Antler", "url": "https://x.com/joshwoodward/status/2133607757530136822" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-18",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-18T01:57:28.000Z",
+      "cs": "Označil Thinky za aktuálně nejzajímavější americkou novou AI laboratoř (neolab). Vyzdvihl, že jako jediná z mladých laboratoří hned po Gemini Live Duplex a OpenAI Skydive dodává API pro interakční modely, a obdivuje, jak Mira Murati a Soumith Chintala dokážou držet krok s laboratořemi se stonásobnou velikostí i financováním.",
+      "en": "Called Thinky the most exciting American neolab right now, noting it is the only neolab shipping interaction model APIs right after Gemini Live Duplex and OpenAI Skydive. He highlighted how Mira Murati and Soumith Chintala are competing head-to-head with labs 100x their size and funding.",
+      "links": [
+        { "label": "Thinky a interakční API", "url": "https://x.com/swyx/status/2133743419722019090" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-18",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-17T17:29:18.000Z",
+      "cs": "Doporučil týmům před odchodem na svátky spustit na jejich repozitářích bezpečnostní skenovací roj Replitu propojený s ověřovací a opravnou smyčkou. Celý tento bezpečnostní workflow v Replitu pohání kyberbezpečnostní model Daybreak od OpenAI.",
+      "en": "Recommended running Replit's security scanning swarm combined with its verify-and-fix loop across codebases before heading into the holiday break. The automated security workflow is powered by OpenAI's Daybreak cyber model.",
+      "links": [
+        { "label": "Bezpečnostní roj Replitu na Daybreak", "url": "https://x.com/amasad/status/2133615533434294637" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-18",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-17T23:55:29.000Z",
+      "cs": "Vercel Workflows nyní díky nové technologii snapshotování QuickJS dokážou zachytit nekonečně dlouhé a složité sekvence, například běhy AI agentů, teoreticky s neomezeným počtem kroků a nulovou režií. Na příkladu své první workflow aplikace s nekonečným šachovým turnajem mezi modely ukázal, že i při výpadcích LLM volání nebo pádech funkcí běží proces spolehlivě dál, přičemž tým zároveň výrazně snížil latenci mezi kroky i startovací režii.",
+      "en": "Shared that Vercel Workflows can now capture infinitely long and complex sequences such as agent runs with theoretically unlimited steps and zero overhead, enabled by new QuickJS snapshotting technology. Using his perpetual AI chess tournament app as a durability test, he noted that execution continues seamlessly even when LLM calls fail or functions crash, while the team has slashed both intra-step latency and startup overhead.",
+      "links": [
+        { "label": "Vercel Workflows a QuickJS snapshoty", "url": "https://x.com/rauchg/status/2133712718234583402" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-18",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-17T06:28:01.000Z",
+      "cs": "Upozornil na zvláštní ekonomiku dnešního vývoje: u velkých projektů typu migrace dat, přechodu ERP nebo modernizace starého kódu by firmy zahájivší práci dnes byly dál než ty, které začaly před rokem, protože dnešní modely jsou v této práci desetkrát schopnější. Při plánování produktů a projektů je proto nutné počítat s několika generacemi zlepšení modelů už během trvání projektu: úkol, který dnes vypadá na rok, lze zhruba plánovat na šest měsíců.",
+      "en": "Observed a striking dynamic in AI capability curves: large data, ERP migration, or codebase modernization projects started today can overtake ones begun a year ago because current models are 10x more capable at the work. Consequently, product and project planning should assume multiple generations of model improvements within a project's timeline, turning what looks like a year-long effort at today's capability into roughly a six-month plan.",
+      "links": [
+        { "label": "Plánování projektů s růstem modelů", "url": "https://x.com/levie/status/2133449114579050827" }
+      ]
+    },
+    {
+      "id": "x-danshipper-2026-12-18",
+      "type": "x",
+      "author": "Dan Shipper",
+      "role": "CEO at Every",
+      "handle": "danshipper",
+      "timestamp": "2026-12-17T20:15:16.000Z",
+      "cs": "Sdílel výsledky interního srovnávacího testu týmu Every, v němž model GPT-6.3 Astra Persistent porazil varianty Astra 6.3 high i Astra 6.2 high při redakční editaci textů (copy editing). V přímém souboji napříč třemi běhy na 12 pracovních textech u každého modelu našel o 36 % více užitečných úprav.",
+      "en": "Shared a frontier team benchmark from Every showing GPT-6.3 Astra Persistent outperforming both Astra 6.3 high and Astra 6.2 high on copy editing. Across three runs per model on 12 drafts each, the Persistent mode surfaced 36% more useful edits.",
+      "links": [
+        { "label": "Benchmark GPT-6.3 Astra Persistent", "url": "https://x.com/danshipper/status/2133657300233748901" }
+      ]
+    },
+    {
+      "id": "x-mattturck-2026-12-18",
+      "type": "x",
+      "author": "Matt Turck",
+      "role": "VC at FirstMark Capital & Host of MAD Podcast",
+      "handle": "mattturck",
+      "timestamp": "2026-12-17T19:36:48.000Z",
+      "cs": "V novém díle MAD Podcastu rozebral s Kennethem Stanleym (dříve vedoucím výzkumu open-endedness v OpenAI, dnes v Lila Sciences), zda AI dokáže skutečně vynalézat, proč velké jazykové modely trpí imitací a dogmatem a proč nelze velké objevy naplánovat shora. Vedle toho také vyzkoušel nový full-duplex hlasový AI model od Gradium, který za něj v roli dvou AI moderátorů včetně přirozeného dialogu natočil shrnutí roku 2026.",
+      "en": "Published a MAD Podcast interview with Kenneth Stanley (former open-endedness research lead at OpenAI, now at Lila Sciences) exploring whether AI can truly invent beyond solving given problems, why imitation limits LLM creativity, and why self-improving AI needs open-endedness. Separately, he tested Gradium's new full-duplex voice AI model by having AI hosts deliver a 2026 MAD Podcast recap complete with natural banter.",
+      "links": [
+        { "label": "Rozhovor s Kennethem Stanleym", "url": "https://x.com/mattturck/status/2133647618513219871" },
+        { "label": "Full-duplex AI shrnutí roku od Gradium", "url": "https://x.com/mattturck/status/2133605147653906860" }
+      ]
+    },
+    {
+      "id": "x-adityaag-2026-12-18",
+      "type": "x",
+      "author": "Aditya Agarwal",
+      "role": "General Partner at SPC, Co-Founder at Bevel Health",
+      "handle": "adityaag",
+      "timestamp": "2026-12-17T20:16:43.000Z",
+      "cs": "Vydal nový díl pořadu Minus One ze South Park Commons se spoluzakladatelem Skild AI Abhinavem Guptou o tom, co stále brzdí robotiku. Diskuse rozebírá propast mezi ukázkou na demo a nepřetržitým provozem 24/7 v reálném světě, trénování zobecnitelných modelů kolem průlomu S1 i důvod, proč se Skild AI posunulo od samotných modelů k přímému nasazování robotů.",
+      "en": "Released a new Minus One episode from South Park Commons with Skild AI co-founder Abhinav Gupta examining what still holds robotics back. They cover the gap between getting a robot to work in a demo versus running 24/7 in the real world, training generalizable robotics models through the S1 breakthrough, and why Skild AI moved beyond models to deploying robots.",
+      "links": [
+        { "label": "Robotika 24/7 vs. demo", "url": "https://x.com/adityaag/status/2133657664223637901" },
+        { "label": "Minus One se Skild AI", "url": "https://x.com/adityaag/status/2133637520151744539" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-18",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-17T16:15:09.000Z",
+      "cs": "Ve svém newsletteru publikoval podrobný hostující návod od tvůrce Kevina, jehož AI hry a videa nasbíraly přes 9 milionů zhlédnutí a zaujaly i Anthropic a OpenAI. Článek obsahuje konkrétní kroky a prompty pro tvorbu tower defense hry ve stylu devadesátkových animáků, 3D akční hry ve stylu Dark Souls a dinosauřího filmu ilustrovaného čistě pomocí kódu.",
+      "en": "Published a guest post in his newsletter from creator Kevin, whose AI games and videos have earned 9M+ views and recognition from Anthropic and OpenAI. The guide shares the exact steps and prompts used to build a 90s cartoon tower defense game, a Dark Souls-style 3D action game, and a dinosaur film illustrated entirely with code.",
+      "links": [
+        { "label": "Postupy a prompty pro AI hry a video", "url": "https://x.com/petergyang/status/2133596873391002047" }
+      ]
+    },
+    {
+      "id": "x-zarazhangrui-2026-12-18",
+      "type": "x",
+      "author": "Zara Zhang",
+      "role": "Builder",
+      "handle": "zarazhangrui",
+      "timestamp": "2026-12-17T23:26:30.000Z",
+      "cs": "Představila nástroj Pomelo, který má v době, kdy AI sjednocuje výstupy všech do stejné podoby, pomoci objevovat a vyjadřovat vlastní unikátní vkus. Bezplatná verze stačí na vytvoření alespoň jednoho kvalitního webu včetně hostingu a domény zdarma.",
+      "en": "Introduced Pomelo, a tool built to help people discover and express their unique taste at a time when AI is flattening everyone's output. Its free tier includes enough capacity to build at least one website with hosting and a domain included.",
+      "links": [
+        { "label": "Pomelo pro vlastní styl", "url": "https://x.com/zarazhangrui/status/2133705426638393653" },
+        { "label": "Vyzkoušet Pomelo zdarma", "url": "https://x.com/zarazhangrui/status/2133658336545632574" }
+      ]
+    },
+    {
+      "id": "podcast-latentspace-2026-12-18",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Guests: Harrison Chase (Co-founder & CEO, LangChain) · Julia Schottenstein (LangChain)",
+      "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+      "timestamp": "2026-12-17T14:07:52.000Z",
+      "takeawayCs": "Vývoj agentů se posouvá od jednorázových úkolů k dlouhodobým proaktivním agentům řízeným cíli, kde o úspěchu rozhoduje vlastní open-source harness, průběžná pozorovatelnost tras a úzké řízení oprávnění i paměti.",
+      "takeawayEn": "Agent engineering is shifting from single-turn tasks to long-running, goal-oriented proactive agents where owning the open-source harness, continuous trace observability, and tight governance over permissions and memory determine real-world reliability.",
+      "quoteCs": "Kdybyste měli ve firmě Einsteina, ale udělali z něj stážistu s velmi omezeným přístupem k nástrojům a bez kontextu, jak se má chovat, nejspíš by na vás Einstein ve vaší firmě moc velký dojem neudělal.",
+      "quoteEn": "If you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, you probably wouldn't be all that impressed with Einstein at your company.",
+      "cs": [
+        "LangChain po kole Series C při valuaci 3 miliardy dolarů zaměstnává 400 lidí a obsluhuje zhruba 7 000 zákazníků včetně třetiny žebříčku Fortune 2000, přičemž drtivá většina velkých firem používá jeho open-source základ. Mezi nejvýraznější produkční nasazení patří Workday, jehož hlavní interaktivní agent postavený na LangChain generuje přibližně 600 milionů dolarů ročních tržeb jako nejrychleji rostoucí část firmy, a LinkedIn, jehož náborový asistent běžící na LangGraph a LangSmith tvoří zhruba půlmiliardový byznys. Společně s rozhovorem LangChain uvádí také Raven One, specializovaný trajektorijní model vytrénovaný pro analýzu stop v LangSmith až do délky 5 milionů tokenů, který je destilací z větších modelů zhruba 450krát levnější než Opus a poráží konkurenční rozhodovací modely na Paretově hranici.",
+        "Hlavní technologický posun popisují Harrison Chase a Julia Schottenstein jako přechod od dílčích úkolů k dlouhodobým, proaktivním agentům zaměřeným na cíle (textem Tasks to Goals), kde klíčovou roli hraje chování agenta rozdělené na navržené (runtime a harness v open-source LangGraph a Deep Agents), pozorované (LangSmith traces a evals) a řízené (nové brány Gateways a Tool Gateway pro limity nákladů, skrytí PII a oprávnění). Nad stopami v LangSmith sedí produkt LangSmith Engine, který automaticky vyhledává a shlukuje chyby či neefektivní volání nástrojů a rovnou navrhuje opravy formou pull requestů, nových evalů a datasetů ke schválení člověkem. Nově do něj přibývá režim cílů (Goal Mode), aby si týmy mohly určit konkrétní prioritu, například snižování nákladů nebo zachycení nových požadavků uživatelů, a vyhnout se tak zahlcení jedním obřím seznamem chyb.",
+        "Vlastní vizi si LangChain testuje interně se třemi dedikovanými inženýry, kteří jako produkt udržují tři hlavní agenty: GTM Agent napojený na Salesforce, hovory v Gongu, Slack, BigQuery a e-maily s přibližně 50 specializovanými skills a sledováním ROI, interní vývojářskou továrnu OpenSUI (čerstvě přejmenovanou na Robin) a open-source Content Studio pro tvorbu videí, prezentací a hlasového doprovodu. Zatímco pro synchronní práci s člověkem ve smyčce se podle nich lépe hodí obecný horizontální agent, pro opakované úlohy na pozadí vyhrávají vertikální agenti s důrazem na paměť a oddělení osobních vzpomínek od firemních. Za největší nevyřešenou překážku v podnicích považují přenos nepsaného kontextu z hlav lidí do kontextového okna agenta, správné načasování proaktivních upozornění a přísnou správu identit a práv tak, aby se z firemního mozku nestal bezpečnostní problém."
+      ],
+      "en": [
+        "Following its Series C at a $3 billion valuation, LangChain has grown to 400 teammates and 7,000 customers, serving one-third of the Fortune 2000 commercially while the vast majority use its open-source stack. Standout enterprise deployments include Workday, whose core interactive agent built on LangChain drives roughly $600 million in revenue as its fastest-growing segment, and LinkedIn, whose talent assistant powered by LangGraph and LangSmith represents roughly a half-billion-dollar business. Alongside the episode, LangChain is launching Raven One, a custom trajectory model built to analyze up to 5 million tokens of LangSmith execution traces while running roughly 450x cheaper than Opus and outperforming comparable models on the Pareto frontier.",
+        "Harrison Chase and Julia Schottenstein frame the industry's evolution as a move from one-off tasks to long-running, goal-oriented proactive agents, uniting designed behavior (open-source harnesses like LangGraph and Deep Agents), observed behavior (LangSmith tracing and evals), and governed behavior (new Gateways and Tool Gateway for cost controls, PII redaction, and service credentials). Sitting on top of LangSmith traces, LangSmith Engine acts as an always-on agent engineer that detects and clusters failures or inefficient tool loops and proposes human-approved PRs, evals, and datasets. An upcoming Goal Mode lets teams aim Engine at specific objectives like reducing spend or spotting unmet user requests rather than sorting through one undifferentiated issue board.",
+        "Inside LangChain, three full-time engineers build and operate internal agents like products: a GTM Agent wired into Salesforce, Gong calls, Slack, BigQuery, and email via roughly 50 skills with strict ROI tracking; the open-source software factory OpenSUI (recently renamed Robin); and an open-source Content Studio used for launch videos and slides. They see synchronous human-in-the-loop work favoring horizontal agents, whereas async background workflows reward vertical agents with durable memory. Still, getting tacit knowledge out of human heads, tuning proactivity so agents surface only genuinely valuable signals, and enforcing multi-player enterprise permissions across memory remain the hardest unsolved frontiers before always-on \"employee in a box\" systems become standard."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
