@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-18T09:04:00+01:00",
+  "updatedAt": "2026-12-19T09:02:00+01:00",
   "days": [
+    {
+      "date": "2026-12-19",
+      "headlineCs": "Google vydává Gemini Helium, ChatGPT rozšiřuje živé video a hlas a šéf Atlassianu odmítá temné továrny",
+      "counts": {
+        "x": 7,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-18",
       "headlineCs": "Claude spouští živý překlad a ZDR pro firmy, Vercel zrychluje Workflows a LangChain ukazuje model Raven One",

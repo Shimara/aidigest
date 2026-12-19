@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T09:02:00+01:00",
+  "headlineCs": "Google vydává Gemini Helium, ChatGPT rozšiřuje živé video a hlas a šéf Atlassianu odmítá temné továrny",
+  "headlineEn": "Google launches Gemini Helium, ChatGPT rolls out live video and audio, and Atlassian's CEO rejects dark factories",
+  "highlights": [
+    {
+      "cs": "Google představil rychlý a přesný model Gemini Helium pro vícekrokové úlohy a přidal nastavení rychlosti hlasu Gemini Live od 0,75x do 2x na iOS i Androidu.",
+      "en": "Google launched Gemini Helium for fast, accurate multi-step tasks and added 0.75x to 2x speaking speed controls for Gemini Live on Android and iOS."
+    },
+    {
+      "cs": "OpenAI spouští živé video a audio s kvalitnějším hlasem napříč všemi placenými tarify ChatGPT a chystá reset limitů pro GPT-6.3 Astra.",
+      "en": "OpenAI is rolling out live video and audio with upgraded voice and intelligence across all paid ChatGPT plans, alongside a GPT-6.3 Astra usage reset."
+    },
+    {
+      "cs": "Vercel spustil tarif za 5 dolarů a hlásí přes 110 000 opravených zranitelností za prvních 6 týdnů nástroje Vercel Security Review, zatímco Peter Yang varuje před dopadem AI na kancelářské profese v roce 2027.",
+      "en": "Vercel launched a $5 plan and reported 110,000+ vulnerabilities fixed in the first 6 weeks of Vercel Security Review, while Peter Yang warned of white-collar job displacement in 2027."
+    },
+    {
+      "cs": "Mike Cannon-Brookes z Atlassianu v podcastu Latent Space odmítl autonomní temné továrny a popsal interní Story Factory, Teamwork Graph i první data z SDLC Indexu.",
+      "en": "On Latent Space, Atlassian CEO Mike Cannon-Brookes dismissed autonomous dark factories and detailed Story Factory, Teamwork Graph, and early findings from the SDLC Index."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-joshwoodward-2026-12-19",
+      "type": "x",
+      "author": "Josh Woodward",
+      "role": "VP at Google, Google Labs, Gemini App & Google AI Studio",
+      "handle": "joshwoodward",
+      "timestamp": "2026-12-18T17:20:47.000Z",
+      "cs": "Google v aplikaci Gemini nasadil nový model Gemini Helium, který vyniká rychlostí a přesností u složitějších vícekrokových a vícekolových úloh. Vedle toho přibyla drobná, ale žádaná funkce v nastavení hlasu na Androidu a iOS: uživatelé si nově mohou nastavit rychlost mluvení Gemini od 0,75x až po 2x, a to jak pro Gemini Live, tak pro veškeré předčítání textů.",
+      "en": "Google introduced Gemini Helium inside Gemini, highlighting its speed and accuracy on multi-step and multi-turn tasks. Alongside the model release, Android and iOS users can now adjust Gemini's speaking speed from 0.75x to 2x under Settings > Voice for both Gemini Live and read-aloud responses.",
+      "links": [
+        { "label": "Nový model Gemini Helium", "url": "https://x.com/joshwoodward/status/2133966794465632637" },
+        { "label": "Nastavení rychlosti hlasu Gemini", "url": "https://x.com/joshwoodward/status/2133975780048937262" }
+      ]
+    },
+    {
+      "id": "x-thsottiaux-2026-12-19",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-19T05:41:43.000Z",
+      "cs": "OpenAI postupně spouští živé video a audio v ChatGPT pro všechny placené tarify, přičemž aktualizace přináší i výrazný skok v kvalitě hlasu a inteligence modelu. Navíc oznámil, že pro uživatele GPT-6.3 Astra dorazí reset limitů do zítřejších 16:00 PST.",
+      "en": "Shared that live video and audio are rolling out to ChatGPT across all paid plans, bringing a major upgrade in both voice quality and intelligence. He also confirmed that a usage limit reset for GPT-6.3 Astra will land by 4pm PST tomorrow.",
+      "links": [
+        { "label": "Živé video a audio v ChatGPT", "url": "https://x.com/thsottiaux/status/2134009075126161575" },
+        { "label": "Reset limitů pro GPT-6.3 Astra", "url": "https://x.com/thsottiaux/status/2134162240869916889" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-19",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-18T23:10:18.000Z",
+      "cs": "Vercel spustil dlouho očekávaný tarif za 5 dolarů a zároveň zveřejnil výsledky bezpečnostního nástroje Vercel Security Review za prvních 6 týdnů provozu. Služba pomohla opravit přes 110 000 zranitelností, z toho 27 000 kritických nebo vysoce závažných, a hlavně brání tomu, aby se bezpečnostní chyby vůbec dostaly do produkce.",
+      "en": "Announced the arrival of Vercel's $5 plan alongside six-week results for Vercel Security Review. In its first 6 weeks, the security tool fixed more than 110,000 vulnerabilities, including 27,000 critical or high-severity issues, helping teams stop vulnerabilities before they ship.",
+      "links": [
+        { "label": "Výsledky Vercel Security Review", "url": "https://x.com/rauchg/status/2134027907999887617" },
+        { "label": "Nový tarif Vercel za 5 dolarů", "url": "https://x.com/rauchg/status/2134063735912460781" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-19",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-18T15:46:27.000Z",
+      "cs": "Zavzpomínal na IPO Atlassianu z roku 2015 při 300 milionech dolarů tržeb a popsal, jak se firma blížící se hranici 7,8 miliardy dolarů ARR dnes proměňuje pomocí AI. Interně postavili Story Factory s kompletním vibe klonem Loomu pro prezentace, Jira propojuje specifikace a rozhodnutí s Claude Code, Codexem i Cursorem a Teamwork Graph zvedá kvalitu kontextu o 44 % při úspoře 48 % tokenů, přičemž CEO Mike Cannon-Brookes v podcastu Latent Space podepsal i manifest No AI Slop.",
+      "en": "Reflected on Atlassian's evolution from its 2015 IPO at $300M to nearly $7.8B ARR today, highlighting how deeply the company dogfoods AI-native engineering internally. Its Story Factory includes a complete vibe clone of Loom for presentations, Jira links specs and decisions directly to Claude Code, Codex, and Cursor sessions, Teamwork Graph delivers 44% better quality with 48% fewer tokens, and CEO Mike Cannon-Brookes joined Latent Space and cosigned the No AI Slop manifesto.",
+      "links": [
+        { "label": "AI transformace v Atlassianu", "url": "https://x.com/swyx/status/2133952036786110841" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-19",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-19T00:10:48.000Z",
+      "cs": "Přestože zůstává ohledně AI optimistou, v roce 2027 očekává reálný úbytek kancelářských pracovních míst po celém světě. Podle něj dnes AI zvládá většinu běžné duševní práce od začátku do konce, případně na ni stačí desetina původního počtu lidí. Zatímco věda zažije rychlé průlomy, zaměstnanci zvyklí plnit zadané úkoly v korporátní hierarchii budou čelit propouštění i ztrátě smyslu, pokud se nepřeorientují na samostatný režim s vysokou mírou iniciativy a experimentování.",
+      "en": "Warned that despite his long-term optimism, 2027 will bring very real white-collar job displacement worldwide because AI can now handle most corporate knowledge work end-to-end or with a tenth of the headcount. Even as science accelerates, employees trained to climb corporate ladders and follow assignments may face layoffs and a loss of purpose unless they adapt to a high-agency mindset built around tinkering and choosing their own direction.",
+      "links": [
+        { "label": "Dopad AI na kancelářskou práci v 2027", "url": "https://x.com/petergyang/status/2134078960518762551" },
+        { "label": "Přechod k vysoké iniciativě u knowledge workers", "url": "https://x.com/petergyang/status/2134041191406813392" }
+      ]
+    },
+    {
+      "id": "x-adityaag-2026-12-19",
+      "type": "x",
+      "author": "Aditya Agarwal",
+      "role": "General Partner at SPC, Co-Founder at Bevel Health",
+      "handle": "adityaag",
+      "timestamp": "2026-12-19T00:48:53.000Z",
+      "cs": "Sdílel příběh svého desetiletého syna, který se minulý týden rozhodl vyřešit problém P=NP poté, co mu učitel matematiky vyprávěl o výzkumníkovi z Anthropicu a Riemannově hypotéze. Otec na to přišel přes opakovaně otevíranou záložku v prohlížeči a synovu snahu připojit všechny dostupné AI účty. Podle Agarwala tento moment ukazuje hlavní volbu příštích let: buď se radovat z toho, jak AI rozšiřuje lidské ambice, nebo se hněvat nad tím, co mizí.",
+      "en": "Shared how his 10-year-old son tried to solve P=NP last week after hearing from a math teacher about an Anthropic researcher tackling the Riemann Hypothesis, a discovery he made after noticing repeated browser tabs labeled \"P = NP Relay.\" To Agarwal, the episode captures the defining choice ahead: either celebrate how AI systems expand human ambition and what becomes possible, or resent what gets disrupted.",
+      "links": [
+        { "label": "Desetiletý syn a P=NP s AI", "url": "https://x.com/adityaag/status/2134088547909210272" }
+      ]
+    },
+    {
+      "id": "x-claudeai-2026-12-19",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-18T15:34:51.000Z",
+      "cs": "Ukázal uměleckou instalaci EINDER od Borise Acketa, která zkoumá napětí mezi kontrolou a odevzdáním se. Pro nejnovější edici vytvořil autor v Claude Code 3D simulaci, díky níž si mohl ještě před samotným zavěšením látky přesně vyzkoušet a naskicovat její pohyb v prostoru.",
+      "en": "Highlighted artist Boris Acket's ongoing EINDER series exploring the tension between control and surrender. For this edition, Acket used Claude Code to build a 3D simulation so he could sketch and preview how the fabric would move before ever hanging it.",
+      "links": [
+        { "label": "3D simulace látky v Claude Code", "url": "https://x.com/claudeai/status/2133949120301912506" }
+      ]
+    },
+    {
+      "id": "podcast-latentspace-2026-12-19",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Guest: Mike Cannon-Brookes (CEO, Atlassian)",
+      "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+      "timestamp": "2026-12-18T15:00:00.000Z",
+      "takeawayCs": "Budoucnost AI v podnicích neleží v plně autonomních temných továrnách ani v terminálech pro pár vyvolených, ale v živých systémech spojujících týmovou spolupráci lidí a agentů nad sdíleným firemním grafem kontextu.",
+      "takeawayEn": "Enterprise AI succeeds not through hands-off dark factories or terminal-only workflows, but through living systems where humans and agents collaborate across shared surfaces backed by a structured organizational context graph.",
+      "quoteCs": "Tyto temné továrny si zázračně postaví technologie samy od sebe, což je podle mě naprostý nesmysl, o kterém každý brzy zjistí, jak špatně dopadl.",
+      "quoteEn": "These dark factories are just magically gonna build technology by themselves, which I think is a total bullshit idea that everyone will learn has gone really badly.",
+      "cs": [
+        "Atlassian staví svou strategii na tom, že jednotlivci nikdy nic velkého nedokázali a vše vzniká v týmech, přičemž tuto filozofii přenáší i do éry AI přes Agentic Multiplayer Protocol (AMP). Namísto představy, že všichni budou navždy pracovat v terminálu, integruje firma agenty přímo do každodenních nástrojů jako Jira, Confluence, Trello a Loom ve čtyřech jasných režimech: párová spolupráce vedle sebe, delegování úkolů (například účast agenta na schůzce), průběžná konverzace a autonomní smyčky na pozadí. Zároveň interně vede téměř 30 000 zaměstnanců od začátečníků k AI-native práci po postupných krocích, protože člověka jedoucího na koni nelze posadit rovnou do vesmírné lodi. Jako ukázku interní praxe představil nástroj Story Factory, který ze zdrojového kódu nového desktopového klienta Loom v jazyce Swift automaticky vytváří přesnou React repliku napojenou na designové tokeny a programově z ní generuje lokalizovaná 4K produktová videa pro různé formáty i trhy.",
+        "Technickým základem kontextu pro agenty je Teamwork Graph, na kterém Atlassian pracuje osm let a který dnes čítá přes 250 miliard objektů a propojení napříč kódem, commity, pull requesty, dokumenty v Confluence, tabulkami v Google Sheets či soubory v SharePointu a Boxu. Protože odkazy fungují jako přepravní kontejnery SaaS světa a průměrná stránka v Confluence obsahuje více než jeden externí odkaz, poskytuje tento silně typovaný graf agentům přesnou mapu namísto drahého tápání naslepo, což u srovnatelných úloh přináší úsporu 20 až přes 40 % tokenů i vyšší kvalitu odpovědí. K rychlejší adopci pak firma přidala i Teamwork Graph CLI, které dokáže zachycovat běhy agentních relací a měnit je v trvalou paměť pro další dotazy, zatímco v oblasti měření produktivity přináší akvírovaný DX nový SDLC Index postavený na anonymizovaných datech od více než 300 000 vývojářů. První čísla z indexu naznačují ústup od bezhlavého pálení tokenů směrem k důrazu na návratnost investic a zlepšující se přežití AI generovaného kódu v produkci, zatímco hlavními brzdami zůstávají čekání na CI, review pull requestů a neustálé aktualizace lokálního vývojového prostředí.",
+        "V diskusi o manifestu No AI Slop Mike Cannon-Brookes ostře odmítl představu takzvaných dark factories, tedy továren produkujících software zcela bez lidského dohledu, a prosazuje koncept živé továrny, kde inženýři svůj vývojový proces průběžně ladí a promýšlejí problémy předem. Sám přiznal, že mu občas jeden ze dvou CTO ráno píše s dotazem, co v noci spouštěl, když večerní běh agenta spálil několik tisíc dolarů, a upozornil, že i 99% přesnost v tisíci krocích se rychle rozpadne v nepoužitelný balast. Kriticky se postavil i k uzavřeným kouzelnickým věžím, kde špičkoví vývojáři hromadí své AI triky místo toho, aby je zjednodušili pro zbytek firmy. Stejnou filozofii přístupnosti bez nutnosti znát Git nebo příkazovou řádku má naplňovat i akvizice The Browser Company a prohlížeč Dia, který v izolovaném Linux VM vytváří aplikace přímo v prohlížeči, nově dorazil na Windows a před koncem roku chystá další velké novinky."
+      ],
+      "en": [
+        "Atlassian anchors its AI strategy on the premise that teams, not lone individuals, build enduring products, extending that philosophy through its Agentic Multiplayer Protocol (AMP). Rather than assuming knowledge workers will live in terminals, AMP embeds agents directly inside Jira, Confluence, Trello, and Loom across four distinct modes: pairing side by side, delegating tasks such as attending meetings for summaries, interactive Q&A, and autonomous background loops. Internally, Atlassian guides nearly 30,000 employees from novice to AI-native through incremental steps rather than trying to put someone riding a horse straight into a spaceship. A flagship example is Story Factory, which takes production code such as the rebuilt Swift Loom desktop client, generates a pixel-perfect React replica tied to design system tokens, and programmatically renders localized 4K launch videos tailored for social feeds or 40-foot stage screens.",
+        "Beneath those workflows sits the Teamwork Graph, an eight-year investment now exceeding 250 billion objects and connections across work items, commits, pull requests, Confluence pages, Google Sheets, SharePoint, and Box. Treating links as the shipping containers of SaaS, the strongly typed graph acts like a city map that narrows an agent's search path instead of letting it burn tokens wandering block by block, cutting token usage by 20% to over 40% while improving output quality, aided by a Teamwork Graph CLI that turns agent sessions into reusable organizational memory. On the measurement side, Atlassian's DX unit released the SDLC Index aggregating voluntary data from over 300,000 engineers across hundreds of companies, combining DORA metrics with developer surveys. Early index trends show AI token spend flattening out after a summer of wasteful token maxing and line-level code survivorship improving since October, even as CI wait times, PR review bottlenecks, and daily environment maintenance remain top friction points.",
+        "Addressing the No AI Slop Manifesto, Mike Cannon-Brookes dismissed autonomous dark factories as total bullshit and advocated for living factories where teams continuously refine what needs human review and frame problems before generating code. He recounted mornings when one of Atlassian's two CTOs messages him asking what overnight agent run cost several thousand dollars, noting that 90% to 99% per-step reliability across a thousand autonomous loops quickly degrades into garbage. He also urged top AI-native engineers to leave their wizard towers and share practical techniques with the broader organization so average productivity rises too. Extending that same accessibility thesis, Atlassian's newly acquired Browser Company is building Dia as a browser-native code-writing environment running a full Linux VM for knowledge workers without Git or terminals, recently launched on Windows with major releases slated before year-end."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
