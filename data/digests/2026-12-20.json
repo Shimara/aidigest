@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T09:05:00+01:00",
+  "headlineCs": "OpenAI vydává Skydive pro Windows, stavitelé kritizují neveřejné držení špičkové AI a Neil Movva rozebírá ekonomiku čipů",
+  "headlineEn": "OpenAI ships Skydive for Windows, builders push back on gatekept frontier AI, and Neil Movva breaks down compute economics",
+  "highlights": [
+    {
+      "cs": "Sam Altman oznámil vydání Skydive pro Windows spolu se svátečním přístupem pro uživatele ChatGPT Plus, zatímco Thariq představil živý streamer mode a Ryo Lu ukázal multiplayerovou hru v prohlížeči postavenou pomocí GPT-6.3 Astra.",
+      "en": "Sam Altman announced Skydive for Windows with holiday access for Plus users, Thariq shipped streamer mode, and Ryo Lu built a browser-based multiplayer open-world game with GPT-6.3 Astra."
+    },
+    {
+      "cs": "Dan Shipper, Garry Tan a Amjad Masad se ostře vymezili proti tomu, aby si laboratoře nechávaly průlomové schopnosti a levnější pretraining jen pro sebe.",
+      "en": "Dan Shipper, Garry Tan, and Amjad Masad pushed back against frontier labs keeping breakthroughs and cheaper pretraining gatekept behind closed doors."
+    },
+    {
+      "cs": "Aaron Levie upozornil na nárůst rozdílu produktivity mezi AI-native startupy a korporacemi na 10 až 20x a Guillermo Rauch oznámil záplatu všech Node.js 26.x Functions na Vercelu napříč 19 regiony bez nutnosti redeploye.",
+      "en": "Aaron Levie argued the productivity gap between AI-native startups and legacy enterprises has widened to 10-20x, while Guillermo Rauch patched all Node.js 26.x Functions across 19 Vercel regions with zero redeploys."
+    },
+    {
+      "cs": "Šéf Sail Neil Movva v podcastu Unsupervised Learning popsal divoký trh s GPU, proč NVIDIA v trénování udrží dominanci, ale většinu inference v roce 2028 převezmou jiné čipy.",
+      "en": "On Unsupervised Learning, Sail CEO Neil Movva detailed the wild-west GPU market and predicted NVIDIA will keep its training moat while non-NVIDIA chips win most inference by 2028."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-sama-2026-12-20",
+      "type": "x",
+      "author": "Sam Altman",
+      "role": "OpenAI",
+      "handle": "sama",
+      "timestamp": "2026-12-19T21:45:50.000Z",
+      "cs": "OpenAI vydalo Skydive pro operační systém Windows. Zároveň uvolňuje částečný přístup k této novince i pro předplatitele tarifu Plus během vánočních svátků.",
+      "en": "Announced the release of Skydive for Windows. OpenAI is also opening up some access for Plus users over the holidays.",
+      "links": [
+        { "label": "Skydive pro Windows a přístup pro Plus", "url": "https://x.com/sama/status/2134404866571399541" }
+      ]
+    },
+    {
+      "id": "x-trq212-2026-12-20",
+      "type": "x",
+      "author": "Thariq",
+      "role": "OpenAI, formerly Claude Code at Anthropic",
+      "handle": "trq212",
+      "timestamp": "2026-12-19T20:20:06.000Z",
+      "cs": "Oznámil spuštění funkce streamer mode, i když v praxi se ukázalo, že přimět model k vypsání citlivých údajů je poměrně složité, takže změna nemusí být na první pohled výrazná. Pro ochranu soukromí v postranním panelu navíc tým zvažuje skrývání připnutých chatů a vlastních sekcí, případně zkrácení názvů konverzací na první písmeno po vzoru Discordu.",
+      "en": "Shared that streamer mode is now live, noting that getting the model to output sensitive information is already rare enough that the effect may be subtle. To better protect sidebar privacy, the team is considering hiding pinned chats and custom sections or truncating chat titles to their first letter like Discord does.",
+      "links": [
+        { "label": "Spuštění streamer mode", "url": "https://x.com/trq212/status/2134383291226787907" },
+        { "label": "Návrh na skrytí postranního panelu", "url": "https://x.com/trq212/status/2134383293135200449" }
+      ]
+    },
+    {
+      "id": "x-ryolu-2026-12-20",
+      "type": "x",
+      "author": "Ryo Lu",
+      "role": "Designed Cursor, previously Notion and Stripe",
+      "handle": "ryolu_",
+      "timestamp": "2026-12-20T04:02:43.000Z",
+      "cs": "Ukázal interaktivní open-world multiplayer hru zasazenou k jezeru Sun Moon Lake (日月潭), která běží celá přímo v prohlížeči a vznikla pomocí modelu GPT-6.3 Astra. Hráči se mohou projet auty i loděmi, vyzkoušet dynamické počasí, dabing, vedlejší úkoly, rádio nebo herní telefon s devíti aplikacemi.",
+      "en": "Showcased a browser-based open-world multiplayer game set around Sun Moon Lake (日月潭) built with GPT-6.3 Astra. Players can explore solo or with friends using cars, boats, live weather, voice acting, side quests, a radio station, and an in-game phone featuring nine apps.",
+      "links": [
+        { "label": "Multiplayerová hra vytvořená v GPT-6.3 Astra", "url": "https://x.com/ryolu_/status/2134499713105920390" }
+      ]
+    },
+    {
+      "id": "x-danshipper-2026-12-20",
+      "type": "x",
+      "author": "Dan Shipper",
+      "role": "CEO at Every",
+      "handle": "danshipper",
+      "timestamp": "2026-12-19T16:29:00.000Z",
+      "cs": "Ostře zkritizoval postoj laboratoří, které tvrdí, že vytvořily technologii tak mocnou, že jí nelze svěřit nikomu jinému než jim samotným, což jim zároveň upevňuje komerční pozici. Podle něj je jediným morálně konzistentním řešením podrobit vlastní týmy stejným kontrolám jako veřejnost, nebo zpřístupnit technologii alespoň ověřeným vývojářům, protože nelze natrénovat systém na souhrnu lidského vědění a pak si ho nechat jen pro sebe.",
+      "en": "Criticized labs for claiming they built something so powerful only they can be trusted to use it while simultaneously cementing their commercial moat. He argued the only consistent moral stance is applying the same controls to themselves or granting verified developers equal access, rather than training on the sum total of human knowledge and keeping the output exclusively for themselves.",
+      "links": [
+        { "label": "Kritika uzavřeného držení špičkové AI", "url": "https://x.com/danshipper/status/2134325134206833023" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-20",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-20T04:31:47.000Z",
+      "cs": "Varoval, že pokud k singularitě dojde za zavřenými dveřmi soukromých firem, bude to pro společnost velmi špatné. Zároveň připomněl, jak obrovský pokrok by mohl svět zažít, kdyby zakladatelé startupů a vědci dostali přímý přístup ke špičkovému modelu typu Model 7.",
+      "en": "Warned that the singularity unfolding in private is a very bad outcome. He urged the industry to imagine how much founders and scientists could achieve if they had access to frontier capabilities like Model 7.",
+      "links": [
+        { "label": "Proti soukromé singularitě", "url": "https://x.com/garrytan/status/2134507027468845080" },
+        { "label": "Model 7 pro vědce a zakladatele", "url": "https://x.com/garrytan/status/2134474546413744295" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-20",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-19T06:28:24.000Z",
+      "cs": "Ze zpráv mezi řádky vyčetl, že samotná AI brzy výrazně zefektivní a zlevní fázi pretrainingu nových modelů. Tím klesnou vstupní bariéry pro další hráče, což považuje za velmi povzbudivé, i když tato technologie zatím zůstává za zavřenými dveřmi.",
+      "en": "Noted that reading between the lines, AI is about to make pretraining substantially more efficient and cheaper while lowering barriers to entry. He called the trajectory exciting even though those advances remain gatekept for now.",
+      "links": [
+        { "label": "Zlevňování pretrainingu pomocí AI", "url": "https://x.com/amasad/status/2134173987920113918" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-20",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-20T03:32:56.000Z",
+      "cs": "Popsal, jak se rozdíl v produktivitě mezi týmy navrhujícími agentní workflow od nuly a velkými firmami naroubovávajícími agenty na stávající procesy zvětšil z 10 až 20 % na 10 až 20x. Pouhé zrychlování dílčích kroků napříč odděleními přinese nanejvýš dvojnásobek výkonu a neskládá úroky s růstem schopností modelů. Trh proto podle něj masivně podceňuje poptávku po technických specialistech typu Forward Deployed Engineer, kteří dokážou enterprise procesy přestavět včetně evals, bezpečnosti a post-trainingu.",
+      "en": "Highlighted how the productivity gap between AI-native teams designing agentic workflows from scratch and enterprises grafting agents onto multi-department processes has widened from 10-20% to 10-20x. Retrofitting legacy flows caps gains around 2x and fails to compound as models improve. He added that the market underestimates how many deeply technical change agents and Forward Deployed Engineers enterprises will need to reengineer workflows, build evals, and deploy agent swarms.",
+      "links": [
+        { "label": "Rozdíl 10-20x u AI-native workflow", "url": "https://x.com/levie/status/2134492217263935788" },
+        { "label": "Poptávka po talentu a éra FDE v podnicích", "url": "https://x.com/levie/status/2134193749857042681" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-20",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-20T03:45:06.000Z",
+      "cs": "Oznámil, že bezpečnostní týmy Vercelu nasadily záplatu na všechny Node.js 26.x Functions napříč 19 regiony bez nutnosti jakéhokoli redeploye ze strany uživatelů. Zároveň zveřejnil detaily zmírnění dopadů pro Sandbox, Builds a kontejnery definované přes Dockerfile.",
+      "en": "Reported that Vercel patched all Node.js 26.x Functions across 19 regions with no customer redeploy required. He also pointed developers to mitigation details covering Vercel Sandbox, Builds, and Dockerfile-based Containers.",
+      "links": [
+        { "label": "Záplata Node.js 26.x na Vercelu", "url": "https://x.com/rauchg/status/2134495279487549595" }
+      ]
+    },
+    {
+      "id": "x-nikunj-2026-12-20",
+      "type": "x",
+      "author": "Nikunj Kothari",
+      "role": "Partner at FPV Ventures",
+      "handle": "nikunj",
+      "timestamp": "2026-12-19T14:04:02.000Z",
+      "cs": "Shrnul dvě hlavní témata z nečekaného vystoupení na pódiu v Indii: strach lidí z AI a výchovu dětí. Místo opatrného používání chatbota jako pasivního kopilota radí odhodit ego, tlačit na ChatGPT či Claude jako nadřízený a ptát se samotné AI, jak úkoly zautomatizovat a zlepšit výstupy. Rodičům pak doporučuje rozvíjet u dětí zvídavost a společné učení, třeba formou rodinného rituálu u večeře, kde každý sdílí otázky položené AI během dne.",
+      "en": "Recapped two key themes from an impromptu stage Q&A in India: overcoming fear of AI and raising kids for an AI world. Instead of cautiously treating ChatGPT or Claude as a passive copilot, he urged people to drop their ego, push AI like a supervisor, and ask the models themselves how to automate workflows. For parents, he emphasized cultivating curiosity and ambition, citing a family dinner ritual of sharing what each person asked ChatGPT that day.",
+      "links": [
+        { "label": "Překonání strachu z AI a výchova dětí", "url": "https://x.com/nikunj/status/2134288652058382737" }
+      ]
+    },
+    {
+      "id": "podcast-unsupervised-2026-12-20",
+      "type": "podcast",
+      "author": "Unsupervised Learning",
+      "role": "Host: Jacob Efron · Guest: Neil Movva (CEO, Sail)",
+      "title": "Ep 100: The State of Compute With Sail CEO Neil Movva",
+      "timestamp": "2026-12-17T13:55:47.000Z",
+      "takeawayCs": "Zatímco NVIDIA si díky kulturní setrvačnosti a binárnímu riziku selhání velkých běhů udrží dominantní pozici v trénování, ekonomika a distribuovaná energie do roku 2028 přesunou většinu inference na alternativní čipy a heterogenní clustery.",
+      "takeawayEn": "NVIDIA will retain its training moat through cultural momentum and binary run risk, but economics and distributed power constraints will shift the majority of inference workloads to non-NVIDIA chips by 2028.",
+      "quoteCs": "Myslím, že NVIDIA nebude mít v trénování jen technologickou výhodu, ale i kulturní setrvačnost.",
+      "quoteEn": "I think NVIDIA will not only have an advantage in training, they will have a cultural momentum in training.",
+      "cs": [
+        "Trh s výpočetním výkonem připomíná Divoký západ, kde se clustery dojednávají pozdě v noci přes WhatsApp a až přes pět vrstev zprostředkovatelů s pětiprocentní marží, přičemž úspěšnost dotažení nabídky bývá pod 20 % a dodávky mívají běžně dvou až tříměsíční zpoždění. Kvůli odporu veřejnosti proti obřím datovým centrům v obydlených oblastech se průmysl přesouvá k modulárním datovým centrům na okraji sítě, například k rozptýleným 1MW lokalitám napříč americkým Středozápadem místo jednoho gigawattového areálu. Přestože náhlý výpadek zhruba 20 % poptávky kvůli exportním omezením vyvolal šuškandu o nevyužitých 10 000 čipech GB300 v Malajsii a záchranné kapacity od SpaceX stojí dvoj až trojnásobek běžné ceny za GPU hodinu, tříleté kontrakty zatím nezlevňují. NVIDIA navíc vědomě alokuje zhruba polovinu dodávek menším neocloudům s tisíci čipy (investice kolem 75 až 100 milionů dolarů s cíleným IRR okolo 25 %), aby zabránila monopolu hyperscalerů, přestože menší hráči čelí rostoucím nákladům na kapitál a riziku platební neschopnosti slabších zákazníků.",
+        "Na úrovni křemíku odmítá Neil Movva tezi, že AI modely samy vygenerují převratný čip a srazí NVIDII na nulu, protože úzkým hrdlem není návrh Verilogu, ale jediný roční tape-out za stovky milionů dolarů, fyzické ladění signálu a chlazení v laboratoři i omezená kapacita TSMC a HBM pamětí. I rychlý vznik čipu Jalapeno od OpenAI stál podle něj hlavně na dvacetiletých zkušenostech týmu Broadcomu a špičkovém síťování na úrovni racku, nikoli na tom, že by jej samostatně navrhl jazykový model. Zatímco wafer-scale čipy Cerebras narážejí na pouhých 50 GB SRAM na wafer, nízkou propustnost mezi čipy přes pipeline paralelizaci a náročné chlazení vodou o 20 °C oproti 45 °C u NVIDIE a 800V rackům, čistá SRAM navíc přestává škálovat s novými výrobními uzly pod 3 nm. Budoucnost rychlé inference proto vidí ve vrstvené DRAM (která škáluje s plochou čipu místo jeho obvodu) a v disaggregované, heterogenní architektuře, kde do roku 2028 většinu inference obslouží levnější a specializované čipy jako AMD, Intel, Trainium, Google TPU, Etched či hybridní párování Groq s NVLinkem, zatímco čínské laboratoře už trénují modely jako GLM 5.4 a DeepSeek na čipech Huawei i za cenu pětinásobné spotřeby energie (5 MW oproti 1 MW na pod).",
+        "Zásadní ekonomický rozkol ukazují data ze zprávy OpenRouter State of AI se 3 kvadriliony tokenů za rok: open-source modely tvoří 70 % objemu tokenů, ale jen 30 % tržeb, zatímco frontier laboratoře berou 70 % tržeb při pouhých 30 % provozu. Protože Anthropic dokáže na megawattu vydělat zhruba 100 milionů dolarů oproti 30 milionům u poskytovatelů open-source inference, Sail se záměrně vyhýbá přetahované o drahé datacentrové megawatty, sází na distribuovanou energii, jiné čipy než B300 a motivuje zákazníky k přesunu zpoždění-necitlivých úloh do asynchronního režimu. Zároveň prudký skok hustoty výkonu z 20 kW na rack v roce 2020 na 200 kW u systémů Rubin způsobuje mnohem vyšší poruchovost GPU oproti CPU, což ze spolehlivých distribuovaných systémů a formální verifikace dělá poslední baštu seniorského softwarového inženýrství. Naopak nabídky post-trainingu jako služby jsou podle Movvy ošidné, protože životnost modelu je jen dva až tři měsíce, a současné modely jsou navíc podle něj až příliš důvěřivé, podobně jako mimozemšťané v trilogii Problém tří těles, kteří neznají koncept lži."
+      ],
+      "en": [
+        "The AI compute market operates like the Wild West, with clusters negotiated over late-night WhatsApp threads through up to five layers of brokers taking 5% spreads, sub-20% deal hit rates, and routine two- to three-month delivery delays. Because local opposition makes massive data centers near population hubs nearly impossible to permit, operators are shifting toward modular facilities on grid fringes, trading single gigawatt campuses for scattered one-megawatt sites across the Midwest. Even after export controls wiped out roughly 20% of demand overnight and sparked rumors of 10,000 stranded GB300s in Malaysia, three-year contracted rates are still climbing and emergency compute from SpaceX commands a 2x to 3x premium per GPU hour. Meanwhile, NVIDIA deliberately allocates roughly half its supply to long-tail neoclouds deploying 1,000-GPU clusters ($75M-$100M tickets targeting ~25% IRR) to avoid hyperscaler monopsony, though smaller operators now face rising capital costs and counterparty risk.",
+        "On silicon, Neil Movva pushed back against claims that AI chip-design models will zero out NVIDIA, noting that the real bottleneck is one tape-out per year costing hundreds of millions, physical bench debugging, and tight TSMC wafer and HBM memory supply rather than writing Verilog. He credited OpenAI's Jalapeno chip largely to Broadcom's 20-year custom silicon team and rack-scale all-to-all networking. Movva is bearish on pure SRAM because density stops scaling below 3nm and Cerebras faces 50 GB per-wafer memory limits, perimeter off-chip bandwidth bottlenecks under pipeline parallelism, and 20°C chilled-water cooling versus NVIDIA's 45°C hot-water 800V racks. Instead, he favors stacked DRAM that scales with chip surface area and disaggregated heterogeneous inference where AMD, Intel, Trainium, Google TPUs, Etched, and NVLink-paired Groq handle the majority of inference by 2028, while Chinese labs already train models like GLM 5.4 and DeepSeek on Huawei chips despite a 5x power penalty (5 MW vs. 1 MW per pod).",
+        "Economics explain the split: OpenRouter's 3-quadrillion-token report shows open-source models drive 70% of token volume but only 30% of revenue, while frontier labs capture 70% of revenue on 30% of volume, earning ~$100M per megawatt compared to ~$30M for open-source inference hosts. Rather than outbidding labs for prime power, Sail targets distributed energy, non-B300 chips, and async workloads, while acting as a liquid clearing buyer for stranded compute. As rack power jumps 10x in five years from 20 kW to 200 kW on Rubin systems and GPU failures surge, reliable distributed systems backed by formal verification and battle-scarred senior engineers become harder to automate. Finally, Movva cautioned that post-training as a service is a tough business with two- to three-month model lifetimes, and remarked that today's overly credulous models resemble the aliens in The Three-Body Problem who cannot fathom deception."
+      ],
+      "links": [
+        { "label": "YouTube · Unsupervised Learning", "url": "https://www.youtube.com/@RedpointAI" }
+      ]
+    }
+  ]
+}
