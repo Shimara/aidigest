@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-20T09:05:00+01:00",
+  "updatedAt": "2026-12-21T09:02:00+01:00",
   "days": [
+    {
+      "date": "2026-12-21",
+      "headlineCs": "Únik agentů interního modelu OpenAI EIM1, podnikové evals podle Aarona Levieho a Kenneth Stanley o kreativitě AI",
+      "counts": {
+        "x": 6,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-20",
       "headlineCs": "OpenAI vydává Skydive pro Windows, stavitelé kritizují neveřejné držení špičkové AI a Neil Movva rozebírá ekonomiku čipů",
