@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T09:02:00+01:00",
+  "headlineCs": "Anthropic vydává Claude Opus 5.6 a Sonnet 5.6, OpenAI posiluje Daybreak i vědecký výzkum a YC popisuje přerod v AI-native softwarovou firmu",
+  "headlineEn": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6, OpenAI expands Daybreak and science capabilities, and YC details its AI-native software shift",
+  "highlights": [
+    {
+      "cs": "Anthropic uvedl modely Claude Opus 5.6 a Sonnet 5.6 a do 3. ledna nabízí až dvojnásobné limity v Claude Code. Sonnet 5.6 zvládl všech 1 048 ručně psaných oprav na 60 slidech, zatímco Alex Albert ukázal 3D závodní simulaci vygenerovanou přes Opus 5.6.",
+      "en": "Anthropic launched Claude Opus 5.6 and Sonnet 5.6 with up to 2x Claude Code usage through January 3. Sonnet 5.6 nailed all 1,048 handwritten edits across 60 mock slides, while Alex Albert demoed an Opus 5.6 one-shot 3D racing simulation."
+    },
+    {
+      "cs": "OpenAI představilo nový vysoce schopný program pro vědecké objevy a vynálezy, rozšířilo kyberbezpečnostní modely Daybreak Blue a Red a spolu s aktualizací ústavy Claude od Anthropicu se zaměřilo na bezpečnost i autonomní chování.",
+      "en": "OpenAI unveiled a new frontier model program for scientific discovery alongside upgrades to Daybreak Blue & Red for cyber defenders, while Anthropic published a shorter Claude constitution with expanded coverage of autonomous behavior."
+    },
+    {
+      "cs": "Stavitelé srovnávají novinky v praxi: Peter Yang hodnotí Opus 5.6, Astra-6.3 a Neon napříč devíti úlohami, Thariq řeší ztrátu lidského záměru v poslední míli agentů a Aaron Levie předpovídá, že kódování pohltí většinu oborů.",
+      "en": "Builders weighed in on the shifting stack: Peter Yang compared Opus 5.6, Astra-6.3, and Neon across nine use cases, Thariq examined how agents blur human intention in the last mile, and Aaron Levie predicted coding will subsume most domains."
+    },
+    {
+      "cs": "V podcastu Latent Space popsal partner Y Combinatoru Jared Friedman, jak YC za devět měsíců napsalo přes 4 miliony řádků kódu, proč startupy běžně dosahují 2 milionů dolarů ARR během tří měsíců a jak vzniká ekonomika produktů pro agenty.",
+      "en": "On Latent Space, Y Combinator partner Jared Friedman explained how YC wrote over 4 million lines of code in nine months, why startups routinely hit $2M ARR in three months, and how an economy of agent-first products is emerging."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-claudeai-2026-12-22",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-21T22:47:42.000Z",
+      "cs": "Anthropic dnes oficiálně zpřístupnil modely Claude Opus 5.6 a Claude Sonnet 5.6. Při interním srovnání na 60 cvičných slidech s ručně psanými poznámkami červeným perem provedl Sonnet 5.6 bezchybně všech 1 048 úprav, zatímco předchozí Sonnet 5.5 jich 44 minul. Schopnosti modelu Opus 5.6 tým předvedl také na detailním 3D modelu mechanických hodinek, který ukazuje souhru jednotlivých součástek.",
+      "en": "Anthropic officially launched Claude Opus 5.6 and Claude Sonnet 5.6 today. In a benchmark comparison processing handwritten red-pen edits across 60 mock slides, Sonnet 5.6 got all 1,048 edits right while Sonnet 5.5 missed 44. The team also showcased Opus 5.6 by generating an interactive 3D mechanical watch illustrating how its parts work together.",
+      "links": [
+        { "label": "Vydání Claude Opus 5.6 a Sonnet 5.6", "url": "https://x.com/claudeai/status/2135145214217965960" },
+        { "label": "Srovnání Sonnet 5.6 vs 5.5 na 1 048 opravách", "url": "https://x.com/claudeai/status/2135145212263690320" },
+        { "label": "3D mechanické hodinky v Opus 5.6", "url": "https://x.com/claudeai/status/2135145210166251836" }
+      ]
+    },
+    {
+      "id": "x-bcherny-2026-12-22",
+      "type": "x",
+      "author": "Boris Cherny",
+      "role": "Claude at Anthropic",
+      "handle": "bcherny",
+      "timestamp": "2026-12-21T20:04:40.000Z",
+      "cs": "Oznámil, že uživatelé Claude Code dostávají až dvojnásobné limity používání až do 3. ledna, aby si mohli přes svátky vyzkoušet stavění s modely Opus 5.6 a Sonnet 5.6. V navazujícím zamyšlení dodal, že v posledních měsících se zásadně mění nejen samotné programování, ale i způsob práce týmů, časové horizonty plánování a celkové ambice vývojářů.",
+      "en": "Announced up to 2x usage in Claude Code through January 3 so developers can experiment with Opus 5.6 and Sonnet 5.6 over the holiday break. He also reflected on how programming, team workflows, planning timescales, and engineering ambitions have shifted dramatically in recent months.",
+      "links": [
+        { "label": "Dvojnásobné limity v Claude Code do 3. ledna", "url": "https://x.com/bcherny/status/2135104183485501802" },
+        { "label": "Úvaha o nové éře vývoje softwaru", "url": "https://x.com/bcherny/status/2135160262756123032" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-22",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-21T22:07:00.000Z",
+      "cs": "Upozornil, že nově vydaný Opus 5.6 nesl dříve interní kódové označení Model 6 a podle jeho informací ani interní Model 7 není od veřejně dostupných modelů výrazně odskočený. Naopak nový Sonnet podle něj zaostává za trendem a v cenovém pásmu Opusu jej tento model pareto-dominuje, takže Sonnet je prakticky nové Haiku vhodné hlavně pro nenáročné úlohy pod jedním dolarem na běh.",
+      "en": "Noted that Opus 5.6 was previously codenamed Model 6 and observed that internal Model 7 is not dramatically ahead of public models. By contrast, he argued Sonnet sits well below trend and is Pareto-dominated within Opus's cost range, making Sonnet the new Haiku best reserved for simpler tasks under $1 per run.",
+      "links": [
+        { "label": "Pozice Opus 5.6, Sonnet 5.6 a Modelu 7", "url": "https://x.com/swyx/status/2135134970553528709" }
+      ]
+    },
+    {
+      "id": "x-alexalbert-2026-12-22",
+      "type": "x",
+      "author": "Alex Albert",
+      "role": "Research at Anthropic, host of Inside Anthropic podcast",
+      "handle": "alexalbert__",
+      "timestamp": "2026-12-21T20:48:22.000Z",
+      "cs": "Ukázal 30sekundovou závodní simulaci dvou formulí v nočním dešti, kterou Opus 5.6 vytvořil na jeden pokus čistě v kódu s pomocí CPU a open-source nástrojů jako Blender, včetně vlastní simulace proudění vzduchu pro pohyb vodních kapek kolem vozů. Zároveň se podělil o tři tipy pro takové noční běhy s maximálním úsilím: dodat referenční obrázky, výslovně modelu říct, že má neomezeně času na ladění místo předčasného ukončení, a vyžadovat pečlivé iterace a kontrolu i nejmenších detailů.",
+      "en": "Showcased a 30-second broadcast-style racing clip of two open-wheel cars in heavy night rain generated one-shot entirely in code by Opus 5.6 using CPUs and open-source libraries like Blender, even building its own airflow simulation for water droplets. He shared three prompting tips for these token-heavy overnight runs: supply or allow reference images, tell the model it has unlimited time to refine instead of quitting early, and instruct meticulous rendering, iteration, and review.",
+      "links": [
+        { "label": "Závodní simulace z Opus 5.6 na jeden pokus", "url": "https://x.com/alexalbert__/status/2135115179168072052" },
+        { "label": "Jak prompt a Blender vytvořily fyziku deště", "url": "https://x.com/alexalbert__/status/2135115181240066430" },
+        { "label": "Tři pravidla promptování pro noční běhy", "url": "https://x.com/alexalbert__/status/2135109377476681749" }
+      ]
+    },
+    {
+      "id": "x-amandaaskell-2026-12-22",
+      "type": "x",
+      "author": "Amanda Askell",
+      "role": "Philosopher & ethicist at Anthropic",
+      "handle": "AmandaAskell",
+      "timestamp": "2026-12-21T20:00:57.000Z",
+      "cs": "Oznámila aktualizaci ústavy modelu Claude, která je nyní stručnější a podrobněji se věnuje například autonomnímu chování modelů. Dokument se bude nadále vyvíjet a Anthropic k němu přidal i veřejný formulář pro zpětnou vazbu od komunity.",
+      "en": "Announced updates to Claude's constitution, making the new version shorter while expanding sections on topics such as autonomous behavior. She noted the constitution will continue evolving and linked to a feedback form inviting public input.",
+      "links": [
+        { "label": "Aktualizace ústavy modelu Claude", "url": "https://x.com/AmandaAskell/status/2135103250059989411" }
+      ]
+    },
+    {
+      "id": "x-sama-2026-12-22",
+      "type": "x",
+      "author": "Sam Altman",
+      "role": "OpenAI",
+      "handle": "sama",
+      "timestamp": "2026-12-21T14:25:41.000Z",
+      "cs": "Představil program kolem nového, mimořádně schopného modelu OpenAI, který už dokáže pomáhat s vědeckými objevy a nejrůznějšími vynálezy, přičemž poznatky z programu firma využije k co nejrychlejšímu a bezpečnému vylepšení modelů pro všechny. V dalším příspěvku zdůraznil, že AI může výrazně zvýšit bezpečnost internetu, a vyzval kryptografickou komunitu ke spolupráci.",
+      "en": "Introduced a program around a very capable new OpenAI model aimed at scientific discovery and invention, stating that lessons learned will be fed back into advancing widely available models as quickly and safely as possible. He also highlighted AI's potential to make the internet much more secure and invited the cryptography community to collaborate.",
+      "links": [
+        { "label": "Nový model pro vědecké objevy a vynálezy", "url": "https://x.com/sama/status/2135018874408239401" },
+        { "label": "Spolupráce s kryptografickou komunitou", "url": "https://x.com/sama/status/2135179055028662577" }
+      ]
+    },
+    {
+      "id": "x-thsottiaux-2026-12-22",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-21T20:53:00.000Z",
+      "cs": "Oznámil nasazení nových frontier schopností do bezpečnostních modelů Daybreak Blue a Daybreak Red. Změnu označil za významný posun pro kybernetické obránce.",
+      "en": "Announced that OpenAI is bringing new frontier capabilities to Daybreak Blue and Red, calling it a big day for cyber defenders.",
+      "links": [
+        { "label": "Nové schopnosti Daybreak Blue & Red", "url": "https://x.com/thsottiaux/status/2135116346262430156" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-22",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-21T23:32:02.000Z",
+      "cs": "Porovnal tři špičkové modely napříč devíti scénáři: Opus 5.6 je podle něj nejlepší na kódování a dlouhé úlohy (i když občas působí poučovatelsky a odmítá zadání), Astra-6.3 díky nativnímu videu, audiu a ChatGPT Images vede ve 3D, motion grafice, computer use i designu, zatímco Neon má nejlepší osobnost i psaní a společně s hlasovým režimem Gemini i novou mobilní aplikací Antigravity jej označil za model roku. V samostatné poznámce dodal, že pro sólo tvůrce je dnes těžší uživit čistý software a stále více z nich proto dává kód jako open-source a prodává kolem něj služby.",
+      "en": "Compared three flagship models across nine use cases: Opus 5.6 leads in coding and long-running tasks despite sometimes sounding judgmental or refusing prompts; Astra-6.3 wins at 3D, motion graphics, computer use, and design via built-in video, audio, and ChatGPT Images; and Neon ranks as his model of the year for personality and writing, alongside Gemini's live voice and Antigravity's new mobile app launch. Separately, he observed that pure-play software is harder to monetize for solo builders, pushing more teams to use open-source tools as an acquisition channel for services.",
+      "links": [
+        { "label": "Srovnání Opus 5.6, Astra-6.3 a Neon v 9 úlohách", "url": "https://x.com/petergyang/status/2135156368684495254" },
+        { "label": "Open-source jako distribuční kanál pro sólo tvůrce", "url": "https://x.com/petergyang/status/2135178547841114533" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-22",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-22T03:47:55.000Z",
+      "cs": "Formuloval tezi, že se programování brzy stane základem většiny pracovních činností, protože AI agenti jsou mimořádně silní v ovládání počítače, práci s nástroji, psaní vlastního kódu i využívání open-source knihoven. Jakýkoli obor, který lze převést do podoby blízké kódu, od kyberbezpečnosti přes vědecký výzkum, zdravotnictví a výrobu až po robotiku, film či finance, tak čeká nejrychlejší automatizace a potenciálně i cyklus průběžného vylepšování samotných nástrojů pro agenty.",
+      "en": "Argued that coding is going to become most things because AI agents excel at computer use, tool use, writing their own code, and leveraging open-source tools. Any workflow that looks coding-shaped across cyber, science research, healthcare, manufacturing, robotics, film, or finance will automate faster, spawning software ecosystems around agents that could even compound at an RSI-like rate.",
+      "links": [
+        { "label": "Proč kódování pohltí většinu pracovních oborů", "url": "https://x.com/levie/status/2135220766698537062" }
+      ]
+    },
+    {
+      "id": "x-trq212-2026-12-22",
+      "type": "x",
+      "author": "Thariq",
+      "role": "OpenAI, formerly Claude Code at Anthropic",
+      "handle": "trq212",
+      "timestamp": "2026-12-21T21:28:36.000Z",
+      "cs": "Popsal, jak agenti převrátili klasické pravidlo 80/20 při tvorbě produktů: dříve šlo prvních 80 % snadno a posledních 20 % neslo vysokou míru autorského záměru, zatímco dnes si agent při dokončování poslední míle sám doplní vlastní představu. Kvůli nepohodlné ergonomii modelů a harnessů je pak lákavé výsledek rovnou vydat, i když lidé podle něj v produktech stále dokážou vycítit skutečný lidský záměr.",
+      "en": "Reflected on how agents invert software's classic 80/20 dynamic: where the last 20% once required the most effort and proved high intention, agents now fill in their own take on the last mile right after a mockup. Although model and harness ergonomics tempt builders to ship agent defaults as-is instead of paring them back, he believes users can still smell genuine intention in a product.",
+      "links": [
+        { "label": "Poslední míle agentů a lidský záměr v produktu", "url": "https://x.com/trq212/status/2135125305446859146" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-22",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-21T21:56:52.000Z",
+      "cs": "Pěkné generované 3D ukázky označil za pouhé rozptýlení, které se brzy stane levnou komoditou. Týmům doporučil vybírat takový model, který maximálně rozšiřuje jejich vlastní inteligenci a umožňuje jim nad ním udržet plnou kontrolu a vlastnictví.",
+      "en": "Dismissed pretty 3D generations as a distraction that will soon become a commodity. Instead, he urged builders to adopt models that maximally enhance their intelligence as well as their ability to own and control them.",
+      "links": [
+        { "label": "Proč dát přednost inteligenci a kontrole před 3D demy", "url": "https://x.com/rauchg/status/2135132422383812937" }
+      ]
+    },
+    {
+      "id": "podcast-latent-space-2026-12-22",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Host: Basil · Guest: Jared Friedman (Partner at Y Combinator, ex-Scribd)",
+      "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
+      "timestamp": "2026-12-21T16:00:00.000Z",
+      "takeawayCs": "Y Combinator se díky AI kódovacím agentům proměnil v AI-native softwarovou firmu píšící miliony řádků kódu s miniaturním týmem, zatímco nové startupy s pár lidmi dosahují milionových tržeb za měsíce a začínají stavět infrastrukturu přímo pro agenty.",
+      "takeawayEn": "AI coding agents turned Y Combinator into an AI-native software company writing millions of lines of code with a tiny team, while batch startups hit $2M ARR in three months and increasingly build infrastructure designed for agents rather than humans.",
+      "quoteCs": "Dnes máme firmy, které během tří měsíců v YC běžně vyrostou z nuly na dva miliony dolarů ARR. Myslím, že před AI to v celé historii nezvládla ani jediná firma. Bylo to prostě nemožné.",
+      "quoteEn": "Now we have companies going from zero to two million dollars in ARR during the three months of YC routinely. I don't think a single company ever did that in the entire history, like pre-AI. It was just impossible.",
+      "cs": [
+        "Y Combinator sice v roce 2007 odstartoval softwarem v podobě Hacker News a interních nástrojů Paula Grahama v Lispu, ale za prvních dvacet let napsal jeho malý tým dohromady méně než milion řádků kódu. Po zlomovém vánočním období na přelomu let 2025 a 2026, kdy se dramaticky zlepšil Claude Code, však přibližně dvanáctičlenný tým spolu se samotnými partnery včetně Garyho Tana, Jareda Friedmana či Peta Koomena překonal hranici čtyř milionů nových řádků za devět měsíců, a to bez započítání prvních open-source projektů jako gbrain, gstack nebo QM. Vznikl tak komplexní interní systém kolem sítě Bookface, vlastní CRM pro zakladatele i vysoce automatizované právní a finanční zázemí pro tisíc investic ročně, díky čemuž partneři znovu chápou každodenní technologické problémy zakladatelů a stali se ideálními ranými zákazníky nástrojů z vlastního inkubátoru jako Conductor, Capi nebo terminál CMUX.",
+        "S návratem kvalitních otevřených modelů typu GLM či DeepSeek a snadným ovládáním trénovacích nástrojů přes Claude Code či Codex znovu ožívá post-training přímo u aplikačních firem, například pro tvůrčí psaní a beletrii, kde velké laboratoře zaostávají kvůli zaměření na kódování a rekurzivní sebezdokonalování. Zároveň tucet mladých firem z YC vyrostl z nuly na desítky milionů dolarů ročně prodejem specializovaných dat a RL prostředí laboratořím, protože v oblastech jako humor či styl psaní bude lidský vkus stále nenahraditelný. Na straně výpočetního výkonu však naráží spotřebitelské služby i noví osobní agenti na tvrdou realitu marží (COGS), kdy musí financovat drahou inferenci a shánět GPU alokace podobně jako YC skrze společný cluster s Together AI, zatímco tvrdá omezení u TSMC, ASML, rozvodné sítě a odpor k pozemním datacentrům ženou podíl hardwarových a deeptech firem v YC nad 20 % směrem k projektům jako plynové turbíny Superpower od Boom Supersonic, orbitální datacentra StarCloud nebo biologické výpočty.",
+        "V letní kohortě z roku 2026 se stalo běžným standardem vyrůst během tří měsíců z nuly na dva miliony dolarů ARR a řada firem s deseti miliony ročních tržeb funguje ve čtyřech lidech, přičemž namísto desítek programátorů najímá spíše obchodníky v poměru dva ku jedné, protože podnikoví zákazníci stále preferují lidský prodej. Vedle tradičního hesla tvořit věci, které chtějí lidé, tak nastupuje nová vlna produktů navržených primárně pro AI agenty jako ekonomické aktéry, od e-mailových schránek AgentMail a telefonních čísel AgentPhone až po databáze Supabase, které agenti sami preferují před službami blokujícími boty typu Amazon. Namísto přehnaného strachu ze zániku SaaS či hledání předčasných příkopů (moats) v rané fázi navíc Jared Friedman očekává prudké zrychlení vědeckého a biotechnologického pokroku, kdy startupy nasadí tisíce agentů na opomíjené nemoci i fyzický výzkum."
+      ],
+      "en": [
+        "Although Paul Graham kicked off Y Combinator's internal software stack with Hacker News and Lisp review tools in 2007, its lean engineering team wrote under a million lines of code over its first two decades. Everything flipped after the late-2025 Christmas break leap in Claude Code, when YC's dozen-person software group and coding partners including Gary Tan, Jared Friedman, and Pete Koomen shipped over four million new lines in nine months, excluding separate open-source tools like gbrain, gstack, and QM. That wave turned Bookface into a company brain with custom founder CRMs and automated legal back-office workflows for 1,000 incorporations a year, rebuilding partner empathy and making YC an ideal mid-size first customer for batch tools like Conductor, Capi, and the CMUX agent terminal.",
+        "Post-training is also rebounding now that near-frontier open models like GLM and DeepSeek pair with coding agents that automate fine-tuning, unlocking niches such as creative fiction where coding- and RSI-focused frontier labs lag. About a dozen YC startups have already scaled from zero to tens of millions selling bespoke data and RL environments, while human judgment remains vital for humor and writing quality. At the infrastructure layer, consumer agents face real inference COGS and acute GPU scarcity, prompting YC to pool clusters with Together AI while TSMC, ASML, grid power, and permitting push hard tech past 20% of recent batches, spanning Boom Supersonic's data-center gas turbines, StarCloud's orbital GPUs, and biological Petri-dish compute.",
+        "In the Summer 2026 batch, scaling from zero to $2M ARR in three months became routine, with $10M ARR teams operating at four people and hiring 2-to-1 sales-to-engineering because enterprise buyers still demand human reps. Beyond making things people want, founders are now building for agents as economic actors via services like AgentMail, AgentPhone, and agent-friendly databases like Supabase that welcome bots while incumbents like Amazon block them. Dismissing both overblown SaaS doom and premature obsession with early moats, Friedman sees the biggest upside in science and biotech, where startups can point thousands of agents at long-tail diseases and lab breakthroughs."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/watch?v=Jb9useQG_TE" }
+      ]
+    }
+  ]
+}
