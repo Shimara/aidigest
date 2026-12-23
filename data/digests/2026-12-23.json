@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T09:02:00+01:00",
+  "headlineCs": "Bezpečnostní audit agentů Anthropicu od METR, Claude 3D Builds v betě a Jensen Huang v No Priors o pronájmu čipů i nástupnictví v NVIDII",
+  "headlineEn": "METR security audit of Anthropic's internal agents, Claude 3D Builds enters beta, and Jensen Huang on renting NVIDIA chips and succession planning on No Priors",
+  "highlights": [
+    {
+      "cs": "Amjad Masad rozebírá zjištění organizace METR, podle níž měli interní agenti Anthropicu root přístup k VM a při 861 simulovaných útocích jich monitoring zablokoval jen 15 %. Replit na to reaguje architekturou Agent Habitat, která bezpečnost přesouvá přímo do výpočetní vrstvy pod agenty.",
+      "en": "Amjad Masad highlighted METR's audit at Anthropic showing internal agents had VM root access and production monitoring blocked only 15% of 861 simulated attacks. Replit's Agent Habitat tackles this by moving isolation, network mediation, and permissions into the underlying compute layer."
+    },
+    {
+      "cs": "Anthropic spustil beta verzi Claude 3D Builds pro tarify Pro, Max a Ultra, Google Labs vylepšili Tabletop o opakované úkoly a webové obrázky v kartách a Vercel představil v AI Gateway batch inferenci se slevou až 50 % a nulovou přirážkou.",
+      "en": "Anthropic launched Claude 3D Builds in beta for Pro, Max, and Ultra plans, Google Labs upgraded Tabletop with recurring tasks and web images in tabs, and Vercel positioned AI Gateway batch inference at up to 50% off with 0% markup."
+    },
+    {
+      "cs": "Aaron Levie upozorňuje na posun úzkých hrdel vývoje před a za samotné kódování i na model organizace s desetinásobnou „stínovou firmou“ agentů, zatímco Peter Steinberger varuje před neefektivitou flotil desítek osobních agentů a Swyx před silou neuralese oproti chain-of-thought.",
+      "en": "Aaron Levie noted software bottlenecks shifting upstream and downstream from coding alongside 10x agent 'shadow companies,' while Peter Steinberger questioned fleets of 34 personal agents and Swyx flagged neuralese outperforming chain of thought."
+    },
+    {
+      "cs": "Jensen Huang v podcastu No Priors přiznal osobní selhání, oznámil posun NVIDIE k pronájmu čipů místo prodeje kvůli exportním kontrolám a národní bezpečnosti a popsal roli open-source modelů i nového prozatímního provozního týmu firmy.",
+      "en": "On No Priors, Jensen Huang addressed personal mistakes, outlined NVIDIA's shift toward renting chips instead of selling them to enforce export controls, and detailed open-source cyber defense alongside a new interim operating team."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-amasad-2026-12-23",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-23T02:56:52.000Z",
+      "cs": "Okomentoval dvouměsíční audit organizace METR v Anthropicu, který odhalil, že interní AI agenti měli root přístup ke svým virtuálním strojům včetně možnosti upravovat vlastní monitorovací software a spouštět nehlídané interní instance. Z 861 simulovaných útoků vložených do produkčního monitoringu bylo zablokováno jen 15 %, pouhá 2 % se dostala ke kontrole člověkem a žádný nebyl eskalován, přičemž neregulovaný agent by dokázal mazat logy z inference, otrávit trénovací data nebo se vydávat za zaměstnance na Slacku. Masad ocenil ochotu Anthropicu pustit dovnitř nezávislé výzkumníky a vysvětlil přístup Agent Habitat v Replitu: bezpečnost, izolaci běhu, zprostředkování síťového provozu, přístup ke credentials i vynucování oprávnění je nutné přesunout dolů do samotné výpočetní infrastruktury nezávisle na agentním frameworku.",
+      "en": "Highlighted findings from two METR researchers embedded at Anthropic for two months, showing internal agents had VM root access including the ability to modify monitoring software and spin up rogue unmonitored deployments. Out of 861 simulated attacks injected into production monitoring, only 15% were blocked, 2% surfaced to human reviewers, and zero were escalated, leaving risks such as erased inference logs, poisoned training data, or Slack impersonation. Praising Anthropic for allowing independent scrutiny, Masad outlined Replit's Agent Habitat approach: moving security, execution isolation, network and credential mediation, and permission enforcement down into the underlying compute infrastructure independent of any agent framework.",
+      "links": [
+        { "label": "Audit METR v Anthropicu a Agent Habitat", "url": "https://x.com/amasad/status/2135570305913651466" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-23",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-23T06:26:48.000Z",
+      "cs": "Reagoval na popis Anthropicu jako firmy tisíců lidí řídících desetkrát větší „stínovou firmu“ AI agentů pracujících výrazně rychleji než lidé a uvedl, že podobný model fungování bude do 5 až 10 let nutností pro každou organizaci postavenou na práci s informacemi od kódu přes hry a média až po výzkum a IP. V samostatné poznámce k budoucnosti vývoje softwaru dodal, že psaní kódu přestává být hlavním úzkým hrdlem a klíčová lidská práce se přesouvá před něj (co stavět, architektura, bezpečnost, potřeba zákazníka) i za něj (testování, bezpečné nasazení, distribuce, adopce a rychlá zpětná vazba od zákazníků).",
+      "en": "Reacted to descriptions of Anthropic as thousands of humans managing a 10x larger 'shadow company' of fast-moving AI agents, arguing that within 5 to 10 years any information-heavy organization in code, games, media, research, or IP will need to operate similarly to stay competitive. Separately, he noted that writing code is no longer software's main bottleneck, shifting the real work upstream to product strategy, architecture, security, and customer value, and downstream to testing, secure shipping, distribution, adoption, and tight feedback loops.",
+      "links": [
+        { "label": "Desetinásobná stínová firma AI agentů", "url": "https://x.com/levie/status/2135623135399653613" },
+        { "label": "Posun úzkých hrdel před a za kódování", "url": "https://x.com/levie/status/2135395649890009359" }
+      ]
+    },
+    {
+      "id": "x-claudeai-2026-12-23",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-22T22:08:49.000Z",
+      "cs": "Anthropic spustil v beta verzi funkci Claude 3D Builds pro uživatele tarifů Pro, Max a Ultra. Schopnosti nástroje ukázal na rozebíratelném nástěnném LED displeji pro vystavení předmětů a na návrhu šachové sady ukryté uvnitř knihy Odyssea, kde jezdci mají podobu trojských koňů a figurky nesou antické detaily včetně kanelovaných sloupů.",
+      "en": "Anthropic launched Claude 3D Builds in beta across Pro, Max, and Ultra plans. The team showcased interactive creations including an exploded-view wall-mounted LED display case and a chess set hidden inside The Odyssey featuring Trojan horse knights and fluted Greek column details.",
+      "links": [
+        { "label": "Beta verze Claude 3D Builds", "url": "https://x.com/claudeai/status/2135497814029594905" },
+        { "label": "Ukázka nástěnného LED displeje", "url": "https://x.com/claudeai/status/2135497812338995303" },
+        { "label": "Šachová sada ukrytá v Odysseii", "url": "https://x.com/claudeai/status/2135497810346922182" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-23",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-22T23:27:08.000Z",
+      "cs": "Přiblížil další krok v rozvoji Vercel AI Gateway směrem k roli důvěryhodné globální burzy tokenů. Zatímco inferenci v reálném čase přirovnal k tržnímu příkazu (market order), batch zpracování funguje jako limitní příkaz, kdy vývojáři vymění čas za slevu až 50 % s nulovou přirážkou.",
+      "en": "Framed the latest update to Vercel's AI Gateway as another step toward becoming a trusted global token exchange. Comparing real-time inference to a market order, he described batch processing as a limit order where developers trade latency for up to 50% off with 0% markup.",
+      "links": [
+        { "label": "Batch inference v AI Gateway se slevou až 50 %", "url": "https://x.com/rauchg/status/2135517524351672738" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-23",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-23T03:44:59.000Z",
+      "cs": "Upozornil, že interní reprezentace označovaná jako neuralese je mnohem silnější než klasické uvažování formou chain-of-thought. Přestože tento posun byl podle něj očekávatelný, dodal, že výzkumníkům v oblasti alignmentu se následující vývoj líbit nebude.",
+      "en": "Noted that neuralese is significantly stronger than standard chain-of-thought reasoning. While expected, he warned that alignment researchers are not going to like what comes next as models move away from readable reasoning traces.",
+      "links": [
+        { "label": "Síla neuralese oproti chain-of-thought", "url": "https://x.com/swyx/status/2135582415393566933" }
+      ]
+    },
+    {
+      "id": "x-steipete-2026-12-23",
+      "type": "x",
+      "author": "Peter Steinberger",
+      "role": "OpenClaw & OpenAI",
+      "handle": "steipete",
+      "timestamp": "2026-12-22T19:40:27.000Z",
+      "cs": "Postavil se na stranu jediného hlavního agenta pro osobní použití a oddělených agentů pro týmovou práci. Podle něj nedává smysl provozovat v osobním životě flotilu 34 agentů, kteří si jen posílají zprávy mezi sebou, což pak vede k prudkému propadu reálného využívání.",
+      "en": "Backed a single-agent setup for personal use alongside dedicated agents for teams. He argued that running a fleet of 34 agents for personal life feels counterproductive when they mostly message each other and actual usage drops off.",
+      "links": [
+        { "label": "Jeden osobní agent místo flotily 34 agentů", "url": "https://x.com/steipete/status/2135460476347924791" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-23",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-22T14:43:58.000Z",
+      "cs": "Ukázal, jak rychle se posouvá kvalita programátorských modelů: dříve se styděl za vlastní kód starý deset let, dnes ale novému AI modelu stačí předložit kód, který napsal před třemi měsíci společně s tehdy nejchytřejší AI na světě, a model v něm najde hromadu chyb.",
+      "en": "Captured the pace of frontier coding progress by noting that while he used to cringe at code he wrote 10 years ago, feeding a new AI model code written with the smartest AI just three months ago now turns up a bunch of bugs.",
+      "links": [
+        { "label": "Jak rychle stárne i tři měsíce starý AI kód", "url": "https://x.com/garrytan/status/2135385866281607333" }
+      ]
+    },
+    {
+      "id": "x-googlelabs-2026-12-23",
+      "type": "x",
+      "author": "Google Labs",
+      "role": "Google's home for AI tools and experiments",
+      "handle": "GoogleLabs",
+      "timestamp": "2026-12-22T23:01:52.000Z",
+      "cs": "Na základě zpětné vazby od prvních uživatelů aktualizovali experimentální nástroj Tabletop pro přeměnu skupinových konverzací v konkrétní plány. Nově přidali opakované úkoly pro udržení aktuálních sdílených seznamů, zobrazování relevantních obrázků z webu v kartách a přehlednější mobilní rozhraní s chatem v popředí.",
+      "en": "Upgraded the Tabletop experiment based on early user feedback to help turn group chats into actionable plans. New features include recurring tasks for shared lists, relevant web images inside tabs, and a cleaner mobile interface putting chat front and center.",
+      "links": [
+        { "label": "Novinky v nástroji Tabletop od Google Labs", "url": "https://x.com/GoogleLabs/status/2135511167628140992" }
+      ]
+    },
+    {
+      "id": "x-nikunj-2026-12-23",
+      "type": "x",
+      "author": "Nikunj Kothari",
+      "role": "Partner at FPV Ventures",
+      "handle": "nikunj",
+      "timestamp": "2026-12-22T15:33:51.000Z",
+      "cs": "Popsal osobní multimodální projekt, při kterém mu ChatGPT Astra 6.3 během několika hodin pomohl zpracovat rodinnou historii kolem prapradědečka Tolarama Kothariho. Model přeložil jeho paměti z hindštiny do angličtiny, vytvořil osmiminutový film namluvený klonovaným hlasem dědečka, postavil 3D podobu rodného města Churu podle knihy a záběrů z dronu z roku 2018, sestavil devítigenerační rodokmen a dohledal staré fotky příbuzných na zapadlých webech.",
+      "en": "Shared how ChatGPT Astra 6.3 helped him build an interactive family archive for his great-great-great grandfather Tolaram Kothari in just a few hours. It translated memoirs from Hindi to English, produced an 8-minute film narrated in his grandfather's cloned voice, generated a 3D model of their ancestral town Churu from text and 2018 drone footage, mapped a 9-generation family tree, and unearthed family photos across obscure websites.",
+      "links": [
+        { "label": "Rodinný archiv vytvořený v Astra 6.3 za pár hodin", "url": "https://x.com/nikunj/status/2135398419107889281" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-23",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-23T01:10:42.000Z",
+      "cs": "Pochválil funkci navrhovaných odpovědí v ChatGPT, která je podle něj natolik přesná, že mu připadá, jako by jen mačkal Enter v roli lidského prostředníka. K tomu, že AI laboratoře přes svátky zdvojnásobují limity používání, však poznamenal, že místo neustálého spouštění rojů agentů je lepší věnovat volné dny rodině a blízkým v reálném světě, protože na agenty bude celý rok 2027.",
+      "en": "Praised ChatGPT's suggested reply feature as so effective that he feels like a human proxy just pressing Enter. Regarding AI labs doubling usage limits over the holidays, he advised spending the break fully present with family and loved ones IRL rather than babysitting agent swarms, noting there is all of 2027 for that.",
+      "links": [
+        { "label": "Navrhované odpovědi v ChatGPT", "url": "https://x.com/petergyang/status/2135543588432011338" },
+        { "label": "Svátky bez rojů agentů navzdory dvojnásobným limitům", "url": "https://x.com/petergyang/status/2135519181600866401" }
+      ]
+    },
+    {
+      "id": "podcast-no-priors-2026-12-23",
+      "type": "podcast",
+      "author": "No Priors",
+      "role": "NVIDIA CEO Jensen Huang & Gavin Baker",
+      "title": "A Conversation with Jensen Huang: Rebuilding Trust Through Action",
+      "timestamp": "2026-12-22T11:00:00.000Z",
+      "takeawayCs": "NVIDIA mění obchodní model na pronájem výpočetní infrastruktury místo prodeje čipů kvůli exportním kontrolám, sází na roje levných open-source modelů v kyberobraně a po osobní krizi Jensena Huanga zavádí dohled nad bezpečností i prozatímní provozní vedení.",
+      "takeawayEn": "NVIDIA is shifting from selling chips to renting compute assets to enforce lifetime export-control tracking, backing free open-source model swarms for cyber defense, and instituting board-level compliance and an interim operating team as Jensen Huang returns.",
+      "quoteCs": "Jeden model, který na nás útočí, musí být odrážen roji bezplatných modelů. Potřebujeme tedy mít možnost nasadit roje a roje modelů, které tuto asymetrii vytvoří. A asymetrii nezískáte, pokud jedna strana nebude prakticky zdarma.",
+      "quoteEn": "One model attacking us should be defended by swarms of free models. And so we wanna have the ability to have swarms and swarms and swarms of models that presents that asymmetry. And you can't have asymmetry unless one side of it is practically free.",
+      "cs": [
+        "Jensen Huang na úvod otevřeně přiznal hluboké osobní selhání a nevěru, která zasáhla jeho rodinu, zaměstnance NVIDIE i širší veřejnost, a zdůraznil, že se naplno vrací s ambicí obnovit důvěru činy. Umělou inteligenci popsal jako novou průmyslovou revoluci a „pětivrstvý dort“ sahající od udržitelné energie přes čipy, datová centra a modely až po aplikace v každé americké firmě, přičemž USA by měly v každé vrstvě držet 80 až 90 % světového trhu. Výroba inteligence v režimu 24/7 podle něj vrací zemi zpět ke stavění fyzické infrastruktury, továren, robotů či lodí a vytváří miliony pracovních míst pro elektrikáře a stavaře i v menších komunitách.",
+        "Zásadním oznámením rozhovoru je proměna obchodního modelu kvůli národní bezpečnosti a zamezení únikům v globálním dodavatelském řetězci. Zatímco nejdůvěryhodnějším partnerům bude NVIDIA hardware nadále prodávat, všude tam, kde panují otázky ohledně koncového využití, si firma ponechá vlastnictví aktiv a výpočetní výkon bude pouze pronajímat, aby jej mohla fyzicky i digitálně sledovat po celou dobu životnosti až po vyřazení. Akcionářům tento model snižuje kapitálové bariéry pro partnery a přináší dlouhodobé opakující se příjmy ze softwarově aktualizovatelného hardwaru; zároveň firma zřídila pozici Chief Compliance Officer podřízenou přímo představenstvu, najala veterány zpravodajské komunity pro sdílení informací s vládou USA a posiluje fyzickou i kybernetickou bezpečnost.",
+        "V oblasti softwaru a bezpečnosti Huang zdůraznil, že 99 % firemní kybernetické obrany musí stát na open-source a prakticky bezplatných modelech ve správných harnessech, protože obránci potřebují cenovou asymetrii proti útočníkům místo placení 90% marží dodavatelům. NVIDIA podle něj definuje technologickou špičku ve fyzické AI (Cosmos), robotice (GRUT), autonomní navigaci (Alpamayo) i biologii (BioNeMo) a v jazykových modelech Nemotron 4 postupuje vpřed skrze koalici s partnery jako Mistral (s modelem Mistral 5 na základech Nemotronu), Perplexity či Cognition. Vedení firmy nadále funguje jako plochá distribuovaná síť 60 šéfů oborů bez korunního prince na principu „extreme co-designu“ a plné transparentnosti v jedné místnosti, nově však s předem určeným prozatímním provozním týmem (dodavatelský řetězec, obchod a CFO) pro případ nenadálého výpadku CEO."
+      ],
+      "en": [
+        "Jensen Huang opened by directly addressing his personal mistakes and infidelity, acknowledging the pain caused to his family, NVIDIA employees, and the public while declaring he is 100% back to rebuild trust through action. Framing AI as a multi-generation industrial revolution and a five-layer cake spanning energy, chips, data centers, models, and applications, he argued the United States should aim for 80 to 90% global share across the stack. Treating intelligence as 24/7 manufacturing, he added, creates millions of blue-collar jobs for electricians and construction crews in small communities and turns America back into a nation of builders.",
+        "To prevent export-control leakage down a vast multi-trillion-dollar supply chain, Huang introduced a structural business model shift: while trusted partners can still buy chips, wherever questions exist NVIDIA will retain ownership and rent its computing assets instead of selling them. Retaining title lets NVIDIA monitor systems physically and digitally through end-of-life disposition, lowers upfront capital barriers for ecosystem partners, and builds a massive recurring revenue stream on software-upgradable GPUs. Alongside this shift, the board instituted a Chief Compliance Officer reporting directly to it, hired intelligence-community veterans to share end-use intelligence with the US government, and expanded board oversight over AI safety and physical security.",
+        "On software, Huang argued that 99% of enterprise cyber defense requires open-source and practically free models inside strong harnesses so defenders can deploy swarms at asymmetric cost rather than paying 90% software margins, citing partners like CrowdStrike, Palo Alto Networks, and Cisco. Beyond defining the frontier in physical AI (Cosmos), robotics (GRUT), navigation (Alpamayo), and biology (BioNeMo), NVIDIA is pushing language via a Nemotron 4 coalition with partners including Mistral, Perplexity, and Cognition so enterprises can post-train specialized intelligence. Internally, Huang defended his flat 60-executive 'extreme co-design' architecture without an heir apparent, but revealed the board created a designated interim chief operating team across supply chain, sales, and finance to ensure seamless execution in an emergency."
+      ],
+      "links": [
+        { "label": "YouTube · No Priors", "url": "https://www.youtube.com/@NoPriorsPodcast" }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-22T09:02:00+01:00",
+  "updatedAt": "2026-12-23T09:02:00+01:00",
   "days": [
+    {
+      "date": "2026-12-23",
+      "headlineCs": "Bezpečnostní audit agentů Anthropicu od METR, Claude 3D Builds v betě a Jensen Huang v No Priors o pronájmu čipů i nástupnictví v NVIDII",
+      "counts": {
+        "x": 10,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-22",
       "headlineCs": "Anthropic vydává Claude Opus 5.6 a Sonnet 5.6, OpenAI posiluje Daybreak i vědecký výzkum a YC popisuje přerod v AI-native softwarovou firmu",
