@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-23T09:02:00+01:00",
+  "updatedAt": "2026-12-24T09:01:00+01:00",
   "days": [
+    {
+      "date": "2026-12-24",
+      "headlineCs": "Sam Altman navrhuje federální agenturu pro AI, OpenAI přidává generování zvuku, Anthropic spouští widgety a Sahil Lavingia popisuje stavbu aplikace IRS s Claudem",
+      "counts": {
+        "x": 11,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-23",
       "headlineCs": "Bezpečnostní audit agentů Anthropicu od METR, Claude 3D Builds v betě a Jensen Huang v No Priors o pronájmu čipů i nástupnictví v NVIDII",

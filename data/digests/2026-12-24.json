@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T09:01:00+01:00",
+  "headlineCs": "Sam Altman navrhuje federální agenturu pro AI, OpenAI přidává generování zvuku, Anthropic spouští widgety a Sahil Lavingia popisuje stavbu aplikace IRS s Claudem",
+  "headlineEn": "Sam Altman proposes a federal AI agency, OpenAI launches sound generation, Anthropic ships Claude widgets, and Sahil Lavingia details building the IRS app with Claude",
+  "highlights": [
+    {
+      "cs": "Sam Altman prohlásil, že modely už jsou v řadě klíčových ohledů chytřejší než lidé, a OpenAI z vlastní iniciativy zpomalila tempo růstu schopností kvůli bezpečnosti. Navrhl vznik federální agentury s jednotnými limity pro špičkové modely a mezinárodními standardy, zatímco Aaron Levie i Matt Turck upozorňují na nutnost zachovat prostor pro open-source a lokální AI.",
+      "en": "Sam Altman stated models are now smarter than people in important ways, noting OpenAI slowed capability gains to focus on safety and proposing a federal AI agency with shared limits and inspections, while Aaron Levie and Matt Turck stressed keeping room for open-source and local AI."
+    },
+    {
+      "cs": "Thibault Sottiaux a Thariq představili generování zvuku v Codexu pro hry, animace, videa i prvky rozhraní, přičemž pro přesnější kontrolu stačí modelu nahrát vlastní zvukovou referenci. Anthropic mezitím uvedl nastavitelné widgety Claude na iPhonu a Androidu poháněné modelem Opus 5.6.",
+      "en": "Thibault Sottiaux and Thariq introduced sound generation for games, animations, videos, and UI interactions, noting users can guide Codex with recorded audio references, while Anthropic shipped customizable Claude widgets for iPhone and Android powered by Opus 5.6."
+    },
+    {
+      "cs": "Guillermo Rauch předpovídá na rok 2027 nástup agentních organizací a koordinace velkých týmů agentů a Aaron Levie vysvětluje, proč se správa znalostí stává existenční otázkou při 100x až 1000x vyšším využívání firemních dat agenty. Madhu Guru pak ukazuje, jak malé interní týmy díky AI ohrozí zkostnatělé SaaS hráče.",
+      "en": "Guillermo Rauch predicted 2027 will mark the rise of agentic organizations and ensembles, Aaron Levie argued enterprise knowledge management becomes existential as agents consume 100x to 1000x more company data, and Madhu Guru explained how small in-house teams will challenge legacy SaaS."
+    },
+    {
+      "cs": "V podcastu AI & I by Every popsal zakladatel Gumroadu Sahil Lavingia, jak s pomocí Clauda za tři měsíce přepsal mobilní aplikaci amerického daňového úřadu IRS, spálil zhruba 5 miliard tokenů a spojil kolem 3 000 pull requestů v systému s 10letou historií v Jiře.",
+      "en": "On AI & I by Every, Gumroad founder Sahil Lavingia explained how he rebuilt the IRS mobile app in three months using Claude, burning roughly 5 billion tokens across about 3,000 pull requests while navigating legacy infrastructure and 10 years of Jira tickets."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-sama-2026-12-24",
+      "type": "x",
+      "author": "Sam Altman",
+      "role": "OpenAI",
+      "handle": "sama",
+      "timestamp": "2026-12-23T20:56:00.000Z",
+      "cs": "Prohlásil, že AI modely už jsou v některých důležitých směrech chytřejší než lidé, a oznámil, že OpenAI z vlastní iniciativy výrazně zpomalila tempo vylepšování schopností ve prospěch bezpečnosti a zabezpečení. Navrhl vznik americké federální agentury s dvojím mandátem: chránit veřejnost před závažnými riziky a zajistit širokou dostupnost přínosů AI. Představil pět principů od výhradního zaměření na hrstku vývojářů schopných způsobit katastrofické škody přes povinné safety cases, inspekce datových center a budoucí omezení inteligence AI vůči lidem až po národní a mezinárodní standardy místo roztříštěné regulace jednotlivých států.",
+      "en": "Declared that AI models are now smarter than people in some important ways and revealed that OpenAI has voluntarily slowed its rate of capability improvement to prioritize safety and security. He proposed a U.S. federal agency with a dual mandate to protect against serious harms while ensuring broad access to AI benefits. His five principles call for focusing strictly on the handful of frontier developers capable of catastrophic harm, enforcing common capability limits and safety cases with independent inspections, eventually capping AI intelligence relative to humans, preferring a national framework over state patchwork laws, and leading international standards.",
+      "links": [
+        { "label": "Návrh federální agentury pro AI (5 principů)", "url": "https://x.com/sama/status/2135841878721589325" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-24",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-24T00:04:56.000Z",
+      "cs": "Vysvětlil, proč správa firemních znalostí dříve často selhávala, zatímco s příchodem AI agentů se stává existenční nutností: lidé si dříve dokázali poradit dotazem na kolegu, kdežto agenti budou firemní data využívat 100x až 1000x intenzivněji a bez přesného kontextu o plánech, rozhodnutích a artefaktech buď ztratí směr, nebo nebudou efektivní. V reakci na návrh regulace frontier modelů dodal, že vzhledem k nasazení agentů ve financích, průmyslu, zdravotnictví či právu je regulace nevyhnutelná. Zdůraznil však, že nová pravidla nesmí zpomalit produktivní nasazení AI ani zlikvidovat konkurenční prostředí nových hráčů a open-source alternativ.",
+      "en": "Explained why enterprise knowledge management shifts from optional to existential with AI agents: whereas humans could quickly ask coworkers to fill gaps, agents will query company data 100x to 1000x more and fail if given too little, too much, or wrong context. Commenting on frontier regulation, he agreed oversight is inevitable as agents enter finance, industrial systems, healthcare, cyber, and law. He urged policymakers to combine shared safety and evaluation standards with protections that keep productive adoption fast and preserve room for new entrants and OSS options.",
+      "links": [
+        { "label": "Správa kontextu pro AI agenty ve firmách", "url": "https://x.com/levie/status/2135889424432922678" },
+        { "label": "Regulace frontier AI a ochrana open-source", "url": "https://x.com/levie/status/2135847534958682299" }
+      ]
+    },
+    {
+      "id": "x-mattturck-2026-12-24",
+      "type": "x",
+      "author": "Matt Turck",
+      "role": "VC at FirstMark Capital & Host of MAD Podcast",
+      "handle": "mattturck",
+      "timestamp": "2026-12-23T21:17:53.000Z",
+      "cs": "Upozornil na nové riziko uzavřeného přístupu k nejlepším modelům na příkladu GPT-Ada, tedy uvažovacího modelu OpenAI dostupného pouze na pozvánky. Rok 2027 proto podle něj musí být silným rokem pro modely s otevřenými váhami, lokální AI, řízený post-training, menší modely a multi-vendor strategie firem.",
+      "en": "Flagged a growing 'velvet rope' risk around gated frontier access, pointing to OpenAI's invitation-only reasoning model GPT-Ada. He argued that 2027 will need to be a major year for open weights, local AI, managed post-training, small models, and multi-vendor strategies.",
+      "links": [
+        { "label": "Riziko uzavřeného přístupu u GPT-Ada", "url": "https://x.com/mattturck/status/2135847386505150970" }
+      ]
+    },
+    {
+      "id": "x-thsottiaux-2026-12-24",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-24T00:24:54.000Z",
+      "cs": "Oznámil spuštění generování zvuku pro animace, vývoj her, podcasty, videa i drobné interakce v uživatelském rozhraní. Jako ukázku zmínil i tvorbu vlastního zvukového efektu pro resetovací tlačítko s poznámkou, že rozhraní byla dosud až podivně tichá.",
+      "en": "Announced new sound generation capabilities covering animations, game development, podcasts, videos, and playful UI details. He noted he was already generating a custom sound effect for a reset button, adding that things had been weirdly silent before.",
+      "links": [
+        { "label": "Generování zvuku pro animace, hry a videa", "url": "https://x.com/thsottiaux/status/2135894450614550969" }
+      ]
+    },
+    {
+      "id": "x-trq212-2026-12-24",
+      "type": "x",
+      "author": "Thariq",
+      "role": "OpenAI, formerly Claude Code at Anthropic",
+      "handle": "trq212",
+      "timestamp": "2026-12-24T00:54:59.000Z",
+      "cs": "Sdílel praktický tip pro novou funkci generování zvuku v Codexu při vývoji her. Pokud uživatel chce nad výsledkem přesnější kontrolu, stačí modelu jako referenci nahrát vlastní záznam rytmu nebo efektu, klidně i zvuky vyluzované pusou.",
+      "en": "Shared a practical workflow tip for using Codex's new sound generation in game development. For tighter control over the output, he recommended giving Codex a recorded beat or sound effect as a reference, even if it is just funny noises made with your mouth.",
+      "links": [
+        { "label": "Tip pro referenční zvuky v Codexu", "url": "https://x.com/trq212/status/2135902019483480122" }
+      ]
+    },
+    {
+      "id": "x-bcherny-2026-12-24",
+      "type": "x",
+      "author": "Boris Cherny",
+      "role": "Claude at Anthropic",
+      "handle": "bcherny",
+      "timestamp": "2026-12-23T19:36:14.000Z",
+      "cs": "V závěru své série tipů pro Claude Code doporučil zadávat modelu úkoly, které se na první pohled zdají příliš těžké, protože schopnosti modelů rostou každých pár měsíců a práce zvládnutelná s Opus 5.6 se zásadně liší od dřívějších možností Opus 4. Místo opravy jedné chyby radí nechat Claudea opravit všechny testy, průběžně hlídat frontu zpětné vazby nebo navrhnout celý systém pod dohledem člověka nad architekturou. Při seznamování s novou codebase nebo v code review navíc pravidelně využívá interaktivní artefakty a vysvětlující videa generovaná Claudem pro rychlé pochopení kompromisů a klíčových rozhodnutí.",
+      "en": "Wrapping up his Claude Code tips thread, he advised asking Claude for tasks that seem too hard, noting how dramatically capability jumps from Opus 4 to Opus 5.6 every couple of months. Instead of fixing a single bug or test, users should have Claude fix and keep all tests green, monitor feedback queues, or architect entire systems with human guidance on key decisions. He also highlighted asking Claude for explanatory videos and interactive artifacts when onboarding to unfamiliar codebases or sharing technical designs in code reviews.",
+      "links": [
+        { "label": "Tip 12: Zadávat Claudovi i zdánlivě příliš těžké úkoly", "url": "https://x.com/bcherny/status/2135821804933611812" },
+        { "label": "Tip 11: Vysvětlující videa a interaktivní artefakty", "url": "https://x.com/bcherny/status/2135821803000156538" }
+      ]
+    },
+    {
+      "id": "x-claudeai-2026-12-24",
+      "type": "x",
+      "author": "Claude",
+      "role": "AI assistant built by Anthropic",
+      "handle": "claudeai",
+      "timestamp": "2026-12-23T20:03:44.000Z",
+      "cs": "Anthropic přidal nové widgety do mobilní aplikace Claude pro iPhone a Android. Uživatelé si mohou pomocí modelu Claude Opus 5.6 vygenerovat widget v požadovaném stylu, upravovat jeho nastavení jako město nebo jednotky teploty a na iPhonu jej umístit na zamykací obrazovku, do Ovládacího centra nebo na akční tlačítko.",
+      "en": "Anthropic rolled out new Claude widgets for iPhone and Android. Users can ask Claude Opus 5.6 for a custom style to generate a matching widget, adjust settings like city or °F/°C, and pin widgets to the iPhone Lock Screen, Control Center, or Action button.",
+      "links": [
+        { "label": "Nové widgety Claude pro iPhone a Android", "url": "https://x.com/claudeai/status/2135828725987987575" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-24",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-23T23:20:32.000Z",
+      "cs": "Popsal přechod od lidské spolupráce ve firmách, která sice rozšiřuje inteligenci jednotlivců, ale je drahá a organizačně náročná, k nástupu agentních organizací a velkých souborů agentů v roce 2027. S odkazem na sociologa Maxe Webera z roku 1909 a jeho koncept účelové racionality a písemných záznamů (Akten) přirovnal nástroje jako Vercel Board k základům nové infrastruktury pro koordinaci agentů v byznysu i vědě.",
+      "en": "Outlined the shift from costly, coordination-heavy human organizations toward 'agentic organizations' and massive 'agent ensembles' in 2027 running businesses and scientific pursuits. Drawing on sociologist Max Weber's 1909 analysis of instrumental rationality and written administrative records ('the Akten'), he pointed to tools like Vercel Board as foundational infrastructure for agentic coordination.",
+      "links": [
+        { "label": "Nástup agentních organizací v roce 2027", "url": "https://x.com/rauchg/status/2135878253055508813" }
+      ]
+    },
+    {
+      "id": "x-realmadhuguru-2026-12-24",
+      "type": "x",
+      "author": "Madhu Guru",
+      "role": "Sr Director, AI at Meta (prev. Google)",
+      "handle": "realmadhuguru",
+      "timestamp": "2026-12-24T06:24:59.000Z",
+      "cs": "Zpochybnil argumenty, že interní software tvořený pomocí AI nedokáže konkurovat SaaS dodavatelům, protože zkostnatělé SaaS firmy podle něj historicky optimalizovaly na nové segmenty zákazníků na úkor UX těch stávajících. Díky AI dokážou mnohem menší interní týmy rychle iterovat vlastní nástroje i samovylepšující se software s minimálním lidským dohledem, zatímco zavedeným firmám v přechodu brání technologický a organizační dluh. SaaS podle něj nezmizí ze dne na den, ale slabší hráči odpadnou a nahradí je AI-native verze specializovaného softwaru a agentů.",
+      "en": "Pushed back against claims that AI-built in-house tools cannot match SaaS vendors, noting that legacy SaaS products often suffer atrocious UX because they iterate to win new segments while keeping locked-in users. With AI, tiny internal teams can iterate rapidly and build self-improving software with minimal supervision, whereas incumbents carry too much baggage to pivot. He expects SaaS will not die suddenly, but weak players will fall off as AI-native specialized software and agents emerge.",
+      "links": [
+        { "label": "Proč AI-native interní software ohrozí slabé SaaS firmy", "url": "https://x.com/realmadhuguru/status/2135985067834876224" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-24",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-23T19:23:43.000Z",
+      "cs": "Poznamenal, že Skydive běží na modelu gpt 6.1 terra a Jev je podle odhadů 35BA3B MoE, čímž kritizoval marketing kolem „rychlé AI“, která často jen maskuje menší modely s horším výkonem při reálném nasazení oproti systémům jako Inky (410BA12B) nebo specializovanému hardwaru od Etched, Cerebras, MatX Computing, Groq, NVIDIA, Taalas a AMD pro rok 2027. V samostatném příspěvku nastínil i proměnu technických médií: newslettery podle něj slábnou a jednotlivé zprávy se stávají komoditou, takže budoucnost vidí v kurátorovaných trendech, privátním vyhledávacím indexu a aktuálních datech dostupných přes MCP pro LLM.",
+      "en": "Noted that Skydive runs on gpt 6.1 terra while Jev is suspected to be a 35BA3B MoE, critiquing 'fast AI' hype that relies on tiny LLMs that underperform once used broadly, contrasting that with Thinky's Inky (410BA12B) and specialized silicon from Etched, Cerebras, MatX Computing, Groq, NVIDIA, Taalas, and AMD gearing up for 2027. Separately, he argued newsletters are fading and individual news is commoditizing, outlining plans for curated trends, a 100x more curated crawl index, and an up-to-date MCP/LLM knowledge layer.",
+      "links": [
+        { "label": "Kritika kompromisů u fast AI a hardwarová bitva 2027", "url": "https://x.com/swyx/status/2135818653023256763" },
+        { "label": "Budoucnost technických médií, trendů a MCP", "url": "https://x.com/swyx/status/2135628539936612407" }
+      ]
+    },
+    {
+      "id": "x-nikunj-2026-12-24",
+      "type": "x",
+      "author": "Nikunj Kothari",
+      "role": "Partner at FPV Ventures",
+      "handle": "nikunj",
+      "timestamp": "2026-12-23T14:15:00.000Z",
+      "cs": "S nadsázkou popsal investorský recept na vybudování produktové AI firmy v hodnotě 100 miliard dolarů v roce 2027 mimo velké výzkumné laboratoře: začít s agentním wrapperem prodávaným pod nálepkou „swarms“, získat známé AI-native a enterprise zákazníky a vytvořit vlastní benchmarky. Následuje post-training modelu na Pareto hranici ceny a výkonu, ohlášení výpočetních partnerství, spuštění nových produktů označovaných jako „civilizations“ a vlastní labs divize s heslem „own your intelligence“. Přestože jde o satiru, dodal, že pro tento typ softwarových firem má trh připravený prakticky neomezený kapitál.",
+      "en": "Laid out a satirical yet pointed VC playbook for building a $100B product-first AI company outside neolabs in 2027: launch an agent wrapper marketed as 'swarms' to hit PMF, land marquee logos, build category benchmarks, and post-train a cost-efficient Pareto model. From there, announce compute partnerships, ship new 'civilizations' products alongside an internal labs division, and expand across verticals via M&A under an 'own your intelligence' banner. Despite the hyperbole, he stressed that venture markets have huge capital ready for this exact non-atoms software archetype.",
+      "links": [
+        { "label": "Playbook pro produktovou AI firmu za 100 miliard USD v roce 2027", "url": "https://x.com/nikunj/status/2135740963196678213" }
+      ]
+    },
+    {
+      "id": "podcast-ai-and-i-2026-12-24",
+      "type": "podcast",
+      "author": "AI & I by Every",
+      "role": "Host: Brandon (Every COO) · Guest: Sahil Lavingia (Founder of Gumroad, IT Specialist at IRS)",
+      "title": "How Sahil Lavingia Built an IRS App With Claude",
+      "timestamp": "2026-12-23T14:00:00.000Z",
+      "takeawayCs": "Zakladatel Gumroadu Sahil Lavingia s pomocí Clauda za tři měsíce přepsal mobilní aplikaci amerického daňového úřadu IRS, přičemž ukázal, že ve státní správě už není úzkým hrdlem samotné programování, ale schopnost dodat hotový produkt přes schvalovací kolečka a desetiletý technický dluh.",
+      "takeawayEn": "Gumroad founder Sahil Lavingia rebuilt the IRS mobile app in three months with Claude, showing that in large government organizations coding is no longer the bottleneck compared with navigating approvals and decades-old systems with a finished product in hand.",
+      "quoteCs": "Neprezentujte jen nápady. Udělejte rovnou všechnu práci tak, aby ve chvíli, kdy projekt schválí, mohl okamžitě jít do produkce.",
+      "quoteEn": "Don't pitch ideas. Just do all of the work, such that when they approve the thing, you can go live.",
+      "cs": [
+        "Sahil Lavingia zautomatizoval chod Gumroadu při tržbách 100 milionů dolarů ročně s týmem zhruba jeden a půl člověka, přičemž sám firmě věnuje jen hodinu týdně. Protože mu AI vzala tradiční radost z programování a rutina přestala být výzvou, nastoupil po krátké dvouměsíční zkušenosti v DOGE na ministerstvu pro záležitosti veteránů jako IT specialista do online účtů amerického daňového úřadu IRS. Úřad s 75 tisíci zaměstnanci a pěti tisíci lidmi v IT spravuje výběr více než pěti bilionů dolarů daní a stojí na infrastruktuře budované od hlavního registru z roku 1959, což z něj dělá ideální „Mount Kilimanjaro“ pro softwarového generalistu hledajícího maximální společenský dopad.",
+        "Během tří měsíců Lavingia s pomocí Clauda vzkřísil a přepsal chystanou k zrušení mobilní aplikaci IRS2Go do frameworku Expo a React Native, takže jeden kód nově pohání web i mobilní aplikace bez duplicitních nákladů. V posledních verzích přitom spotřeboval zhruba 5 miliard tokenů a schválil kolem 3 000 pull requestů, zatímco dříve trvalo spuštění online plateb na webu IRS šest až sedm let a externí dodavatelé by podobný projekt stavěli desetiletí. Nejtěžší částí práce však nebylo psaní kódu napojeného na ověřování identity přes ID.me a login.gov ani splnění přísné přístupnosti pro nevidomé uživatele, ale pochopení komplexity celého systému.",
+        "K orientaci v cizím kódu a desetileté historii zhruba 50 tisíc tiketů v Jiře Lavingia přímo propojil Clauda s interními repozitáři a trackery, takže dokázal okamžitě dohledat příčiny historických výpadků i postavit funkční prototypy ještě během rozhovorů s týmem. Ve státní správě totiž podle něj platí jakýsi Zenónův paradox: pokud vývoj trvá 18 měsíců a daňová sezóna přichází každý rok, projekt se nikdy nestihne vydat, kdežto zkrácení na několik měsíců mění nemožné v realitu. Jeho hlavní pravidlo pro prosazení změn v obřích institucích zní předpokládat dobrou vůli kolegů a nikdy neprezentovat jen slajdy s nápadem, ale přinést na finální schvalovací schůzku kompletně hotovou aplikaci připravenou ke spuštění jediným kliknutím."
+      ],
+      "en": [
+        "After automating Gumroad into a $100 million-a-year business run by roughly one and a half people where he spends just one hour a week, Sahil Lavingia felt AI had removed the challenge from ordinary software engineering. Seeking a true Mount Kilimanjaro for public impact following a two-month stint with DOGE at the VA, he joined the IRS online accounts team as an IT specialist. Operating inside a 75,000-person agency with 5,000 IT staff that processes over $5 trillion on systems dating back to the 1959 Individual Master File gave him a chance to apply software generalism at national scale.",
+        "Within three months, Lavingia rebuilt the IRS mobile app using Claude, burning roughly 5 billion tokens across the recent releases and hitting squash and merge around 3,000 times. Rather than decommissioning the legacy IRS2Go app, he rewrote it in Expo and React Native so a single codebase powers both web and mobile, contrasting sharply with the six to seven years IRS web payments took historically or the decade-long timelines typical of third-party contractors. Connecting to legacy endpoints, ID.me, and login.gov while ensuring full open-source accessibility for blind users required wrapping a decades-old stack rather than rewriting it from scratch.",
+        "The hardest part was navigating organizational complexity, including memorizing the approval sequence across nine stakeholders and making sense of 10 years of legacy code and 50,000 Jira tickets, which he solved by connecting Claude directly to Jira. By compressing multi-year cycles down to weeks, AI breaks government's Zeno's paradox where anything taking 18 months misses the annual filing season and never ships. Lavingia's playbook for driving high-agency change inside massive institutions comes down to assuming colleagues want the same taxpayer outcome and never pitching abstract ideas, instead walking into go/no-go meetings with the finished product already built and ready to launch."
+      ],
+      "links": [
+        { "label": "YouTube · AI & I by Every", "url": "https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL" }
+      ]
+    }
+  ]
+}
