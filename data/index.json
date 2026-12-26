@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-25T09:01:00+01:00",
+  "updatedAt": "2026-12-26T09:01:00+01:00",
   "days": [
+    {
+      "date": "2026-12-26",
+      "headlineCs": "Garry Tan ladí sebekritiku rojů agentů, Peter Yang sází na definici hotového výsledku a No Priors rozebírá výhled pro rok 2027",
+      "counts": {
+        "x": 2,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-25",
       "headlineCs": "Garry Tan krotí roje agentů v GBrain, Aaron Levie s Madhu Guru řeší cenu ověřování AI, Amjad Masad srovnává izolaci agentů a Greptile rozebírá budoucnost code review",

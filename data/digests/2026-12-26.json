@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T09:01:00+01:00",
+  "headlineCs": "Garry Tan ladí sebekritiku rojů agentů, Peter Yang sází na definici hotového výsledku a No Priors rozebírá výhled pro rok 2027",
+  "headlineEn": "Garry Tan prompts agent swarms to self-diagnose, Peter Yang stresses defining done in Claude Code, and No Priors unpacks AI predictions for 2027",
+  "highlights": [
+    {
+      "cs": "Garry Tan zveřejnil jednoduchý diagnostický prompt, kterým nechává svůj roj agentů ohodnotit vlastní výkon na škále od 1 do 10 oproti nejlepšímu startupu a navrhnout konkrétní nápravu.",
+      "en": "Garry Tan shared a diagnostic prompt that asks an agent swarm to rate itself from 1 to 10 against the world's fastest startup and propose concrete fixes."
+    },
+    {
+      "cs": "Peter Yang shrnul 35 tipů ze svého kurzu Claude Code s tím, že klíčem k omezení nekonečného promptování je ověřování výsledků a jasná definice toho, co znamená hotovo, a vyzval k iteraci na pár projektech místo desítek jednorázovek.",
+      "en": "Peter Yang distilled 35 tips from his Claude Code course, stressing that verifying output and clearly defining done prevent endless prompting, and urged builders to iterate on a few projects rather than spinning up 50+ throwaways."
+    },
+    {
+      "cs": "V novoročním díle No Priors diskutují Sarah a Elad o tom, proč 99 % lidí pocítí AI jen jako asistenta, zatímco 1 % zažije masivní zrychlení, a proč po skoku v matematice čeká rychlý zlom biologii, robotiku i kyberobranu.",
+      "en": "On No Priors, Sarah and Elad argued that 99% of people will see AI merely as a useful assistant while 1% accelerate exponentially, and explored why breakthroughs in math signal rapid disruption across biology, robotics, and cyber defense."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-petergyang-2026-12-26",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-26T05:10:00.000Z",
+      "cs": "Pro všechny, kdo naplno propadli práci s agenty, si jako novoroční předsevzetí stanovil průběžně iterovat a vylepšovat jen hrstku projektů místo vytváření více než padesáti jednorázových experimentů s krátkou životností. Zároveň zveřejnil 35 tipů ze svého bezplatného půlhodinového videokurzu pro Claude Code na stavbě reálné aplikace, přičemž jako nejdůležitější zjištění vyzdvihl průběžné ověřování výstupů a přesnou definici toho, jak vypadá hotový výsledek, což šetří nekonečné ladění promptů. V samostatném návodu také popsal jednoduchý tříkrokový postup, jak pomocí ChatGPT nebo jiného LLM po připojení telefonu kabelem pročistit knihovnu fotek na iPhonu.",
+      "en": "Set a New Year's resolution for anyone deep into agents: keep iterating and improving on a handful of projects instead of spinning up 50+ short-lived one-off apps. He also released all 35 tips from his free 30-minute Claude Code course, noting his biggest takeaway is that verifying work and clearly defining what done looks like save you from endless prompting. Separately, he shared a three-step workflow to have ChatGPT or another LLM clean up an iPhone photo reel over a wired connection.",
+      "links": [
+        { "label": "Předsevzetí iterovat na hrstce projektů místo 50 jednorázovek", "url": "https://x.com/petergyang/status/2136690975393407070" },
+        { "label": "35 tipů z bezplatného video kurzu Claude Code", "url": "https://x.com/petergyang/status/2136628100087882236" },
+        { "label": "Úklid fotek na iPhonu pomocí LLM", "url": "https://x.com/petergyang/status/2136588060007833946" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-26",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-25T19:12:37.000Z",
+      "cs": "Sdílel jednoduchý diagnostický prompt pro roj agentů: nechá ho ohodnotit vlastní fungování na škále od 1 do 10, kde desítka znamená nejlepší a nejrychlejší startup na světě a nula zkostnatělou korporaci s desítkami tisíc lidí, která nic nedokáže. Pokud skóre není deset, má roj přesně pojmenovat proč a navrhnout, co s tím lze udělat. V navazujícím příspěvku zdůraznil, že při správném promptování dokáže roj agentů opravit sám sebe.",
+      "en": "Shared a simple self-diagnostic prompt for an agent swarm: rate the swarm from 1 to 10, where 10 is the best and fastest startup in the world and 0 is a bloated big-tech bureaucracy with tens of thousands of employees that gets nothing right. If it falls short of a 10, the swarm has to explain why and what to change. In a follow-up post, he noted that with the right prompting, an agent swarm can fix itself.",
+      "links": [
+        { "label": "Prompt pro sebehodnocení roje agentů", "url": "https://x.com/garrytan/status/2136540370943246390" },
+        { "label": "Roj agentů se dokáže opravit správným promptem", "url": "https://x.com/garrytan/status/2136540637625475343" }
+      ]
+    },
+    {
+      "id": "podcast-no-priors-2026-12-26",
+      "type": "podcast",
+      "author": "No Priors",
+      "role": "Hosts: Sarah & Elad · Year-End AI Outlook",
+      "title": "What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity",
+      "timestamp": "2026-12-17T11:00:00.000Z",
+      "takeawayCs": "Zatímco 99 % lidí i firem zůstane u běžného používání AI asistentů, 1 % s plnou pákou zažije exponenciální zrychlení, přičemž další vlnu zlomů po matematice přinesou biologie, robotika, agentní týmy a nutný posun v kyberobraně.",
+      "takeawayEn": "While 99% of people and incumbents treat AI as a mild assistant, a self-selecting 1% will ride exponential leverage as the rapid breakthroughs seen in math spill into biology, robotics, agent teams, and urgent cybersecurity upgrades.",
+      "quoteCs": "99 % populace zůstane umělou inteligencí z velké části nedotčeno. Bude užitečná, bude to zábavný nástroj a AI asistent, ale ne zásadní změna způsobu života. A pak tu bude 1 %, které zažije masivní zrychlení.",
+      "quoteEn": "99% of the population will largely be unaffected by AI. It'll be useful. It'll be a fun tool. It'll be an AI assistant that will do stuff for them, but it won't be, like, a fundamental change to how they do things for life. And then I think there's 1% that will be massively accelerated.",
+      "cs": [
+        "Prudký zlom v matematice, kde modely po období zdánlivě pomalého pokroku během jediného měsíce vyřešily Navierovy-Stokesovy rovnice i Riemannovu hypotézu, ukazuje podle tvůrců No Priors vzorec pro rok 2027: dlouhé přešlapování vystřídají desítky let pokroku natěsnané do jediného roku. V biologii už modely dokážou současně předpovídat vazbu molekuly na protein, toxicitu i metabolismus v těle, takže z dlouhodobého hlediska mohou největší biofarmaceutické firmy s tržní kapitalizací v bilionech dolarů vzniknout právě z vertikálně integrovaných AI společností. Reálné nasazení léků však brzdí patnáctileté klinické testy a přebujelá opatrnost regulátorů, takže první praktický dopad se objeví u léků na vzácná onemocnění a v biohackingu, kde pacienti nahrávají vlastní genomiku do modelů a objednávají si čisté kandidátní molekuly na míru z čínských laboratoří.",
+        "Podobný posun nastává ve fyzickém světě, kde reálné nasazení robotiky za posledních šest měsíců viditelně zrychlilo a uvažovací modely jako Astra dokázaly řídit auto nebo se za třicet minut samy naučily ovládat robotické rameno. Zároveň klesá bariéra pro návrh vlastního hardwaru: modely už na první pokus převádějí textový nápad na CAD model pro 3D tisk a v příštích čtyřech až pěti letech pomohou navrhovat specializované čipy i obcházet úzká hrdla v dodavatelském řetězci waferů nebo HBM pamětí. S nástupem agentních rojů (kterým by podle Elada z pohledu PR slušel spíše název agentní týmy) ale přichází i vlna kybernetických útoků, protože útočníci využívají otevřené i odblokované modely ke hledání zranitelností rychlostí roje, na což tradiční firemní procesy záplatování nestačí. Obrana si vyžádá zásadní modernizaci DevSecOps, dohled nad chováním vlastních agentů i širší nasazení formální verifikace kódu po vzoru systému Lean v matematice.",
+        "V otázce rekurzivního sebeposouvání (RSI) už podle debaty existuje jeho slabá podoba, kdy zhruba 90 % kódu píšou modely a AI sama navrhuje experimenty, zatímco pravé RSI vyžaduje čtyři podmínky: každý další běh musí spotřebovat méně výpočetního výkonu, proběhnout rychleji, být přesnější a opakovat se stále dokola. Mimo čistě technologickou špičku ale zůstane 99 % populace v příštím roce či dvou relativně v klidu a AI využije jen jako šikovného asistenta, zatímco 1 % jednotlivců a AI-native firem (například startup ze SpaceX v oblasti fyzického světa) pojede po exponenciální křivce. Stejné rozdělení čeká i zavedené korporace a startupy, přičemž pozitivní zprávou pro širší společnost je vstup většiny předních AI laboratoří na burzu, díky němuž se na tomto trendu může finančně podílet kdokoli."
+      ],
+      "en": [
+        "The sudden inflection in mathematics, where models went from struggling with basic arithmetic three years ago to resolving major problems including Navier-Stokes and the Riemann hypothesis in a single month, illustrates the pattern ahead for 2027: slow buildup followed by decades of progress compressed into one or two years. In biology, single models can now jointly predict protein binding, toxicity, and metabolism, positioning vertically integrated AI firms to become multi-trillion-dollar biopharma leaders over the next decade. Because 15-year clinical trials and regulatory inertia keep approval counts flat despite soaring R&D budgets, near-term adoption is clustering around orphan drugs and DIY biohacking, where patients feed personal genomics and imaging into AI models and order high-purity candidate molecules synthesized to order in China.",
+        "Physical AI is hitting a similar tipping point as real-world robotics deployments scaled over the past six months, recent versions of Astra demonstrated quick autonomous driving, and reasoning models taught themselves to operate robotic arms in 30 minutes. Foundation models are also collapsing hardware barriers, turning a single prompt into a 3D-printable CAD file with zero design background and paving the way for hardware-software co-design around semiconductor bottlenecks like wafer capacity and HBM memory. Yet the arrival of autonomous agent swarms (which Elad joked should be rebranded as agent teams) brings an urgent cybersecurity wave as adversaries run open-source and abliterated models at swarm speed to find bugs faster than enterprises can patch. Surviving this shift will require a sweeping DevSecOps overhaul, oversight layers watching internal agents, and wider adoption of formal software verification akin to Lean in mathematics.",
+        "On recursive self-improvement (RSI), weak RSI is effectively already underway with AI generating around 90% of code and proposing experiments, whereas true RSI requires four stricter criteria: each iteration must use less compute, finish faster, achieve higher accuracy, and loop continuously. Outside the frontier, however, 99% of people will likely experience AI over the next year or two as little more than a handy assistant, while a self-selecting 1% of individuals and AI-native startups ride an exponential productivity curve over linear competitors. That 99-to-1 sorting will split incumbent corporations and startups alike, though with most major AI labs now publicly traded, anyone can at least participate financially in the shift."
+      ],
+      "links": [
+        { "label": "YouTube · No Priors", "url": "https://www.youtube.com/watch?v=mWmSEsssR9Y" }
+      ]
+    }
+  ]
+}
