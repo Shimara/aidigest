@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T09:02:06+01:00",
+  "headlineCs": "Aaron Levie o hořké lekci architektury agentů, desetiletý server Hacker News pro 70 milionů návštěv, práce v Claude Projects a portfolio návod od Zary Zhang",
+  "headlineEn": "Aaron Levie on the agent bitter lesson, Hacker News serving 70M visits on a 10-year-old box, Claude Projects vs. deep work, and Zara Zhang's portfolio walkthrough",
+  "highlights": [
+    {
+      "cs": "Aaron Levie upozorňuje na krátkou životnost agentního scaffoldingu (3 až 6 měsíců) a radí bez sentimentu zahazovat berličky, jakmile je překoná novější model.",
+      "en": "Aaron Levie warned that agent scaffolding has a 3-to-6-month half-life, urging teams to drop obsolete crutches without sentimentality as models improve."
+    },
+    {
+      "cs": "Swyx připomněl, že jednoserverová architektura Hacker News na FreeBSD a procesorech Intel Xeon se za 10 let nezměnila a dnes odbaví 70 milionů návštěv denně od lidí i agentů.",
+      "en": "Swyx highlighted that Hacker News still runs on the same 10-year-old single-box FreeBSD and Intel Xeon setup, now handling 70 million daily visits from humans and agents."
+    },
+    {
+      "cs": "Peter Yang rozlišil Claude Projects pro paralelní vývoj aplikací oproti hluboké znalostní práci v jednom vlákně a Zara Zhang zveřejnila návod na aktualizaci portfolia i ukázku dashboardu v Muse.",
+      "en": "Peter Yang contrasted Claude Projects for multi-feature app coding against single-thread knowledge work, while Zara Zhang published a holiday portfolio walkthrough and a Muse dashboard demo."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-levie-2026-12-28",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-28T04:00:39.000Z",
+      "cs": "Popsal takzvanou hořkou lekci u AI agentů: poločas rozpadu pomocné vrstvy (scaffolding), která má agenty dělat spolehlivějšími, nemá v historii technologií obdoby. Architektura agentů se dnes zásadně mění každých 3 až 6 měsíců, protože nové schopnosti modelů rychle odstraňují potřebu dřívějších berliček. Zatímco před dvěma lety týmy trávily většinu času tím, jak agenty co nejvíce omezit, dnes je cílem pravý opak: výrazně rozšiřovat, co všechno dokáže agent bezpečně zvládnout. Nejlepší strategií je proto vysoce flexibilní architektura bez jakékoli sentimentality k dřívějším řešením a okamžité odstranění prvků, které nový model učinil zbytečnými.",
+      "en": "Highlighted the 'agent bitter lesson,' noting that the half-life of scaffolding built to make agents effective is unlike anything previously seen in tech. Because new model capabilities quickly erase the need for earlier crutches, agent architectures are fundamentally changing every 3 to 6 months. Two years ago, teams spent most of their time constraining agents to follow narrow paths, whereas today the goal is the exact opposite: dramatically expanding what agents can safely do. The winning approach is a highly flexible architecture with zero sentimentality for prior design choices, dropping months or years of scaffolding the moment a stronger model renders it counterproductive.",
+      "links": [
+        { "label": "Hořká lekce u agentního scaffoldingu", "url": "https://x.com/levie/status/2137398295471509893" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-28",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-27T22:29:46.000Z",
+      "cs": "Upozornil, že jednoserverová architektura Hacker News se za posledních 10 let nijak nezměnila a přesto dnes zvládá 70 milionů návštěv denně od lidí i AI agentů. Celý provoz přitom stále stojí na jediném stroji s procesory Intel Xeon E5-2637 v4 na 3,50 GHz (dvě patice po čtyřech jádrech se dvěma vlákny na jádro) a operačním systémem FreeBSD. Pro ukládání dat server využívá zrcadlené SSD disky a pro logy zrcadlené klasické magnetické disky se souborovým systémem UFS.",
+      "en": "Pointed out that Hacker News has kept its single-box architecture completely unchanged over the last 10 years while now serving 70 million visits per day from both humans and AI agents. The machine runs FreeBSD/SMP on dual 4-core Intel Xeon E5-2637 v4 CPUs at 3.50 GHz (with two hardware threads per core). Storage relies on mirrored SSDs for data alongside mirrored magnetic drives running UFS for logs.",
+      "links": [
+        { "label": "Desetiletá architektura Hacker News zvládá 70M návštěv denně", "url": "https://x.com/swyx/status/2137315027711643712" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-28",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-28T03:43:34.000Z",
+      "cs": "Zhodnotil, že funkce Claude Projects skvěle funguje při programování aplikací a her, protože umožňuje pracovat na více funkcích souběžně. Pro hlubší znalostní práci mu ale tolik nesedí, jelikož u ní potřebuje jít do detailu v jednom konkrétním vlákně. V dalším příspěvku se ostře ohradil proti hráčům na Redditu, kteří tvrdí, že AI nedokáže vytvořit nic dobrého, a označil takové popírání za zpátečnické.",
+      "en": "Shared that Claude Projects works well for coding apps and games because it lets builders work across multiple features in parallel. However, he is less sold on it for knowledge work, where he often prefers going deep inside a single thread. In a separate post, he pushed back against gamers on Reddit claiming AI cannot create anything good, calling that level of denial luddite.",
+      "links": [
+        { "label": "Claude Projects pro kódování vs. znalostní práci", "url": "https://x.com/petergyang/status/2137393998381953215" },
+        { "label": "Reakce na kritiku AI tvorby mezi hráči na Redditu", "url": "https://x.com/petergyang/status/2137339572547883505" }
+      ]
+    },
+    {
+      "id": "x-zarazhangrui-2026-12-28",
+      "type": "x",
+      "author": "Zara Zhang",
+      "role": "Builder",
+      "handle": "zarazhangrui",
+      "timestamp": "2026-12-28T00:38:02.000Z",
+      "cs": "Sdílela kompletní návod krok za krokem, jak si upravila vlastní portfolio, pro každého, kdo se do aktualizace svého webu pouští během svátků. Zároveň natočila video v japonštině, ve kterém představuje přehledný a praktický dashboard vytvořený v nástroji Muse.",
+      "en": "Shared a complete walkthrough of how she updated her personal portfolio for anyone refreshing theirs over the holidays. She also recorded a video in Japanese showcasing a handy dashboard she built using Muse.",
+      "links": [
+        { "label": "Návod na aktualizaci portfolia o svátcích", "url": "https://x.com/zarazhangrui/status/2137260966073315378" },
+        { "label": "Ukázka dashboardu vytvořeného v Muse (japonsky)", "url": "https://x.com/zarazhangrui/status/2137347308090184089" }
+      ]
+    }
+  ]
+}

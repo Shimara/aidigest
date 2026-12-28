@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-27T09:01:00+01:00",
+  "updatedAt": "2026-12-28T09:02:06+01:00",
   "days": [
+    {
+      "date": "2026-12-28",
+      "headlineCs": "Aaron Levie o hořké lekci architektury agentů, desetiletý server Hacker News pro 70 milionů návštěv, práce v Claude Projects a portfolio návod od Zary Zhang",
+      "counts": {
+        "x": 4,
+        "podcasts": 0,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-27",
       "headlineCs": "Aaron Levie vysvětluje 20x rozdíl ve výkonu agentních týmů, Guillermo Rauch varuje před pastí produkčního kódu, Thariq sdílí anti-slop prompt a Goodfire v Latent Space odhaluje ladění tréninku přes aktivace",
