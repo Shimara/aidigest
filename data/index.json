@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-28T09:02:06+01:00",
+  "updatedAt": "2026-12-29T09:02:00+01:00",
   "days": [
+    {
+      "date": "2026-12-29",
+      "headlineCs": "Aaron Levie o převrácení vývoje softwaru, debata kolem důvěry vývojářů u Anthropicu, hlasové workflow v Dot a Skydive proti prokrastinaci",
+      "counts": {
+        "x": 8,
+        "podcasts": 0,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-28",
       "headlineCs": "Aaron Levie o hořké lekci architektury agentů, desetiletý server Hacker News pro 70 milionů návštěv, práce v Claude Projects a portfolio návod od Zary Zhang",

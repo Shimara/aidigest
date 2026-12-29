@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T09:02:00+01:00",
+  "headlineCs": "Aaron Levie o převrácení vývoje softwaru, debata kolem důvěry vývojářů u Anthropicu, hlasové workflow v Dot a Skydive proti prokrastinaci",
+  "headlineEn": "Aaron Levie on software bottlenecks inverting, developer trust backlash at Anthropic, Dot voice workflows, and Skydive for admin",
+  "highlights": [
+    {
+      "cs": "Aaron Levie upozorňuje, že se za necelý rok celý vývoj softwaru převrátil: psaní kódu je nejrychlejší část práce a hlavními úzkými hrdly se stávají produktové plánování a bezpečné doručení k zákazníkům.",
+      "en": "Aaron Levie noted that software creation has inverted in under a year: writing code is now the fastest step, leaving product planning and safe, reliable delivery as the two major bottlenecks."
+    },
+    {
+      "cs": "Peter Yang, Swyx, Amjad Masad a Thibault Sottiaux komentují ztrátu vývojářské důvěry kolem kontroverzního kroku Anthropicu a ekonomiku placených AI produktů, zatímco OpenAI stihlo reset limitů do 16:00 PST.",
+      "en": "Peter Yang, Swyx, Amjad Masad, and Thibault Sottiaux weighed in on developer trust erosion around Anthropic's recent shift and paid products tracking users, while OpenAI shipped its promised reset by 4pm PST."
+    },
+    {
+      "cs": "Thariq a Nan Yu popsali praktické zkušenosti s agenty OpenAI: hlasové procházky s Dotem pro rozbíhání úkolů, upřímnou zpětnou vazbu modelu i nasazení nástroje Skydive na odkládanou administrativu.",
+      "en": "Thariq and Nan Yu shared hands-on workflows with OpenAI tools, from voice-calling Dot on city walks to spin off work and get candid answers, to using Skydive to clear overdue computer admin."
+    },
+    {
+      "cs": "Peter Yang dal za vzor strategii japonského maskota Kumamon pro éru AI klonování a Zara Zhang ukázala virální web pro tisk 2026 Wrapped jako účtenky vytvořený v Pomelu se 180 tisíci zhlédnutími na Instagramu.",
+      "en": "Peter Yang pointed to Japan's Kumamon mascot as an IP lesson for an era when AI can clone anything, and Zara Zhang showcased a Pomelo-built site printing 2026 Wrapped as a receipt that hit 180k Instagram views."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-levie-2026-12-29",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-29T06:06:56.000Z",
+      "cs": "Po 25 letech v softwarovém oboru sleduje, jak se během necelého roku celý proces tvorby aplikací obrátil naruby. Dříve bylo hlavním omezením samotné psaní kódu, takže realizace nikdy nemohla předběhnout návrh a plánování. Dnes se naopak kódování stává nejrychlejší fází a největšími úzkými hrdly jsou jednak schopnost včas určit správné a soudržné funkce pro zákazníky, jednak bezpečné, zabezpečené a spolehlivé doručení produktu do ostrého provozu. Produktový management proto musí zrychlit zhruba desetkrát, design systémy získávají cenu zlata a infrastruktura pro testování, code review, bezpečnost i produktový marketing se musí zásadně přestavět na rychlost agentů.",
+      "en": "After 25 years in software, he observed that the entire software creation model has flipped in less than a year. Historically, coding difficulty was the bottleneck so shipping could never outrun design and planning, whereas writing code is now becoming the fastest step. Two new bottlenecks are taking over: knowing the right, coherent things to build ahead of coding, and delivering products safely, securely, and reliably into production. Product management must move roughly 10x faster, design systems become critical so UX does not stall teams, and testing, code review, security, and release marketing all have to be rebuilt for agent speed.",
+      "links": [
+        { "label": "Jak AI agenti převrátili úzká hrdla vývoje softwaru", "url": "https://x.com/levie/status/2137792466636152922" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-29",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-29T01:05:30.000Z",
+      "cs": "Vyzval vedení Anthropicu zodpovědné za poslední spornou změnu, aby naslouchalo dlouholetým zastáncům přístupu developer-first a uvědomilo si, kolik důvěry mezi vývojáři firma ztratila. Značka je podle něj klíčové aktivum, jehož ochrana začíná pokorou a ochotou naslouchat zpětné vazbě. V druhém příspěvku připomněl japonského maskota Kumamon z roku 2010, jehož bezplatné licencování firmám na žádost přineslo od roku 2011 prodeje za zhruba 11 miliard dolarů. V době, kdy AI dokáže okopírovat cokoli, může být nejchytřejší strategií umožnit ostatním vaše IP se schválením šířit dál.",
+      "en": "Urged the Anthropic leaders behind a controversial rollout to listen to veteran developer-first advocates and recognize how much trust they have lost among developers beyond X. He emphasized that brand is a vital asset protected through humility, listening, and responding thoughtfully. In another post, he cited Japan's Kumamon mascot from 2010, whose free commercial licensing with approval helped generate roughly $11B in product sales since 2011. In an era when AI can clone anything, letting others spread your IP with your approval may be the strongest move.",
+      "links": [
+        { "label": "Ztráta důvěry vývojářů u Anthropicu a hodnota značky", "url": "https://x.com/petergyang/status/2137716606306504907" },
+        { "label": "Příběh maskota Kumamon jako strategie IP v éře AI", "url": "https://x.com/petergyang/status/2137685989682475266" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-29",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-28T23:28:32.000Z",
+      "cs": "Poznamenal, že obrat v náladě kolem Anthropicu mezi lety 2025 a 2026 by měl být na příštích deset let zařazen do příloh případových studií na Harvard Business School. Ačkoliv část aktuálních reakcí považuje za přehnanou, celkový sentiment komunity je podle něj jednoznačný a řadu problémů si firma zavinila vlastními zbytečnými chybami.",
+      "en": "Observed that the 2025 vs. 2026 vibe shift around Anthropic belongs in Harvard Business School case study appendices for the next decade. While he believes parts of the backlash are an overreaction, he noted the negative sentiment is real and several missteps were clear self-inflicted own goals.",
+      "links": [
+        { "label": "Obrat nálady kolem Anthropicu mezi lety 2025 a 2026", "url": "https://x.com/swyx/status/2137692204474978510" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-29",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-28T16:20:27.000Z",
+      "cs": "Ostře zkritizoval posun v obchodním modelu velkých technologických firem. Zatímco předchozí generace Big Techu sbírala o uživatelích data výměnou za bezplatné služby, nová vlna podle něj uživatele sleduje a zároveň si za samotný produkt nechává platit. Dodal, že přijmout takovou dohodu vyžaduje naprostou ztrátu sebeúcty.",
+      "en": "Criticized the evolving business model of modern Big Tech platforms. He pointed out that while the previous generation collected data on users in exchange for a free product, the new wave spies on users while also making them pay for it. He argued that accepting such a deal requires having no self-respect.",
+      "links": [
+        { "label": "Kritika placených produktů se sběrem dat uživatelů", "url": "https://x.com/amasad/status/2137584473013453165" }
+      ]
+    },
+    {
+      "id": "x-thsottiaux-2026-12-29",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-28T23:03:48.000Z",
+      "cs": "Potvrdil, že se tým OpenAI držel původního plánu a doručil slíbený sváteční reset limitů nejpozději do 16:00 pacifického času. Oznámení doprovodil ironickou narážkou na to, že místo vydání „spywaru“ raději dodrželi scénář, čímž si příspěvek vysloužil přes 52 tisíc lajků.",
+      "en": "Confirmed that the OpenAI team stuck to its plan and shipped the promised holiday usage limit reset by 4pm PST. He framed the update with a viral jab that they considered shipping some spyware before sticking to the script, drawing more than 52,000 likes.",
+      "links": [
+        { "label": "Doručení resetu limitů do 16:00 PST a narážka na spyware", "url": "https://x.com/thsottiaux/status/2137685978311720999" }
+      ]
+    },
+    {
+      "id": "x-trq212-2026-12-29",
+      "type": "x",
+      "author": "Thariq",
+      "role": "OpenAI, formerly Claude Code at Anthropic",
+      "handle": "trq212",
+      "timestamp": "2026-12-29T04:22:35.000Z",
+      "cs": "Popsal své oblíbené hlasové workflow, kdy si při procházkách po městě telefonuje se svým agentem Dot, probírá s ním nápady a na konci hovoru jej nechá samostatně rozběhnout práci nebo sepsat poznámky. V samostatném příspěvku vyzdvihl řešení využívající iOS kompatibilní runtime přímo v prohlížeči, díky němuž vývojáři vůbec nemusejí používat Xcode.",
+      "en": "Shared his favorite voice workflow of calling his Dot while walking around the city, talking through ideas, and having it spin off background work or write notes once the walk ends. In a separate post, he highlighted a project using an iOS-compatible runtime directly in the browser so builders can avoid using Xcode altogether.",
+      "links": [
+        { "label": "iOS kompatibilní runtime v prohlížeči bez nutnosti Xcode", "url": "https://x.com/trq212/status/2137766204886409402" },
+        { "label": "Hlasové procházky s Dotem pro zadávání práce a poznámky", "url": "https://x.com/trq212/status/2137611137617400167" }
+      ]
+    },
+    {
+      "id": "x-thenanyu-2026-12-29",
+      "type": "x",
+      "author": "Nan Yu",
+      "role": "Codex at OpenAI, previously Linear",
+      "handle": "thenanyu",
+      "timestamp": "2026-12-29T04:41:18.000Z",
+      "cs": "Označil nástroj Skydive za nejlepší lék proti prokrastinaci, protože mu stačí zadat jakoukoliv otravnou počítačovou administrativu, kterou člověk dlouho odkládal. Zároveň ocenil u svého agenta Dot okamžiky, kdy odpověď začne slovem „upřímně...“ a bez příkras mu řekne tvrdou pravdu, což podle něj působí dobře sladěně.",
+      "en": "Called Skydive the greatest anti-procrastination tool, noting that whatever tedious computer-based admin a user has been putting off can simply be handed to Skydive. He also appreciated when his Dot starts an answer with \"honestly...\" and delivers the hard truth, saying it feels genuinely aligned.",
+      "links": [
+        { "label": "Skydive proti prokrastinaci u počítačové administrativy", "url": "https://x.com/thenanyu/status/2137770912275718454" },
+        { "label": "Upřímné odpovědi agenta Dot", "url": "https://x.com/thenanyu/status/2137764718588936513" }
+      ]
+    },
+    {
+      "id": "x-zarazhangrui-2026-12-29",
+      "type": "x",
+      "author": "Zara Zhang",
+      "role": "Builder",
+      "handle": "zarazhangrui",
+      "timestamp": "2026-12-29T05:27:04.000Z",
+      "cs": "Upozornila na povedený web vytvořený pomocí jejího designového nástroje Pomelo, který uživatelům umožňuje vytisknout si roční přehled „2026 Wrapped“ v podobě klasické papírové účtenky. Stránka se rychle stala virální na Instagramu, kde nasbírala už 180 tisíc zhlédnutí.",
+      "en": "Showcased a polished website built with her design tool Pomelo that lets users print out their \"2026 Wrapped\" as a receipt. She noted the project has gone viral on Instagram, reaching 180,000 views.",
+      "links": [
+        { "label": "Virální web pro tisk 2026 Wrapped jako účtenky přes Pomelo", "url": "https://x.com/zarazhangrui/status/2137782433961726059" }
+      ]
+    }
+  ]
+}
