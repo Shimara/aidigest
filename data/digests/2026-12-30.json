@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T09:02:00+01:00",
+  "headlineCs": "Swyx kritizuje blokující kompakci v coding agentech, Guillermo Rauch předpovídá éru softwaru skládaného na míru a Kwindla Hultman Kramer v Latent Space rozebírá fúzi Daily s Deepgramem i architekturu real-time AI",
+  "headlineEn": "Swyx calls out blocking compaction in coding agents, Guillermo Rauch sees a Gentoo-like era of personalized software, and Kwindla Hultman Kramer joins Latent Space on Deepgram acquiring Daily and real-time AI architecture",
+  "highlights": [
+    {
+      "cs": "Swyx tvrdí, že nutnou podmínkou AGI je lidská rychlost v reálném čase, a blokování vstupu při zhušťování kontextu v Codexu či Claude Code označil za antipattern, který musí v roce 2027 skončit.",
+      "en": "Swyx argued that human-level real-time intelligence is required for AGI, calling input-blocking compaction in Codex and Claude Code an antipattern that needs to die in 2027."
+    },
+    {
+      "cs": "Guillermo Rauch přirovnal budoucnost osobního computingu k Linuxu Gentoo, kde si každý nechá bezpečný software na míru sestavit coding agenty, a upozornil na nůžky mezi špičkovými inženýry a laiky.",
+      "en": "Guillermo Rauch compared personalized agent-built software to a modern Gentoo era and noted a rich-get-richer gap where seasoned systems and security engineers pull ahead with AI."
+    },
+    {
+      "cs": "Garry Tan odmítl tezi, že AI nahradí zakladatele firem, protože odstranění bariéry zdrojů a znalostí umožní mnohem více lidem proměnit vlastní řešení problému ve startup.",
+      "en": "Garry Tan rejected claims that AI makes founders obsolete, arguing that collapsing resource and intelligence bottlenecks will enable far more people to turn fixes into startups."
+    },
+    {
+      "cs": "Kwindla Hultman Kramer v Latent Space vysvětlil akvizici Daily firmou Deepgram, vznik nezávislé nadace Pipecat Foundation i to, proč produkční hlasoví agenti zatím porážejí speech-to-speech modely díky neblokující multimodelové architektuře.",
+      "en": "On Latent Space, Kwindla Hultman Kramer unpacked Deepgram's acquisition of Daily, the new Pipecat Foundation, and why non-blocking multi-model voice loops still beat end-to-end speech-to-speech models in production."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-swyx-2026-12-30",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-29T22:39:17.000Z",
+      "cs": "Prohlásil, že nutnou i postačující podmínkou AGI je lidská úroveň inteligence v reálném čase, přičemž pomalá AGI je podle něj sice umělou inteligencí, ale nikoli umělým životem. Blokování uživatelského vstupu při zhušťování kontextu v nástrojích jako Codex nebo Claude Code označil za ostudný antipattern, který musí v roce 2027 zmizet, protože vzory bot, dot a duet už problém vyřešily, jen je zatím nikdo neprosadil jako hlavní režim. Přestože se chain-of-thought uvažování v každé generaci zefektivňuje, pro běžnou populaci a soustředěnou živou spolupráci jde podle něj o slepou uličku, a nedávné novinky SkyDive, Thinky Interaction a Gemini Live proto vnímá jako velký obrat správným směrem.",
+      "en": "Asserted that human-level real-time intelligence is both a necessary and sufficient condition for AGI, adding that slow AGI is artificial intelligence but not artificial life. He called input-blocking context compaction in tools like Codex and Claude Code an embarrassment and an antipattern that must die in 2027, noting that bot, dot, and duet patterns already solve it even though nobody has committed to making them primary. While chain-of-thought and looping reasoning grow more efficient each generation, he views them as a dead end for mainstream users and live coworking, praising recent launches like SkyDive, Thinky Interaction, and Gemini Live as a big swing back in the right direction.",
+      "links": [
+        { "label": "AGI v reálném čase a konec blokující kompakce u agentů", "url": "https://x.com/swyx/status/2138042198377803999" }
+      ]
+    },
+    {
+      "id": "x-rauchg-2026-12-30",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2026-12-30T01:53:55.000Z",
+      "cs": "Přirovnal nastupující éru osobního computingu ke své zkušenosti s distribucí Gentoo Linux před více než dvaceti lety, kdy se místo hotových balíčků vše kompilovalo ze zdrojových kódů, což tehdy kvůli časové náročnosti zůstalo okrajovou záležitostí. Dnes se ale podle něj vracíme do podobné éry, kdy si na open-source základech necháme poslední vrstvu softwaru průběžně skládat, zabezpečovat a ověřovat přímo coding agenty, což bude rychlejší, osobnější a bezpečnější než důvěra v neprůhledné binárky třetích stran. V předchozím příspěvku zároveň upozornil na efekt nůžek ve prospěch špičkových odborníků: téměř všechny skutečně působivé AI výkony v systémovém inženýrství či kyberbezpečnosti dnes podle něj doručují zkušení inženýři, zatímco laici narážejí na poslední míli výkonu a použitelnosti.",
+      "en": "Compared the emerging era of personal computing to switching to Gentoo Linux over 20 years ago, when compiling everything from source eventually stalled outside a niche because of the time cost. Today, he believes we are entering a similar phase where coding agents continuously compose, secure, and verify personalized last-mile software on top of open-source building blocks, delivering faster and safer systems than opaque third-party binaries. In an earlier post, he highlighted a rich-get-richer dynamic for experts: outside of games, 100% of the AI feats that truly impress him come from seasoned engineers in systems or cybersecurity, whereas non-experts still struggle with performance and product usability.",
+      "links": [
+        { "label": "Éra osobního softwaru skládaného coding agenty", "url": "https://x.com/rauchg/status/2138091180613398757" },
+        { "label": "Proč AI nejvíce zvýhodňuje zkušené experty", "url": "https://x.com/rauchg/status/2138007487752372594" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2026-12-30",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2026-12-29T22:28:35.000Z",
+      "cs": "Odmítl názor, že by umělá inteligence udělala zakladatele firem zbytečnými, a zdůraznil, že jich naopak vznikne mnohem více. Dříve většinu lidí zastavil nedostatek zdrojů a inteligence potřebných k dotažení složitých problémů, kvůli čemuž řada věcí zůstávala nedořešená. Pokud vám dnes na nějakém problému záleží natolik, že ho dokážete s pomocí AI vyřešit pro sebe, jste už jen krůček od toho vyřešit ho i pro ostatní a postavit na tom startup, přičemž v souvisejícím příspěvku zároveň korigoval vytržený titulek deníku New York Times citující Alexandra Wanga.",
+      "en": "Rejected the view that AI makes founders obsolete, arguing instead that it will create far more of them. Historically, the scarcity of assembling enough resources and intelligence stopped most people from tackling hard problems, leaving them unresolved. Now, anyone who cares enough about a problem can quickly get close to fixing it themselves and turn that solution into a startup for others, a stance he reiterated while calling out an out-of-context New York Times headline quoting Alexandr Wang.",
+      "links": [
+        { "label": "Proč AI přivede na trh více zakladatelů startupů", "url": "https://x.com/garrytan/status/2138039505995419876" },
+        { "label": "Reakce na vytržený citát Alexandra Wanga v NYT", "url": "https://x.com/garrytan/status/2138036358736392320" }
+      ]
+    },
+    {
+      "id": "podcast-latent-space-2026-12-30",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Guest: Kwindla Hultman Kramer (Head of Open Source, Deepgram; Daily & Pipecat)",
+      "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+      "timestamp": "2026-12-29T21:57:06.000Z",
+      "takeawayCs": "Produkční hlasoví agenti zatím porážejí přímé speech-to-speech i uvažovací modely díky rychlým neblokujícím multimodelovým smyčkám a open-source framework Pipecat se po akvizici Daily firmou Deepgram posouvá k novému standardu real-time softwaru.",
+      "takeawayEn": "Production voice agents still outperform end-to-end speech-to-speech and reasoning models by pairing fast, non-blocking multi-model loops, and Deepgram's acquisition of Daily positions open-source Pipecat as a core standard for real-time software.",
+      "quoteCs": "Přesnost dodržování instrukcí, volání nástrojů, latence, cena, pozorovatelnost i flexibilita jsou dnes u speech-to-speech modelů stále horší než to, co dokážeme s pečlivě navrženou multimodelovou pipeline.",
+      "quoteEn": "Today, instruction following accuracy, tool calling accuracy, latency, cost, observability, and flexibility are all worse with speech-to-speech models than we can do with an engineered multi-model pipeline.",
+      "cs": [
+        "Vlnu prosincových novinek jako Google Gemini Live Duplex 1, interakční modely Thinking Machines nebo GPT Live 1.2 (API za nástrojem OpenAI Skydive běžícím na GPT 6.1 tera) označují hostitelé za návrat multimodálního a real-time computingu po éře pomalých uvažovacích agentů. Do tohoto momentu přichází zásadní spojení v infrastruktuře hlasové AI: společnost Deepgram, která má za sebou zhruba 60 miliard přepisů a 150členný obchodní tým, koupila firmu Daily ze stejného ročníku Y Combinator Winter 2016. Spoluzakladatel Daily Kwindla Hultman Kramer, jenž dříve vybudoval globální WebRTC vrstvu pro zákazníky jako Epic, Adobe, Indeed, Handshake či Mercor, se stává šéfem open source v Deepgramu. Jeho v roce 2024 otevřený framework Pipecat dnes čítá přes 200 pluginů a více než 400 přispěvatelů, standardizovaly na něj firmy AWS, Nvidia, ServiceNow, Cisco i Salesforce a v přechodném období vzniká nezávislá nadace Pipecat Foundation se zástupci konkurence u jednoho stolu. Hlasoví agenti jsou podle investorů v Silicon Valley druhým nejrychleji rostoucím monetizovatelným nasazením LLM v podnicích hned po coding agentech a zhruba třetina firem v nových ročnících YC už má hlasovou komponentu.",
+        "Přestože výzkumné laboratoře tlačí na velké modely trénované end-to-end, praxe produkčních hlasových systémů ukazuje jinou realitu. Nejpoužívanějším produkčním modelem pro hlas zůstává GPT-4.1 jako poslední rychlý ne-reasoning SOTA model před svým únorovým ukončením podpory, protože uvažovací modely zvyšují latenci a i s vypnutým přemýšlením bývají pomalejší, zatímco čisté speech-to-speech modely zatím zaostávají v přesnosti volání nástrojů i kontrole. Kvalitní hlasový systém stojí na třech pilířích: latenci s časem do prvního tokenu odpovědi na P95 pod 1 500 ms, spolehlivém volání nástrojů napříč více než 30 konverzačními tahy (například v benchmarku AIEWF-Evals) a přirozenosti včetně práce s přerušením řeči. Veřejné benchmarky přitom podle Kramera často škodí, protože reálné nasazení vyžaduje vlastní systémové evals a simulace. Namísto pouhých kaskád či jednoduchého vzoru thinker-talker prosazuje architekturu s rychlou neblokující hlasovou smyčkou a paralelně běžícími modely propojenými novým otevřeným standardem Real-Time Context Standard (RCS) a protokolem RTVI, doplněnou o dotrénované středně velké open-weights modely jako Deepgram Phone LLM na bázi Nemotron 3 nebo audio-in/text-out model od ServiceNow.",
+        "Zkušenosti z hlasových agentů podle Kramera předznamenávají přepis veškerého softwaru zaměřeného na člověka kolem pěti prvků: hlasu jako hlavního vstupu (lidé mluví třikrát rychleji, než píší, a přenášejí emoce i váhání), sub-agentů jako neustále běžících paralelních inferenčních smyček (kde hlasoví agenti řešili neblokující kompakci kontextu o rok a půl dříve než coding agenti), extrémně dlouhého kontextu, průběžného učení a generativního UI. Na lokálním hardwaru typu DGX Spark nebo Mac se sjednocenou pamětí zároveň experimentuje s chytrým plánováním tokenů přes paměťovou sběrnici, kdy například generování řeči přes model Gradium Phonon běží na CPU, aby nebrzdilo GPU pro LLM. Zároveň připomíná, že trénink specializovaných 1B až 2B audio enkodérů, dekodérů či klasifikátorů na běžné GPU nebo RTX 6000 s pomocí Claude a Codexu je dnes mnohem dostupnější než trénink velkých textových modelů."
+      ],
+      "en": [
+        "December launches including Google Gemini Live Duplex 1, Thinking Machines interaction models, and OpenAI's GPT Live 1.2 (the API behind Skydive, running on a GPT 6.1 tera model) signal a decisive swing back toward live multimodal computing after months of slow, multi-step reasoning agents. Against that backdrop, Deepgram (which has processed around 60 billion inference requests and fields a 150-person GTM team) has acquired Daily, its fellow Y Combinator Winter 2016 batchmate. Daily co-founder Kwindla Hultman Kramer, who built global WebRTC infrastructure powering Epic, Adobe, Indeed, Handshake, and Mercor, now steps in as Deepgram's Head of Open Source. Open-sourced in 2024, Daily's Pipecat orchestration framework now spans over 200 plugins and 400 contributors, serves as the standard for AWS, Nvidia, ServiceNow, Cisco, and Salesforce, and is transitioning under an independent Pipecat Foundation with competitors on its technical steering committee as enterprise voice becomes the second fastest-growing commercial LLM category behind coding agents.",
+        "While frontier labs favor end-to-end training, Kramer explained why engineered multi-model pipelines still win in production today. GPT-4.1 remains the most widely deployed voice model ahead of its February end-of-life because reasoning models add token overhead and latency, while current speech-to-speech models lag in instruction following, tool-calling accuracy, cost, and observability. Building natural voice agents requires hitting three targets: P95 time-to-first-answer-token under 1,500 milliseconds, coherent multi-turn tool calling across 30+ turns as tested in AIEWF-Evals, and fluid interruption handling across noisy audio environments. Rather than relying on brittle public benchmarks or simple cascades, teams are building custom simulation evals and moving toward non-blocking voice loops paired with asynchronous models via the new open Real-Time Context Standard (RCS) and RTVI, alongside post-trained open-weights models like Deepgram's Nemotron 3-based Phone LLM and ServiceNow's audio-in, text-out model.",
+        "Kramer outlined five building blocks set to reshape human-facing software: voice-first input (since humans speak roughly three times faster than they type while conveying rich disfluencies and emotion), sub-agents running as parallel inference loops (where voice builders solved non-blocking compaction 18 months before coding tools), ultra-long context memory, continual learning, and generative UI. On unified-memory hardware such as Nvidia's DGX Spark or Macs, memory bandwidth is the main bottleneck, prompting custom token scheduling and CPU-offloaded TTS models like Gradium's Phonon to keep GPU voice loops fast. He added that training specialized 1B to 2B audio encoders, decoders, or classifiers on consumer GPUs or cloud RTX 6000s with Claude or Codex remains far more accessible than frontier text training."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
