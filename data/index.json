@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-30T09:02:00+01:00",
+  "updatedAt": "2026-12-31T11:25:00+01:00",
   "days": [
+    {
+      "date": "2026-12-31",
+      "headlineCs": "Thibault Sottiaux se omlouvá za chaos kolem limitů v OpenAI, Swyx kritizuje detektor AI textu Pangram, Aaron Levie popisuje obrat práce v kódu a Dhruv Parthasarathy v Latent Space rozebírá AI agenty v americkém zdravotnictví",
+      "counts": {
+        "x": 7,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2026-12-30",
       "headlineCs": "Swyx kritizuje blokující kompakci v coding agentech, Guillermo Rauch předpovídá éru softwaru skládaného na míru a Kwindla Hultman Kramer v Latent Space rozebírá fúzi Daily s Deepgramem i architekturu real-time AI",

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T11:25:00+01:00",
+  "headlineCs": "Thibault Sottiaux se omlouvá za chaos kolem limitů v OpenAI, Swyx kritizuje detektor AI textu Pangram, Aaron Levie popisuje obrat práce v kódu a Dhruv Parthasarathy v Latent Space rozebírá AI agenty v americkém zdravotnictví",
+  "headlineEn": "Thibault Sottiaux apologizes for OpenAI rate limit chaos, Swyx calls out Pangram AI detection, Aaron Levie tracks coding's time inversion, and Commure CTO Dhruv Parthasarathy joins Latent Space on healthcare agents",
+  "highlights": [
+    {
+      "cs": "Thibault Sottiaux z OpenAI se omluvil za prosincovou smršť vydání od GPT-6.3 Astra po Skydive i za zmatek kolem ručních resetů rate limitů a přiznal, že hned po oznámení posledního resetu v roce naplánoval ještě jeden.",
+      "en": "OpenAI's Thibault Sottiaux apologized for the chaotic December release wave from GPT-6.3 Astra to Skydive and manual rate limit resets, admitting he had already scheduled another reset right when announcing the last one of the year."
+    },
+    {
+      "cs": "Swyx zkritizoval detektor AI textu Pangram za vysokou chybovost a varoval před šikanou autorů na základě marketingových slibů o 100% jistotě na úrovni jednotlivých vět.",
+      "en": "Swyx slammed the Pangram AI text detector for a high false positive rate and warned against harassing writers over marketing claims of 100% sentence-level detection confidence."
+    },
+    {
+      "cs": "Aaron Levie upozornil, že programátoři se už nechtějí vracet ke starému způsobu práce, protože AI obrátila poměr nudné rutiny a zajímavého řešení problémů, přičemž stejný posun hlásí i lékaři, architekti a právníci.",
+      "en": "Aaron Levie noted that few expert coders want to go back to the old way of working now that AI has inverted rote work vs. problem-solving, with doctors, architects, and lawyers reporting similar shifts."
+    },
+    {
+      "cs": "Dhruv Parthasarathy z Commure v podcastu Latent Space popsal, jak AI agenti vyřizují 70 % odvolání u pojišťoven a 90 % kontrol nároků v portálech i proč s AI prudce roste cena špatného produktového rozhodnutí.",
+      "en": "On Latent Space, Commure CTO Dhruv Parthasarathy detailed how agents now write 70% of insurance appeals and handle 90% of portal claim checks, while raising the cost of building in the wrong direction."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-thsottiaux-2026-12-31",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-31T04:13:28.000Z",
+      "cs": "Omluvil se vývojářům za nedostatečnou transparentnost kolem nabité prosincové vlny novinek, kdy OpenAI během několika týdnů vydalo GPT-6.3 Astra, nativní porozumění audiu a videu, Persistent mode v Codexu, Skydive, GPT-Live-1.2 i GPT-Ada. Přiznal, že po poskytnutí trojnásobných limitů na model Astra opakovaně ručně zasahoval do jejich resetování a na základě logů potvrdil, že rate limit fungoval přesně podle plánu, dokud jej sám nevypnul. Zdůraznil, že vývojáři by neměli zapínat notifikace na X jen proto, aby věděli, kdy mohou jít spát, a s nadsázkou dodal, že už ve chvíli oznámení posledního letošního resetu měl naplánovaný další.",
+      "en": "Apologized to developers for the lack of transparency around OpenAI's intense December shipping spree, which packed GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2, and GPT-Ada into just a few weeks. After reviewing the logs, he confirmed the 3x Astra rate limit worked as intended until he personally disabled it and manually triggered resets. Arguing that developers should not have to turn on X notifications just to know if they can go to bed, he wryly admitted that he had already scheduled one more reset at the very moment he announced the last reset of the year.",
+      "links": [
+        { "label": "Omluva za prosincový chaos a ruční resety limitů v OpenAI", "url": "https://x.com/thsottiaux/status/2138488687654748540" }
+      ]
+    },
+    {
+      "id": "x-swyx-2026-12-31",
+      "type": "x",
+      "author": "Swyx",
+      "role": "Smol AI, Cognition, Temporal, AI Engineer & Latent Space",
+      "handle": "swyx",
+      "timestamp": "2026-12-31T02:05:02.000Z",
+      "cs": "Ostře se ohradil proti detektoru AI textu Pangram, který podle něj vykazuje šokujícím způsobem vysokou míru falešných poplachů, přestože inzeruje stoprocentní detekci na úrovni jednotlivých vět. Připomněl, že k takové jistotě je nutné nashromáždit mnohem více entropie a znát předem konkrétní model, a dodal, že někteří autoři píšou tolik, až se jejich stylu začne podobat samotná AI, nikoli naopak. V samostatném příspěvku zároveň zveřejnil finální témata přednášek pro první konferenci AI Engineer v Londýně v roce 2027, mezi nimiž nechybí evals, bezpečnost, Context (MCP), Outcome Engines, verifikovatelné systémy či modely System One.",
+      "en": "Pushed back against the Pangram AI text detector, warning that it suffers from a shockingly high false positive rate despite marketing sentence-level detection with 100% confidence. He pointed out the entropy needed for such certainty even if the underlying model is known in advance, arguing that some prolific writers simply produce so much text that AI ends up sounding like them rather than the other way around. Separately, he finalized the track themes for the first AI Engineer Summit of 2027 in London, spanning evals, graphs, security, frontier and sovereign AI, MCP context, outcome engines, verifiable systems, and System One models.",
+      "links": [
+        { "label": "Kritika falešných poplachů u detektoru AI textu Pangram", "url": "https://x.com/swyx/status/2138456364330443216" },
+        { "label": "Témata první konference AI Engineer 2027 v Londýně", "url": "https://x.com/swyx/status/2138431656059109403" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2026-12-31",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2026-12-31T01:13:15.000Z",
+      "cs": "Poznamenal, že pro většinu běžných uživatelů nemusí být surová inteligence modelu tak důležitým parametrem, jak se v oboru často předpokládá. Podle jeho zkušenosti dá většina lidí přednost AI s dostatečně dobrou inteligencí a výrazně příjemnou osobností.",
+      "en": "Observed that for most everyday users, raw model intelligence is likely less important than industry insiders assume. In his view, most people prefer an AI that pairs good-enough intelligence with an engaging, standout personality.",
+      "links": [
+        { "label": "Proč běžní uživatelé preferují osobnost AI před čistou inteligencí", "url": "https://x.com/petergyang/status/2138443332359700723" }
+      ]
+    },
+    {
+      "id": "x-realmadhuguru-2026-12-30",
+      "type": "x",
+      "author": "Madhu Guru",
+      "role": "Sr Director, AI at Meta (prev. Google)",
+      "handle": "realmadhuguru",
+      "timestamp": "2026-12-30T23:18:45.000Z",
+      "cs": "Jako raný ukazatel dopadu AI na zdravotnictví označil kvalitu otázek, s nimiž pacienti přicházejí k lékařům po předchozí konzultaci svých potíží s AI. Na dvou vlastních nedávných vyšetřeních přinesl podklady připravené pomocí AI a oba lékaři označili část navržených hypotéz za věrohodné, ocenili kreativitu doporučených testů a vyžádali si jeho poznámky pro další postup. Dodal, že měřitelný dopad na celkové zdraví populace bude trvat déle, protože současná vlna adopce se odehrává především v přípravě pacientů, debatách v ordinaci a diagnostickém hledání.",
+      "en": "Suggested that a leading indicator of AI's impact on healthcare is the depth, breadth, and rigor of questions patients bring to doctors after researching conditions with AI. Sharing his own experience across two recent appointments, he noted that both physicians found several AI-assisted hypotheses plausible, appreciated the suggested tests, and asked for his detailed notes to follow up. Because adoption is still early, he expects near-term impact to show up in patient preparation, clinical conversations, and diagnostic exploration before scaled health outcomes can be measured.",
+      "links": [
+        { "label": "Jak příprava pacientů pomocí AI mění návštěvy u lékaře", "url": "https://x.com/realmadhuguru/status/2138414517575107061" }
+      ]
+    },
+    {
+      "id": "x-danshipper-2026-12-30",
+      "type": "x",
+      "author": "Dan Shipper",
+      "role": "CEO at Every",
+      "handle": "danshipper",
+      "timestamp": "2026-12-30T14:00:04.000Z",
+      "cs": "Oznámil výroční hodnocení svých předpovědí pro AI v roce 2026 a rozebral, co mu vyšlo a v čem se zmýlil. Mezi hlavními tématy zmiňuje rok agent-native softwaru, AI předplatná jako nový datový tarif, nepovedenou predikci kolem Cursoru, odchod knowledge workerů z terminálu či virální úspěch nástroje Proof, který se proměnil v benchmark magazínu Every. Zároveň otevírá koncept malých týmů složených z jednoho „piráta“ a jednoho architekta, srovnání jednoho firemního agenta proti osobním agentům i situace, kdy AI vytváří více práce namísto masové nezaměstnanosti.",
+      "en": "Published a year-end grading of the AI predictions he made a year ago for 2026, breaking down what he got right and where he missed. The episode covers 2026 as the year of agent-native software, AI subscriptions acting as the new phone data plan, a Cursor prediction he got wrong, knowledge workers leaving the terminal, and Proof going viral before becoming an Every benchmark. He also revisits two-slice teams pairing one pirate with one architect, why one company agent beats personal agents for everyone, and how AI generates more work rather than mass unemployment.",
+      "links": [
+        { "label": "Vyhodnocení předpovědí pro AI v roce 2026", "url": "https://x.com/danshipper/status/2138273921585774879" }
+      ]
+    },
+    {
+      "id": "x-amasad-2026-12-30",
+      "type": "x",
+      "author": "Amjad Masad",
+      "role": "CEO at Replit",
+      "handle": "amasad",
+      "timestamp": "2026-12-30T08:16:54.000Z",
+      "cs": "Prohlásil, že část lidí pracujících v oboru AI zastává otevřeně misantropické postoje, což byl jeden z hlavních důvodů, proč se nedávno veřejně zastal šéfa NVIDIE Jensena Huanga. Huanga popsal jako jednoho z mála lídrů, kteří věří, že AI má být nástrojem pod lidskou kontrolou dostupným pro každého a že AI safety představuje řešitelný technický problém. Dodal, že z Huanga se stal obětní beránek právě proto, že podobně nepřátelsky vůči lidem je podle něj naladěn i politický establishment.",
+      "en": "Argued that many people working in AI hold explicitly misanthropic views, explaining why he recently came to the defense of NVIDIA CEO Jensen Huang. He praised Huang as one of the few leaders who views AI as a tool under human control that should be accessible to everyone and treats AI safety as a solvable technical problem. In his view, Huang was singled out as a scapegoat because the political establishment shares that misanthropic alignment.",
+      "links": [
+        { "label": "Obhajoba Jensena Huanga a debata o AI pod kontrolou lidí", "url": "https://x.com/amasad/status/2138187559565971732" }
+      ]
+    },
+    {
+      "id": "x-levie-2026-12-30",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-30T06:33:37.000Z",
+      "cs": "Upozornil, že v programování dnes jen těžko najdete zkušené odborníky, kteří by se chtěli vrátit ke starému způsobu práce bez AI. Zatímco dříve vývojáři trávili většinu času zdlouhavou rutinou místo zajímavého řešení problémů, dnes se tento poměr téměř obrátil a zpětná vazba od zákazníků se zkrátila z měsíců na dny. Přestože tento efekt neplatí v každé profesi stejně, podobné zkušenosti podle něj hlásí také lékaři, architekti a právníci, jejichž práce rovněž obsahuje obrovské množství nezáživné operativy.",
+      "en": "Noted that coding is one profession where it is hard to find experts who want to go back to the pre-AI way of working. Previously, most engineering time went into tedious, necessary tasks with little direct customer value rather than interesting problem-solving, whereas that split has now nearly inverted and customer feedback loops have shrunk from months to days. While not every profession sees the same gain, he has heard similar anecdotes from doctors, architects, and lawyers whose jobs also involve heavy rote and long-tail work.",
+      "links": [
+        { "label": "Jak AI obrátila poměr rutiny a tvůrčí práce nejen v programování", "url": "https://x.com/levie/status/2138161568659677228" }
+      ]
+    },
+    {
+      "id": "podcast-latent-space-2026-12-30",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Guest: Dhruv Parthasarathy (Co-founder & CTO, Commure)",
+      "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+      "timestamp": "2026-12-30T22:38:12.000Z",
+      "takeawayCs": "AI agenti v americkém zdravotnictví už samostatně píšou 70 % odvolání proti zamítnutým pojistným nárokům a mění i fungování softwarových týmů, kde mnohem vyšší rychlost vývoje prudce zvyšuje cenu špatného návrhu.",
+      "takeawayEn": "AI agents in US healthcare already draft 70% of insurance appeals and handle 90% of portal claim checks, while faster AI coding forces engineering teams to invest heavily in upfront design because bad decisions scale much faster.",
+      "quoteCs": "Můžete se rozběhnout úplně špatným směrem mnohem rychleji a agresivněji. Cena špatných rozhodnutí tak dramaticky vzrostla.",
+      "quoteEn": "You can run in a direction, which might be the totally wrong direction, way faster and way more aggressively. So the cost of bad decisions has also gone way, way up.",
+      "cs": [
+        "Společnost Commure původně vznikla před téměř deseti lety pod názvem Athelas s cílem nasadit konvoluční neuronové sítě do medicínského hardwaru. Tým tehdy sestrojil domácí mikroskop s certifikací FDA, který z kapky krve počítal krevní obraz například onkologickým pacientům po chemoterapii ohroženým neutropenií. Při prodeji do menších klinik ale zakladatelé zjistili, že lékaře mnohem víc než další přístroje brzdí chaotický proces proplácení výkonů. Postupně proto vybudovali vlastní fakturační systém, dokumentaci i EHR a v říjnu 2023 se spojili s firmou Commure z inkubátoru General Catalyst, která mířila na velké nemocniční sítě typu HCA nebo Jefferson Hospital. Spojení vyžadovalo skloubit dravou kulturu pro menší praxe s podnikovým světem, rychle rozhodnout o zeštíhlení produktových řad a dodat společný úspěch hned na startu.",
+        "Americké zdravotnictví podle Dhruva Parthasarathyho funguje jako asymetrická válka mezi poskytovateli a pojišťovnami, v níž zhruba polovina osobních bankrotů souvisí s náklady na léčbu a podíl nezávislých lékařských praxí klesl mezi lety 2012 a 2024 z 60 % na 42 %. Pojišťovny provozují tisíce dílčích tarifů, v dobře řízených klinikách zamítají 15 až 20 % faktur napoprvé a někdy vyplácejí nižší než smluvní částky. První vlnou adopce AI byl ambientní zápis návštěv, který lékařům ulevil od večerního papírování, jenže jako samostatný produkt je už tento trh obsazený a pohlcený velkými platformami. Dnes se těžiště přesouvá k hlasovým agentům na recepci, zpracování příchozích faxů s doporučeními pacientů a hlavně k AI-native fakturaci. Agenti Commure aktuálně sepisují a odesílají zhruba 70 % odvolání proti zamítnutým platbám a řeší přibližně 90 % kontrol rozhodnutí v portálech pojišťoven. Telefonní automatizaci ale brzdí smluvní zákazy botů na linkách pojišťoven, takže největší přínos spočívá v tom poslat nárok bezchybně hned napoprvé. Nemocnice díky tomu nemusejí masivně propouštět, ale dokážou růst bez náboru nedostatkových specialistů na billing a přesouvají lidi na recepci a péči o pacienty.",
+        "Strategií Commure je stát se jakýmsi Applem zdravotnictví a nahradit slepenec dvaceti izolovaných nástrojů jedinou integrovanou platformou, přičemž pro polovinu trhu stojící mimo systém Epic chystá přechod na moderní EHR. Roli technologické laboratoře v praxi hraje nemocniční síť Summa Health v Ohiu, kterou koupil fond General Catalyst, aby ukázal reálnou návratnost přímo v terénu, podobně jako Anthropic používá vlastní modely pro kódování interně s deklarovaným desetinásobným zrychlením vývoje za šest měsíců. Samotný vývoj softwaru v Commure se pod vlivem AI výrazně změnil směrem k důkladnějšímu produktovému a technickému návrhu před samotným psaním kódu. Prototypy i MVP lze dnes postavit za jediný den a role vývojářů se přirozeně rozšiřují od úzkých specializací ke generalistům přes frontend, backend i design systémy. Zákaznické integrace v regulovaném prostředí už přes tři roky zajišťují týmy forward deployed engineerů, jejichž úkolem není dělat zakázkový consulting, ale zobecňovat potřeby jednotlivých nemocnic zpět do modulů sdílené platformy."
+      ],
+      "en": [
+        "Commure's path began nearly a decade ago as Athelas, building an FDA-cleared home blood-testing microscope powered by CNNs to run CBC blood counts for chemotherapy patients at risk of neutropenia. While selling to smaller practices, the founders discovered that doctors were bottlenecked far less by diagnostics hardware than by a broken healthcare billing pipeline. That pushed them to build billing, documentation, intake, and EHR software, culminating in an October 2023 merger with General Catalyst-incubated Commure to bridge mid-market clinics and giant hospital systems like HCA and Jefferson Hospital. Pulling off the merger meant uniting two distinct cultures, consolidating overlapping products quickly, securing an early collective win, and making transparent organizational decisions upfront.",
+        "Dhruv Parthasarathy framed US healthcare revenue cycles as asymmetric warfare where roughly half of personal bankruptcies stem from medical debt and independent physician practices have dropped from 60% in 2012 to 42% in 2024 as hospitals buy outpatient clinics to prevent patient leakage. Clinics face thousands of insurance sub-policies, 15% to 20% first-pass claim rejection rates even at well-run sites, and frequent underpayments. While ambient AI scribes kicked off adoption by automating clinical notes, standalone scribe startups have largely been absorbed by broader platforms. Today's buying waves center on voice intake, parsing referral faxes, and AI-native revenue cycle automation: Commure's agents now write and submit around 70% of appeals and handle roughly 90% of portal claim status checks. Because payers ban bots on phone lines by contract, the highest leverage lies in submitting clean claims upfront, letting health systems scale without hiring scarce billers and redeploy staff toward patient retention.",
+        "Aiming to become the Apple of healthcare rather than a patchwork of 20 point solutions, Commure sees the next 18 months consolidating around full EHR platforms, AI-native billing, and practice growth tools across the half of the market not running Epic. General Catalyst's ownership of Ohio's Summa Health gives the ecosystem a real-world proving ground with skin in the game, echoing how Anthropic relies heavily on its own coding models internally. Inside Commure's engineering org, AI coding has made bad bets much costlier because teams can sprint in the wrong direction far faster, prompting heavier upfront product and technical design, one-day MVPs, and broader generalist engineering roles. For more than three years, forward deployed engineers have bridged hospital CEO AI mandates with messy clinical workflows, generalizing field solutions back into Commure's core healthcare modules rather than operating as a custom consulting shop."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
