@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T09:02:00+01:00",
+  "headlineCs": "Thibault Sottiaux z OpenAI vysvětluje chybu s odesíláním Git diffů v Codexu, Aaron Levie shrnuje 9 trendů podnikové AI pro rok 2027, Garry Tan čistí GStack pomocí evals a Latent Space bilancuje rok 2026",
+  "headlineEn": "OpenAI's Thibault Sottiaux explains a Codex Git diff bug and audit, Aaron Levie maps 9 enterprise AI trends for 2027, Garry Tan trims GStack with evals, and Latent Space reviews 2026",
+  "highlights": [
+    {
+      "cs": "Thibault Sottiaux přiznal červnovou chybu v aplikaci Codex, která po tazích odesílala lokální Git diffy i při vypnuté analytice. Data zůstala nevyužitá, OpenAI funkci vyplo a spouští kompletní audit nastavení soukromí.",
+      "en": "Thibault Sottiaux disclosed a June Codex app bug that sent local Git diffs after turns even when analytics were turned off. The data went unused, the feature is now disabled, and OpenAI is running a full privacy settings audit."
+    },
+    {
+      "cs": "Aaron Levie označil kyberbezpečnost, přechod od chatu k paralelním rojům agentů a vlastní podnikové evals za hlavní hybatele adopce AI ve firmách v roce 2027.",
+      "en": "Aaron Levie named cybersecurity, the shift from chat to parallel agent swarms, and enterprise-specific evals as the defining drivers of business AI adoption in 2027."
+    },
+    {
+      "cs": "Garry Tan výrazně zredukoval sadu GStack tak, aby v kontextu zůstaly jen instrukce prokazatelně zlepšující výkon modelu oproti běhu bez skills, a sdílel svůj výchozí stack Capy + OpenClaw + GStack.",
+      "en": "Garry Tan pared down GStack using evals so only context that beats bare no-skill model runs remains, and shared his default Capy + OpenClaw + GStack software factory setup."
+    },
+    {
+      "cs": "Latent Space ve výroční epizodě spojil rozhovor Gergelyho Orosze se Swyxem o vytváření štěstí a zrodu oboru AI Engineer s bilancí 134 epizod za rok 2026 a plánem znalostní báze přes MCP.",
+      "en": "Latent Space paired Gergely Orosz's interview with Swyx on engineering luck and coining AI Engineer with a 2026 recap of 134 episodes and plans for an MCP-accessible knowledge base."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-thsottiaux-2027-01-01",
+      "type": "x",
+      "author": "Thibault Sottiaux",
+      "role": "Codex & ChatGPT at OpenAI",
+      "handle": "thsottiaux",
+      "timestamp": "2026-12-31T18:33:28.000Z",
+      "cs": "Ubezpečil uživatele Codexu, že vypnutí trénování modelů se vynucuje přímo na serveru bez ohledu na klienta a toto pravidlo nebylo porušeno. Zároveň ale po kontrole kódu s týmem přiznal červnovou chybu v aplikaci Codex, kdy větev zpracovávající lokální Git diffy po dokončení tahu obešla standardní kontroly analytiky a odesílala změny na servery i při vypnutém sběru dat, kde však zůstaly nevyužité. OpenAI problémovou funkci vypnulo, nasadilo serverové zahazování těchto událostí, refaktoruje správu nastavení proti podobným únikům a chystá kompletní audit včetně zveřejnění přesného seznamu sbírané analytiky. K tomu uživatelům na start roku 2027 nadělil plný novoroční reset limitů využití.",
+      "en": "Reassured Codex users that turning off model training is enforced server-side regardless of client signals and remained intact. However, after inspecting the codebase with his team, he disclosed a June bug in the Codex app where post-turn Git diff handling took a separate code path from regular analytics and bypassed opt-out checks, sending local code changes to servers where they went unused. OpenAI has disabled the feature, deployed a server-side change to discard those events, and is refactoring settings enforcement while running a full audit to publish the exact list of intended analytics. Separately, he kicked off 2027 with a full usage limit reset across regions.",
+      "links": [
+        { "label": "Vysvětlení chyby s Git diffy v Codexu a audit analytiky", "url": "https://x.com/thsottiaux/status/2138705110570336332" },
+        { "label": "Novoroční plný reset limitů využití pro rok 2027", "url": "https://x.com/thsottiaux/status/2138805081932001443" }
+      ]
+    },
+    {
+      "id": "x-levie-2027-01-01",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2026-12-31T17:12:50.000Z",
+      "cs": "V obsáhlém novoročním rozboru popsal hlavní směry šíření AI v podnicích pro rok 2027, kterému bude podle něj jasně dominovat kyberbezpečnost: firmy musí nejprve ochránit nové vektory útoků a bezpečně zpřístupnit agentům firemní data i nástroje bez rizika úniků. Zároveň očekává posun od chatu s 20 až 30% zrychlením k paralelním rojům agentů běžících na pozadí s 10 až 100násobným efektem, kdy se hlavními uživateli firemních systémů stanou sami agenti a stále více profesí od financí po biologii či marketing získá povahu psaní kódu. Klíčovým úzkým hrdlem automatizace budou vlastní podnikové evals nad klíčovými procesy, vyčištění roztříštěného kontextu v datech i silná poptávka po týmech forward deployed engineering (FDE), přičemž 50členné AI-native firmy začnou přímo ohrožovat 500členné konkurenty.",
+      "en": "Published a nine-point outlook on enterprise AI diffusion in 2027, arguing that cybersecurity will be the #1 priority as companies defend against new agent-enabled attack vectors while safely granting agents access to internal data and tools. He expects enterprises to move beyond human-in-the-loop chat (20-30% productivity gains) toward parallel background agent swarms delivering 10-100x leverage, turning agents into the primary users of enterprise data and making domains from finance and life sciences to marketing increasingly coding-shaped. Because automation will be bottlenecked by company-specific evals on core workflows and clean enterprise context, he sees vertical applied platforms and forward deployed engineering (FDE) accelerating as 50-person agent-native teams challenge 500-person incumbents.",
+      "links": [
+        { "label": "Devět bodů o šíření podnikové AI v roce 2027", "url": "https://x.com/levie/status/2138684821333537222" }
+      ]
+    },
+    {
+      "id": "x-garrytan-2027-01-01",
+      "type": "x",
+      "author": "Garry Tan",
+      "role": "President & CEO at Y Combinator",
+      "handle": "garrytan",
+      "timestamp": "2027-01-01T02:30:04.000Z",
+      "cs": "Vysvětlil, že za poslední měsíc výrazně zeštíhlil svou sadu nástrojů a instrukcí GStack a řídí se přísně pomocí evals, aby v kontextu agenta zůstalo jen to, co skutečně zlepšuje výsledky modelu oproti čistému běhu bez skills. Zároveň zveřejnil svou výchozí konfiguraci takzvané software factory složenou z kombinace Capy, OpenClaw a GStack, kterou lze agentovi rovnou předat.",
+      "en": "Shared that he significantly trimmed down GStack over the past month and relies on evals to keep only context that demonstrably improves model outcomes over bare no-skill runs. He also posted his default software factory stack combining Capy, OpenClaw, and GStack for agents to adopt directly.",
+      "links": [
+        { "label": "Zeštíhlení GStacku pomocí evals oproti běhu bez skills", "url": "https://x.com/garrytan/status/2138824894683271242" },
+        { "label": "Výchozí software factory stack Capy + OpenClaw + GStack", "url": "https://x.com/garrytan/status/2138825052661711159" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2027-01-01",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2027-01-01T04:50:31.000Z",
+      "cs": "Popsal praktické silvestrovské nasazení více modelů v nástroji T3 Code, kde nechal modely Grok, Neon a Opus na nejvyšším nastavení nezávisle vyhodnotit CT snímky své matky. Jednotlivé AI systémy pak své závěry navzájem prodiskutovaly a sestavily výsledné doporučení, což podle něj ukazuje oblast, kde může AI přinést skutečný rozdíl.",
+      "en": "Shared a practical New Year's Eve workflow using T3 Code to have three AI models (Grok, Neon, and Opus all on high) independently review his mother's CT scans, debate their findings, and synthesize a recommendation. Alongside 3D demos he built, he highlighted medical and personal use cases like this as where AI can truly make a difference.",
+      "links": [
+        { "label": "Nezávislá analýza CT snímků třemi AI modely v T3 Code", "url": "https://x.com/petergyang/status/2138860397189124410" }
+      ]
+    },
+    {
+      "id": "podcast-latent-space-2027-01-01",
+      "type": "podcast",
+      "author": "Latent Space",
+      "role": "Feat. Gergely Orosz (The Pragmatic Engineer) & Swyx (2026 Year in Review)",
+      "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+      "timestamp": "2026-12-31T21:37:40.000Z",
+      "takeawayCs": "Latent Space vstupuje do roku 2027 po 134 epizodách v roce 2026 jako multi-pořadová síť se záměrem proměnit celý archiv v znalostní bázi dostupnou přes MCP pro učení přesně ve chvíli potřeby.",
+      "takeawayEn": "After shipping 134 episodes in 2026, Latent Space enters 2027 as a multi-show network aiming to turn its full archive into an MCP-accessible knowledge base built for just-in-time learning rather than inbox hoarding.",
+      "quoteCs": "Celý můj pohled na svět se změnil, když jsem si uvědomil, že štěstí se dá vytvářet. Přesněji řečeno, můžete aktivně vytvářet optimální podmínky pro to, aby se vám děly šťastné věci.",
+      "quoteEn": "My entire worldview changed when I realized that luck can be created. More precisely, you can actively create optimal conditions for lucky things to happen to you.",
+      "cs": [
+        "První část silvestrovského speciálu přináší úryvek rozhovoru, v němž Gergely Orosz zpovídá Swyxe o principech Learn in Public (celou knihu The Coding Career Handbook nově zpřístupnil zdarma na learninpublic.org včetně slovně synchronizované audioknihy) a o čtyřech úrovních vytváření štěstí. Podle Swyxe většina lidí vnímá štěstí fatalisticky, zatímco vyšší úrovně spočívají v rozšiřování jeho plochy sdílením veřejných výstupů, v cílené přípravě jako při objevu penicilinu a nakonec v magnetickém štěstí, kdy si vybudovaná reputace sama přitahuje příležitosti. Osobně tento zlom zažil v roce 2018 na JSConf Iceland, kdy po roce bezvýsledného tweetování o Reactu a TypeScriptu rozebral Concurrent React a jeho text veřejně podpořil Dan Abramov. Stejně záměrně vznikl v roce 2023 i manifest The Rise of the AI Engineer po únorovém hackathonu, kdy si Swyx uvědomil propast mezi vývojáři schopnými volat modely milionkrát a netechnickými nadšenci, i fakt, že klasičtí ML inženýři z PyTorche a doporučovacích systémů na LLM aplikace nepřecházejí. Do článku zapojil Sarah Guo i tehdejšího spolumoderátora Alessia, za 40 tisíc dolarů koupil doménu AI Engineer a konferenci zamluvil dříve, než samotná profese oficiálně existovala, aby vytvořil otevřené fórum po vzoru herní konference GDC.",
+        "V druhé části Swyx ze studia bilancuje rekordní rok 2026: podcast vyprodukoval 134 epizod o celkové délce 153 hodin oproti 50 epizodám v roce 2023, 57 v roce 2024 a 82 v roce 2025. Kanál dosáhl 565 tisíc odběratelů na YouTube, 7,5 milionu zhlédnutí, 200 tisíc aktivních čtenářů newsletteru a publika ve 48 zemích, přičemž odmítá honbu za clickbaitovými trendy YouTube algoritmu a ponechává pořad zaměřený na výzkumníky a zakladatele. Mezi nejsledovanějšími video epizodami roku dominoval rozhovor s CTO Cerebrasu Seanem Li kolem IPO, čipů CS-4/CS-5 a dohody s OpenAI, historicky první podcast se startupem Jev o modelech System One, Richard Socher (Recursive Intelligence), Periodic Labs, kuchařská epizoda s šéfem výzkumu OpenAI Markem Chenem, speciály ke Claude Code a GrokBotu či kontroverzní díl se Simili o AI náhradě průzkumů. Zcela odlišný audio žebříček podle veřejných dat ze Snipdu ovládli Marc Andreessen, Noah Smith k autonomním dronům, Ryan Lopopolo s tématem Extreme Harness Engineering, Felix Rieseberg ke Claude Cowork a Jeff Dean krátce před odchodem z Googlu do Discovery Loop, zatímco textovou sekci vedl článek How to Kill the Code Review a analýza autonomie agentů od Anthropicu.",
+        "Pro rok 2027 prochází redakce zásadní proměnou po přátelském odchodu Alessia i producenta Alana, který pomohl vyrůst z 50 na 500 tisíc odběratelů. Novým hlavním spolumoderátorem je Vibhu, vědeckou větev Science Pod rozvíjejí doktorandi Brandon a RJ (v době, kdy vědecké benchmarky vyskočily z nuly na 25 % frontier evaluací kvůli nasycení coding testů) a spolu s Basilem vzniká nový pořad o Forward Deployed Engineering (FDE), nejrychleji rostoucí pracovní pozici hned po AI inženýrství. Vydání jedné epizody stále zabere 4 až 5 hodin ruční práce i přes otevřené video skills a interní editační agenty Small a Astra s nativním chápáním zvuku a videa. Hlavní strategií pro rok 2027 je však boj proti zahlcení obsahem: namísto pasivního hromadění newsletterů a podcastů do zásoby chce Latent Space přepsat všechny přednášky i epizody do strukturované znalostní báze přístupné přes MCP a agenty pro učení přesně ve chvíli, kdy ho vývojář potřebuje."
+      ],
+      "en": [
+        "The first half of the year-end special features an excerpt from Gergely Orosz's interview with Swyx on Learn in Public (whose book The Coding Career Handbook is now open-sourced at learninpublic.org with a word-synced audiobook) and four tiers of creating luck. Moving past fatalism, Swyx describes expanding luck surface area by publishing learning exhaust outside walled gardens, specific preparation akin to penicillin's discovery, and magnetic luck, which clicked for him at JSConf Iceland 2018 when Dan Abramov amplified his breakdown of Concurrent React after a year of quiet tweeting. He applied that same playbook to The Rise of the AI Engineer in 2023 after a post-ChatGPT hackathon exposed the gap between engineers who can iterate on models at scale and non-coders, alongside his observation that classical ML engineers from PyTorch and recommender systems were not crossing over to LLM applications. With feedback from Sarah Guo and former co-host Alessio, he spent $40,000 on the AI Engineer domain and booked the first conference before the title caught on, modeling the community on GDC so competing AI labs have a neutral arena to share and hire.",
+        "In part two from the studio, Swyx tallies 2026 metrics compiled with Astra: 134 episodes totaling 153 hours of content, up from 50 episodes in 2023, 57 in 2024, and 82 in 2025, reaching 565,000 YouTube subscribers, 7.5 million lifetime views, 200,000 active newsletter subscribers, and listeners across 48 countries and territories. While resisting mainstream YouTuber optimization to keep depth high for researchers and founders, top video episodes included Cerebras CTO Sean Li on their IPO, CS-4/CS-5, and OpenAI inference deal, the first podcast with Jev on System One models, Richard Socher, Periodic Labs, OpenAI CRO Mark Chen's cooking episode, Claude Code and GrokBot, and Simili. Audio rankings tracked via Snipd skewed differently toward Marc Andreessen, Noah Smith on autonomous drones, Ryan Lopopolo on Extreme Harness Engineering, Felix Rieseberg on Claude Cowork, and Jeff Dean prior to launching Discovery Loop, while written coverage was led by How to Kill the Code Review and breakdowns of Anthropic's agent autonomy study.",
+        "Looking to 2027 after amicable departures from Alessio and producer Alan (who helped scale the channel from 50K to 500K subscribers), Latent Space is expanding into a multi-show network: Vibhu steps in as main co-host, PhDs Brandon and RJ lead the AI for Science Pod as science benchmarks climb from 0% to 25% of frontier evals, and Basil collaborates on a Forward Deployed Engineering (FDE) show covering the fastest-growing job category after AI engineering, backed by ops lead Adeline and editor Alejandro. Behind the scenes, publishing still takes four to five hours per episode even with open-sourced video production skills and internal editing agents Small and Astra. To combat industry content overwhelm, Swyx plans to shift Latent Space from 'just-in-case' subscription hoarding to 'just-in-time' learning by transcribing all talks and episodes into a knowledge base exposed via MCP and agents."
+      ],
+      "links": [
+        { "label": "YouTube · Latent Space", "url": "https://www.youtube.com/@LatentSpacePod" }
+      ]
+    }
+  ]
+}
