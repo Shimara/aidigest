@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2027-01-01T09:02:00+01:00",
+  "updatedAt": "2027-01-02T09:02:00+01:00",
   "days": [
+    {
+      "date": "2027-01-02",
+      "headlineCs": "Guillermo Rauch sází v předpovědích pro rok 2027 na osobní software a smyčky RSI, Aaron Levie i Matt Turck hájí hodnotu aplikační vrstvy AI, Peter Yang vítá hry na míru přes Grok 5 a podcast AI & I hodnotí trefy roku 2026",
+      "counts": {
+        "x": 4,
+        "podcasts": 1,
+        "blogs": 0
+      }
+    },
     {
       "date": "2027-01-01",
       "headlineCs": "Thibault Sottiaux z OpenAI vysvětluje chybu s odesíláním Git diffů v Codexu, Aaron Levie shrnuje 9 trendů podnikové AI pro rok 2027, Garry Tan čistí GStack pomocí evals a Latent Space bilancuje rok 2026",

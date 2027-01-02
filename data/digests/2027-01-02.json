@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T09:02:00+01:00",
+  "headlineCs": "Guillermo Rauch sází v předpovědích pro rok 2027 na osobní software a smyčky RSI, Aaron Levie i Matt Turck hájí hodnotu aplikační vrstvy AI, Peter Yang vítá hry na míru přes Grok 5 a podcast AI & I hodnotí trefy roku 2026",
+  "headlineEn": "Guillermo Rauch bets on personal software and RSI loops for 2027, Aaron Levie and Matt Turck defend the applied AI layer, Peter Yang highlights Grok 5 custom gaming, and AI & I grades its 2026 predictions",
+  "highlights": [
+    {
+      "cs": "Guillermo Rauch předpovídá pro rok 2027 ústup klasického SaaS ve prospěch agentně nasazovaného osobního softwaru, zánik statických harnessů a tisícinásobnou výhodu pro firmy se smyčkami rekurzivního sebezdokonalování (RSI).",
+      "en": "Guillermo Rauch predicts SaaS will decline in 2027 in favor of agent-deployed personal software, static model harnesses will be replaced, and companies running recursive self-improvement (RSI) loops will pull 1000x ahead."
+    },
+    {
+      "cs": "Aaron Levie argumentuje, že čím jsou agenti komplexnější, tím více firmy potřebují aplikační vrstvu pro řízení změn a konkrétní workflow, což podtrhl Matt Turck zprávou o 100 milionech USD nového ARR za kvartál u právního AI startupu.",
+      "en": "Aaron Levie argues that stronger agents increase enterprise demand for applied AI solutions and change management, while Matt Turck pointed to a legal AI company adding $100M in net new ARR in a single quarter."
+    },
+    {
+      "cs": "Peter Yang vidí v modelu Grok 5 začátek zlaté éry her, kdy si uživatelé postaví vlastní hru během dne a doladí ji jediným promptem, přičemž stejně se podle něj přesouvá práce k delegování ambiciózních úkolů se sebehodnocením.",
+      "en": "Peter Yang sees Grok 5 kicking off a golden age of gaming where players build custom games in a day and refine them with a single prompt, mirroring a broader shift toward delegating self-measuring tasks to agents."
+    },
+    {
+      "cs": "Dan Shipper a Natalia Quintero v podcastu AI & I uzavřeli bilanci předpovědí za rok 2026 se skóre 5:3, od potvrzení přenosných AI předplatných a ústupu z terminálu až po přechod od osobních botů k jednomu sdílenému firemnímu agentovi.",
+      "en": "On AI & I, Dan Shipper and Natalia Quintero tallied a 5-3 record on 2026 predictions, spanning portable AI subscriptions, leaving the terminal for GUI workspaces, and replacing messy personal bots with a single shared company agent."
+    }
+  ],
+  "items": [
+    {
+      "id": "x-rauchg-2027-01-02",
+      "type": "x",
+      "author": "Guillermo Rauch",
+      "role": "CEO at Vercel",
+      "handle": "rauchg",
+      "timestamp": "2027-01-01T10:44:51.000Z",
+      "cs": "Ve svých patnácti předpovědích pro rok 2027 nastínil rychlý ústup klasického SaaS směrem k podnikovým platformám, které bezpečně promění přání zaměstnance v osobní software, zatímco obrovské množství kódu se bude průběžně přepisovat až k téměř bezchybnému a samovylepšujícímu se softwaru. Psaní kódu podle něj zůstane hlavním bojištěm AI včetně videa, počítačového vidění i robotiky, přičemž dnešní statické harnessy modelů nahradí mnohem pružnější architektury, poroste tlak na plné využívání tokenů díky lepší verifikaci a Anthropic má znovu získat důvěru vývojářů větší otevřeností. Organizace se smyčkami rekurzivního sebezdokonalování (RSI) získají až tisícinásobnou hodnotu, operační systém s prohlížečem a agentem se začnou slévat v jedno prostředí a otevřenou inteligenci půjde díky kompresi pro lokální běh jen těžko zregulovat. V navazujícím experimentu pak zadal modelu Grok 5 vytvořit video o vzniku a konci života, přičemž model sám sepsal příběh, napsal renderovací kód a výsledek v několika krocích kriticky doladil.",
+      "en": "In a 15-point outlook for 2027, he predicted that enterprises will adopt personal software en masse as SaaS gives way to secure agentic deployment platforms, while vast amounts of code are continuously rewritten toward ultra-fast, self-improving software. Coding will remain the primary AI battlefield encompassing video, vision, and robotics, today's static harnesses will be overhauled, improved verification will make under-spending tokens a liability, and Anthropic will rebuild developer trust by opening up more. He expects organizations running always-on recursive self-improvement (RSI) loops to become 1000x more valuable as OS, browser, and agent merge, alongside surprising gains in compressing intelligence for local open deployment. In a separate demo, he had Grok 5 generate a video on the origin and end of life by writing the story, authoring the rendering code, and self-critiquing the output.",
+      "links": [
+        { "label": "Patnáct předpovědí pro AI a software v roce 2027", "url": "https://x.com/rauchg/status/2138949567148433826" },
+        { "label": "Video o vzniku a konci života vygenerované v Grok 5", "url": "https://x.com/rauchg/status/2139136403187630309" }
+      ]
+    },
+    {
+      "id": "x-levie-2027-01-02",
+      "type": "x",
+      "author": "Aaron Levie",
+      "role": "CEO at Box",
+      "handle": "levie",
+      "timestamp": "2027-01-02T01:33:11.000Z",
+      "cs": "Upozornil, že technologičtí nadšenci na sítích snadno podceňují význam vertikální a aplikační vrstvy AI, protože je baví testovat každý nový model, harness či trend v promptování. V reálném byznysu ale většina firemních zákazníků preferuje hotová řešení, u nichž dodavatel průběžně udržuje technologii aktuální a přenáší osvědčené postupy z ostatních nasazení v právu, financích, zpracování dokumentů, zdravotnictví, IT automatizaci či HR. Přestože většinu ekonomické marže zachycují základní modely, s rostoucí složitostí agentů paradoxně stoupá i potřeba implementace, řízení změn a kontroly rizik v podnicích, což návratnost aplikační vrstvy dále zvyšuje.",
+      "en": "Warned that tech insiders who love tinkering with every new model, harness, and prompting trick often underestimate the value of the vertical and applied AI layer. Most real-world enterprise buyers still want turnkey solutions where a vendor keeps the stack current and brings cross-customer best practices across legal, finance, document processing, healthcare, IT automation, and HR. Even though foundation models capture most of the economic margins, more capable and complex agents create more implementation surface area and change-management needs, pushing ROI on the applied layer even higher.",
+      "links": [
+        { "label": "Proč složitější agenti zvyšují hodnotu aplikační vrstvy AI", "url": "https://x.com/levie/status/2139173126785396990" }
+      ]
+    },
+    {
+      "id": "x-petergyang-2027-01-02",
+      "type": "x",
+      "author": "Peter Yang",
+      "role": "Practical AI tutorials and interviews",
+      "handle": "petergyang",
+      "timestamp": "2027-01-02T04:24:44.000Z",
+      "cs": "Rok 2027 označil za začátek zlaté éry herního průmyslu díky modelu Grok 5 a nastupujícím modelům, které umožní tvořit osobité hry klidně jen pro jednoho hráče nebo večerní partu přátel namísto několikaletých AAA titulů či mobilních her založených na mikrotransakcích. Jako raný důkaz zmínil inženýra ze SpaceX AI, který podle videí na YouTube postavil hru ve stylu Diablo s tím, že další úpravy hratelnosti jsou dnes otázkou jediného promptu. Zároveň shrnul širší proměnu práce: lidský dohled se mění v zadávání vysoce ambiciózních úkolů agentům vybaveným vlastní metrikou pokroku a následnou kontrolu hotového výsledku.",
+      "en": "Called 2027 the dawn of a golden age of gaming powered by Grok 5 and upcoming models, shifting creation away from multi-year AAA sequels and grindy mobile free-to-play titles toward bespoke games built in a day for one person or a small group of friends. Pointing to a SpaceX AI engineer who built a Diablo-style game by having the AI inspect YouTube gameplay videos, he noted that tweaking mechanics is now just one prompt away. In a companion post, he captured the broader shift in knowledge work: handing agents wildly ambitious goals plus a way to measure their own progress, stepping away, and returning to finished breakthroughs.",
+      "links": [
+        { "label": "Grok 5 a nástup her tvořených na míru pro přátele", "url": "https://x.com/petergyang/status/2139216297150099637" },
+        { "label": "Delegování ambiciózních úkolů se sebehodnocením agentům", "url": "https://x.com/petergyang/status/2139162280231395544" }
+      ]
+    },
+    {
+      "id": "x-mattturck-2027-01-02",
+      "type": "x",
+      "author": "Matt Turck",
+      "role": "VC at FirstMark Capital · Host of MAD Podcast",
+      "handle": "mattturck",
+      "timestamp": "2027-01-01T18:02:19.000Z",
+      "cs": "Reagoval na výsledky portfoliové firmy z oblasti právní AI podpořené fondem FirstMark, která za jediný kvartál přidala 100 milionů dolarů nového ročního opakovaného obratu (net new ARR) a jen v prosinci získala přes 850 nových zákazníků. Tato čísla označil za jasné vyvrácení skeptických tezí, že jde v případě aplikačních startupů jen o tenké nadstavby nad modely nebo že právní sektor je příliš malý trh.",
+      "en": "Highlighted results from a FirstMark-backed legal AI company that added $100M in net new ARR in a single quarter and signed over 850 new customers in December alone. He pointed to the milestone as a decisive rebuttal to skeptics dismissing applied AI startups as thin wrappers or claiming legal is a small market.",
+      "links": [
+        { "label": "100 mil. USD nového ARR za kvartál jako odpověď kritikům wrapperů", "url": "https://x.com/mattturck/status/2139059659088781751" }
+      ]
+    },
+    {
+      "id": "podcast-ai-and-i-2027-01-02",
+      "type": "podcast",
+      "author": "AI & I by Every",
+      "role": "Dan Shipper & Natalia Quintero (2026 Predictions Review)",
+      "title": "The AI Predictions We Got Right in 2026",
+      "timestamp": "2026-12-30T14:00:00.000Z",
+      "takeawayCs": "Bilance roku 2026 u Every ukazuje ústup od terminálu ke grafickým pracovním plochám, přenositelnost AI předplatných mezi aplikacemi a vítězství jednoho sdíleného firemního agenta nad změtí osobních botů.",
+      "takeawayEn": "Every's 2026 review highlights the shift from terminals to GUI workspaces, portable AI subscriptions across third-party apps, and a single shared company agent winning out over chaotic personal Slack bots.",
+      "quoteCs": "V éře procesorů nebo pevných disků přicházel nový form factor každých pět až deset let. Ve světě AI je to každé tři až šest měsíců.",
+      "quoteEn": "So there might be a new form factor in processors or hard drives every five to 10 years. In AI land, it's every three to six months.",
+      "cs": [
+        "Hodnocení předpovědí Dana Shippera a Natalie Quintero pro rok 2026 skončilo s výsledkem pět zásahů a tři omyly. Hlavní teze o nástupu agent-native softwaru, kde může agent přes MCP nebo CLI vykonávat totéž co člověk, se naplnila napříč trhem včetně dřívějších skeptiků typu Jasona Frieda. Nevyšla však představa aplikací postavených na modelu takzvaného Claude Code v kabátě, kdy by každé kliknutí v rozhraní vyřizoval vestavěný agent: ukázalo se to jako pomalé, drahé a navíc v rozporu s motivací SaaS firem šetřit na tokenech. Místo toho se prosadila přenosná předplatná fungující jako mobilní datový tarif, kdy uživatel vezme vlastní placený účet ChatGPT nebo Claude do aplikací třetích stran, jako je Devin.",
+        "Překvapením roku byla adaptabilita nástroje Cursor: původní odhad, že uvízne v dilematu inovátora kolem postranního panelu IDE při přesunu vývoje do terminálu, nevyšel a firma nakonec úspěšně přeskočila k novému modelu práce s akvizicí za 60 miliard dolarů. Zároveň se ale potvrdila druhá polovina predikce o rychlém odchodu běžných znalostních pracovníků z příkazové řádky. Zatímco na začátku roku konzultační tým Every školil v terminálu i právníky a HR, v posledních třech měsících takové kurzy prakticky zmizely ve prospěch grafických aplikací Codex a Claude Code i sdružených nástrojů typu T3, které spojují více modelů do jedné hlavní pracovní plochy.",
+        "Praktické zkušenosti s vlastním kolaborativním markdown editorem Proof, který Shipper s pomocí Opus 4.6 postavil za dva týdny (oproti 6 až 12 týdnům u starší aplikace Lex, zatímco dnes ho agenti zvládnou přepsat za dvě hodiny), přinesly dva organizační modely. Prvním jsou dvoučlenné týmy piráta a architekta (two-slice teams namísto Bezosových two-pizza týmů), kde jeden člověk rychle experimentuje a druhý staví spolehlivý systém. Druhým zjištěním po odeznění horečky kolem osobních agentů OpenClaw ve Slacku je potřeba jediného centrálního firemního agenta se sdíleným kontextem a definicí kvalitní práce, jaký dnes provozují i firmy Ramp, Vercel, Stripe nebo Shopify. V ekonomice pak AI nezpůsobila masovou nezaměstnanost, ale zlevnila loňskou kompetenci a vytvořila více práce pro experty a architekty, zatímco čtenáři čím dál častěji vítají texty generované AI u funkčních reportů a šetří si lidskou tvorbu pro večerní beletrii."
+      ],
+      "en": [
+        "Dan Shipper and Natalia Quintero closed the ledger on his 2026 forecasts with five wins and three misses. The core call that 2026 would become the year of agent-native software, giving agents parity with human users through MCP servers and CLIs, played out broadly even among early skeptics like Jason Fried. What missed was the idea of building an agent at the core of every app ('Claude Code in a trench coat'), which proved slower, costlier, and misaligned with SaaS margins when users prefer bringing a personal agent that already knows their context. That dynamic fueled a clear win for portable AI subscriptions: working like mobile data plans, logins such as bringing a ChatGPT subscription into Devin let labs retain users, spare app makers token bills, and keep customers on one subscription.",
+        "On developer tooling, Shipper admitted missing his call that Cursor would stumble in an innovator's dilemma over clinging to IDE sidebars as coding shifted to CLIs; instead, Cursor leaped ahead and landed a $60 billion acquisition, proving AI companies can jump form factors every three to six months rather than once a decade. At the same time, his forecast that knowledge workers would abandon the terminal before year-end proved spot on. Every's consulting arm went from teaching legal and HR teams inside the terminal to running virtually zero terminal sessions in the last three months, as GUI workspaces in the Codex and Claude Code desktop apps, plus multi-model harnesses like T3, turned into the primary surface for synthesizing work.",
+        "Lessons from building Proof, a collaborative markdown editor Shipper shipped in roughly two weeks with Opus 4.6 (down from six to twelve weeks for their GPT-3 app Lex, and now rebuildable from scratch in two hours as an internal model benchmark), shaped how Every organizes teams. Rather than eight-to-ten-person two-pizza teams, they favor 'two-slice teams' pairing a fast, messy explorer ('pirate') with a systems-focused 'architect', while replacing noisy personal OpenClaw Slack bots with a single company agent encoding shared workflows and standards, mirroring Ramp, Vercel, Stripe, and Shopify. Rather than triggering mass unemployment, cheap commoditized competence created more demand for experts to build differentiated systems, alongside a split where readers welcome AI-written functional reports while saving human prose for personal relationships and evening literature."
+      ],
+      "links": [
+        { "label": "YouTube · AI & I by Every", "url": "https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL" }
+      ]
+    }
+  ]
+}
